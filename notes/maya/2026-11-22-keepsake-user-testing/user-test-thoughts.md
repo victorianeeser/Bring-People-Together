@@ -1,6 +1,6 @@
-# 11/22–11/23 | Keepsake user testing
+# 11/22–11/28 | Keepsake user testing
 
-10 of 10–15 testers so far · on their phones · screen recordings
+11 of 10–15 testers so far · on their phones · screen recordings
 
 Tested the [live Keepsake site](https://keepsake2.netlify.app/), joining the class book with the code **IXD415**.
 
@@ -16,6 +16,7 @@ Tested the [live Keepsake site](https://keepsake2.netlify.app/), joining the cla
 - [Cami (3.7 min, 11/23)](recordings/cami-keepsake-test-recording.mp4)
 - [Emmie (2.3 min, 11/23)](recordings/emmie-keepsake-test-recording.mp4)
 - [Alyssa (4.3 min, 11/23)](recordings/alyssa-keepsake-test-recording.mp4)
+- [Logan (1 min, 11/28)](recordings/logan-keepsake-test-recording.mp4)
 
 Audrey's and Mom's camera rolls are blurred for the few seconds their phone's photo picker is open.
 
@@ -212,20 +213,40 @@ Audrey's and Mom's camera rolls are blurred for the few seconds their phone's ph
   <img src="images/alyssa-member-list-same-names-repeated.jpg" alt="The member list with Maya, Tori and Victoria each listed more than once" width="200">
 </p>
 
+## Logan (11/28)
+
+**What she said:** She loves the concept. She asked if there's a way to get a plan added to an Apple or Google calendar. She noticed that when you select a season, the season name disappears. She said the add idea form is great.
+
+**From the recording (1 min, Snapchat's in-app browser):**
+- The recording starts with her already on the shelf with the class book, so joining isn't shown.
+- Opened the class book to the bucket list and tapped **+ Add an idea** right away.
+- Filled out the whole form: **Sunset walk**, at **Meadowbrook park**, **Before graduation!**, and switched the season from Someday to **Spring**. She left cost on Free and category on Adventure, then tapped **Add to the list**. "Added "Sunset walk" to the bucket list" showed.
+- The list switched to the Spring filter to show her new idea. When she scrolled the filter row, the selected pill went blank: Spring, and then All, showed as a dark pill with no name. This is the season name she said disappeared.
+- Went back to All, scrolled down and opened Novah's **Tacos** plan to see its details (Mountainside, Free, Someday, Novah in). Then she closed it.
+
+<p>
+  <img src="images/logan-add-an-idea-form.jpg" alt="The empty Add an idea form" width="200">
+  <img src="images/logan-sunset-walk-idea-filled-in.jpg" alt="Sunset walk filled in with Meadowbrook park, Before graduation and Spring" width="200">
+  <img src="images/logan-added-sunset-walk-to-bucket-list.jpg" alt="Message saying Sunset walk was added to the bucket list, under the Spring filter" width="200">
+  <img src="images/logan-selected-season-name-disappeared.jpg" alt="The selected season filter showing as a dark pill with no name" width="200">
+  <img src="images/logan-tacos-plan-details.jpg" alt="Novah's Tacos plan with where, when, cost and season" width="200">
+</p>
+
 ## Patterns so far
 
-1. **Flipping through the book works.** All 10 got into the class book and flipped pages with no help. Mason called out the page flip.
+1. **Flipping through the book works.** All 11 got into the class book and flipped pages with no help. Mason called out the page flip.
 2. **Save in the photo editor gets lost on phones.** Cancel and Save are at the very bottom and are easy to lose under Safari's toolbar, so cropping can't be saved.
 3. **No next step after joining.** Mason and Chris never found **Edit**. Max found it but opened it 4 times without adding anything, which fits him not understanding it at first. Alyssa read every plan and page but never tapped **Edit page**.
 4. **Joining a book is confusing at first.** Lily tried to add a book on her first try and couldn't, Max needed 3 tries to type the invite code, and Emmie opened **New book** before finding **Join with a code**. All three got in after that.
 5. **Things are small on a phone.** Mason, Chris, Mom and Cami pinched to zoom in to read pages and the bucket list.
-6. **Everyone liked the idea and the look.** All 10 said it was easy to use, fun, a cool concept, looking good, or self-explanatory, and Chris and Mason called out the look and the page flip.
-7. **The guys looked around more than they made things.** Audrey jumped into editing and tried every photo option, Mom added a photo, sticker and note, Lily added a sticker, note and background, Cami added a caption, Emmie made her own book and bucket list idea, and Maya Zech knew right away that the point was to add to the book, while Mason, Chris and Max mostly looked around. Alyssa mostly looked around too, but she still said she enjoyed it. Keepsake will probably appeal more to girls, but testing with guys still showed where the app doesn't explain itself.
+6. **Everyone liked the idea and the look.** All 11 said it was easy to use, fun, a cool concept, looking good, or self-explanatory, and Chris and Mason called out the look and the page flip.
+7. **The guys looked around more than they made things.** Audrey jumped into editing and tried every photo option, Mom added a photo, sticker and note, Lily added a sticker, note and background, Cami added a caption, Emmie made her own book and bucket list idea, Logan added a bucket list idea, and Maya Zech knew right away that the point was to add to the book, while Mason, Chris and Max mostly looked around. Alyssa mostly looked around too, but she still said she enjoyed it. Keepsake will probably appeal more to girls, but testing with guys still showed where the app doesn't explain itself.
 8. **Layouts don't say why they're off.** Once a page has anything on it, the layouts fade out, and the reason is hidden below them. Mom couldn't pick one and didn't know why. Lily saw the same faded layouts (the message was on screen for her) and moved on.
 9. **Tabs don't switch while something is selected.** Mom tapped Text and Stickers with her photo selected and kept seeing the photo's settings. Lily tapped Layouts with her sticker selected and kept seeing the sticker's settings.
 10. **It's too easy to delete or change something by accident.** Cami lost the Stormi photo while adding a caption next to it. Nothing asked her to confirm, and undo didn't bring it back. Emmie tapped **We did it!** on Tori's plan, which crossed it off and added a spread to the whole class book, also with no confirm.
-11. **People want to share the bucket list.** Emmie asked for a way to share the bucket list by itself.
-12. **The plan details are a highlight.** Alyssa opened almost every plan and said she enjoyed seeing each one's location and cost.
+11. **People want to share the bucket list.** Emmie asked for a way to share the bucket list by itself, and Logan asked for a way to add plans to an Apple or Google calendar.
+12. **The plan details are a highlight.** Alyssa opened almost every plan and said she enjoyed seeing each one's location and cost. Logan said the add idea form is great and filled out every part of it.
+13. **The selected season filter loses its name.** When Logan scrolled the season filters, the selected pill showed with no name.
 
 ## Ideas to fix
 
@@ -238,6 +259,8 @@ Audrey's and Mom's camera rolls are blurred for the few seconds their phone's ph
 - Switching tabs should deselect the photo or sticker so the tab's tools show.
 - Make undo bigger and easier to find, and make sure it brings back a deleted photo.
 - Add a way to share the bucket list by itself, like a share button on the bucket list page.
+- Add an "Add to calendar" button on a plan that works with Apple and Google calendars.
+- Keep the name showing on the selected season filter.
 - Ask "Are you sure?" before marking someone else's plan as done.
 - Combine repeat names in the member list (Maya, Tori and Victoria each show up more than once).
 - Ask "Are you sure?" before deleting a photo, and keep the delete button from landing on top of other things on the page.
