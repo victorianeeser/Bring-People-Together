@@ -85,6 +85,7 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 
 - **Victoria:** updated the [Keepsake prototype](project/keepsake/) for class ([live link](https://keepsake2.netlify.app/))
 - **Victoria:** made two [TikTok videos](notes/tiktok-videos/) (due Nov 23)
+- **Victoria:** user tested [Keepsake](https://keepsake2.netlify.app/) with 11 people at a cafe in St. Louis. [Notes](notes/victoria/2026-11-24/victoria-user-testing.md)
 - **Maya:** user tested [Keepsake](https://keepsake2.netlify.app/) with 6 people so far. [Notes and recordings](notes/maya/2026-11-22-keepsake-user-testing/user-test-thoughts.md)
 
 ## Nov 23
@@ -95,11 +96,12 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 
 ## Nov 24
 
-- **Victoria:** user tested [Keepsake](https://keepsake2.netlify.app/) with 17 people at a cafe in St. Louis. [Notes](notes/victoria/2026-11-24/victoria-user-testing.md)
+- **Victoria:** user tested [Keepsake](https://keepsake2.netlify.app/) with 6 more people at the cafe in St. Louis. [Notes](notes/victoria/2026-11-24/victoria-user-testing.md)
 - **Leandra:** user tested the new phone layout on [Keepsake](https://keepsake2.netlify.app/) with 10 people on their phones: 2 on 11/24, 5 at Thanksgiving (11/26), and 3 over a group call (11/27), where I sent the link and talked them through it. They found it self-explanatory and pretty easy, jumped straight into adding stickers and photos, and loved seeing things move live and who's on the page. What to fix: zooming felt a little choppy, switching between tool tabs was slow, it wasn't clear that changes save automatically or whether to drag or tap to add things, the pop-up sheet felt too big and couldn't be dragged down, and they wanted more fonts and bigger text. [Notes and photos](notes/leandra/2026-11-24/leandra-phone-testing.md)
 
 ## Nov 27
 
+- **Victoria:** user tested [Keepsake](https://keepsake2.netlify.app/) with my 3 cousins. [Notes](notes/victoria/2026-11-24/victoria-user-testing.md)
 - **Leandra:** with Claude Code, pointed the repo to the current live site, [keepsake2.netlify.app](https://keepsake2.netlify.app/): the "Try it live" and [Plausible dashboard](https://plausible.io/keepsake2.netlify.app) links in the README, and the steps for [updating the live site](project/keepsake/README.md#updating-the-live-site) (it now updates itself when changes are pushed to GitHub, no more dragging into Netlify)
 - **Leandra:** with Claude Code, changed the phone version of the [live Keepsake site](https://keepsake2.netlify.app/): a book now shows the two-page spread again, so it still feels like a book. Tap **Edit page**, pick the page you want, and the book zooms in on it. **Done** zooms back out to the spread ([what changed](project/keepsake/README.md#phones-the-spread-then-zoom-in-to-edit-1127-leandra))
 

@@ -1,8 +1,15 @@
-# 11/24 | Keepsake user testing
+# Keepsake user testing (11/22–11/27)
 
-Tested [Keepsake](https://keepsake2.netlify.app/) with **17 people** at my boyfriend's parents' cafe in St. Louis. I tested with three groups of people who already spend time together (6 + 5 + 6).
+Tested [Keepsake](https://keepsake2.netlify.app/) with **20 people** in four groups who already spend time together:
 
-## Group 1: mahjong group (6 women)
+| Date | Group | People |
+|---|---|---|
+| Sun 11/22 | Mahjong group, at my boyfriend's parents' cafe in St. Louis | 6 |
+| Sun 11/22 | A family, at the same cafe | 5 |
+| Tue 11/24 | Gym friends, at the same cafe | 6 |
+| Fri 11/27 | My cousins | 3 |
+
+## Group 1: mahjong group (6 women), 11/22
 
 A group of six women who play mahjong at the cafe every week.
 
@@ -17,7 +24,7 @@ A group of six women who play mahjong at the cafe every week.
 - **Rework the bucket list** so the date is clear, with a calendar view next to the list.
 - **An easy way to remove the bucket list** if you add it by accident.
 
-## Group 2: a family (mom, dad and three daughters)
+## Group 2: a family (mom, dad and three daughters), 11/22
 
 A family who had just finished eating. The daughters were younger and very interested in the idea.
 
@@ -30,9 +37,9 @@ A family who had just finished eating. The daughters were younger and very inter
 - **Turn the phone sideways** to see the whole open book with more room.
 - **Switch between tools faster** on a phone.
 
-## Group 3: gym friends (6 people)
+## Group 3: gym friends (6 people), 11/24
 
-Six people who work out together at a gym down the street from the cafe, all around 23–26. They got through everything smoothly.
+Six people who work out together at a gym down the street, tested at the cafe. They're all around 23–26. They got through everything smoothly.
 
 ### What happened
 - They loved the idea of a scrapbook of things they've done together, like competing in **Hyrox**, where they could write down their times and what they did.
@@ -43,6 +50,15 @@ Six people who work out together at a gym down the street from the cafe, all aro
 ### To change
 - **The look doesn't fit everyone.** They liked the aesthetic, but it doesn't match their vibe: they're more athletic than cutesy. The guys said they wouldn't use it if it looked like this. Different styles would keep it from only working for one audience.
 - **Following someone only works in the same book.** In the Live list (bottom left), you can only follow someone if you're already in the same book as them.
+
+## Group 4: my cousins (3 people), 11/27
+
+### What happened
+- They thought it was good, with small changes.
+- One of them joined, closed the website, then came back and **couldn't edit the things they had placed**, even though they were the one who placed them.
+
+### To change
+- **Coming back should keep you as you.** Right now Keepsake remembers who you are only in that one browser, so reopening the link somewhere else (another browser, a private tab, or the browser inside a messaging app) makes you a new person, and your old things count as someone else's. People need a way to come back as themselves, like picking your name from the book's people when you rejoin.
 
 ## Patterns
 
@@ -63,4 +79,5 @@ Six people who work out together at a gym down the street from the cafe, all aro
 - **Trip books:** a "Trip" starter book with a few ready-made pages, since families think in trips.
 - **Styles (themes):** let each book pick a style, like the current handmade one, a clean or sporty one (bold type, darker colors, fewer cute stickers) and a minimal one, so the whole book changes, not just the cover.
 - **Progress and results pages:** a page layout for events, with spots for date, time or result, and a before-and-after photo pair for showing progress.
+- **Rejoin as yourself:** when someone joins with a name that's already in the book, ask "Is this you?" and let them pick it, so their things stay theirs.
 - **Follow from anywhere:** in the Live list, show "Go to their book" for people in a book you're also in, and explain when you can't follow someone because you're not in their book.
