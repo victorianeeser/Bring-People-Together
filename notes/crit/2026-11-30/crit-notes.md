@@ -15,3 +15,12 @@ Feedback on the Keepsake scrapbook.
 
 **Many people at once**
 - Confidence in 5 or more people using it at once. Maybe cut some features to ease the process?
+
+**Photos**
+- Make photos uneditable for anyone who didn't add them
+
+**Safety**
+- Make sure all the [threats](../../../threats.md) are enforced
+
+**Text and profile circles**
+- Fix the text and profile circles so they fit perfectly
