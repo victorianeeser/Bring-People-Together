@@ -2439,3 +2439,11 @@ button.back-contents:hover, button.back-contents:focus-visible { background: var
 .people-tool:hover, .people-tool:focus-visible { color: var(--ink); }
 .people-tool.danger-text { color: var(--danger, #B3261E); }
 .people-tool[aria-pressed="true"] { color: var(--ink); }
+
+/* ---- Hover: white text on maroon, so it stays readable (season tabs and every Add pages button) ---- */
+button.season-tab:hover, button.season-tab:focus-visible,
+#next-btn.is-add:hover, #next-btn.is-add:focus-visible,
+.turn-controls #next-btn.is-add:hover, .turn-controls #next-btn.is-add:focus-visible {
+  background: var(--k-maroon, #510C0D); border-color: var(--k-maroon, #510C0D); color: #FFFFFF;
+}
+#next-btn.is-add:hover svg, #next-btn.is-add:focus-visible svg { color: #FFFFFF; stroke: currentColor; }
