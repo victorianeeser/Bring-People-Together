@@ -76,6 +76,7 @@ export function mountBook(root, bookId) {
         <div class="book-top-right">
           <div class="book-here" aria-label="Who's in this book now"></div>
           <button type="button" class="pill-btn edit-pill" data-action="toggle-edit" aria-pressed="false">Edit</button>
+          <button type="button" class="icon-btn glass delete-pages-btn" data-action="remove-spread" aria-label="Delete these pages" title="Delete these pages">${ICONS.trash}</button>
           <button type="button" class="icon-btn glass" data-action="camera-roll" aria-label="Camera roll: every photo and video in this book" title="Camera roll" aria-haspopup="dialog">${ROLL_ICON}</button>
           <button type="button" class="icon-btn glass" data-action="overview" aria-label="See all spreads" aria-haspopup="dialog">${ICONS.grid}</button>
         </div>
@@ -154,6 +155,8 @@ export function mountBook(root, bookId) {
     root.querySelectorAll('[data-action="prev"]').forEach((b) => { b.disabled = index === 0; });
     root.querySelectorAll('[data-action="next"]').forEach((b) => { b.disabled = index >= total() - 1; });
     root.querySelector('.page-curl.left').hidden = index === 0;
+    // Delete these pages: only on a spread (not the bucket list)
+    root.querySelector('.delete-pages-btn').hidden = !currentSpread();
     root.querySelector('.page-curl.right').hidden = index >= total() - 1;
     // On the last spread, the arrow under the book becomes "+ Add pages" (11/21: add pages where you run out of them).
     const nextBtn = root.querySelector('#next-btn');
@@ -336,7 +339,7 @@ export function mountBook(root, bookId) {
         <h2 id="overview-title">All spreads</h2>
         <button type="button" class="icon-btn glass" data-action="close-overview" aria-label="Close">${ICONS.close}</button>
       </div>
-      <p class="overview-note">Click a spread to go there. Drag spreads to change their order, or use the trash to remove them.</p>
+      <p class="overview-note">Click a spread to go there. Drag spreads to change their order, or use the trash to delete them.</p>
       <ol class="overview-grid">
         ${entries.map((entry, i) => {
           const pages = spreadPagesHtml(book, i);
@@ -355,7 +358,7 @@ export function mountBook(root, bookId) {
                 <span class="thumb-move">
                   <button type="button" class="mini-btn" data-action="move" data-index="${i}" data-dir="-1" aria-label="Move ${esc(spreadTitle(book, i))} earlier" ${i - 1 < offset ? 'disabled' : ''}>${CHEVRON_LEFT}</button>
                   <button type="button" class="mini-btn" data-action="move" data-index="${i}" data-dir="1" aria-label="Move ${esc(spreadTitle(book, i))} later" ${i + 1 >= entries.length ? 'disabled' : ''}>${CHEVRON_RIGHT}</button>
-                  ${canRemovePages(entry.spread) ? `<button type="button" class="mini-btn mini-remove" data-action="remove-thumb" data-index="${i}" aria-label="Remove ${esc(ppLabel(i))}" title="Remove these pages">${ICONS.trash}</button>` : ''}
+                  ${canRemovePages(entry.spread) ? `<button type="button" class="mini-btn mini-remove" data-action="remove-thumb" data-index="${i}" aria-label="Delete ${esc(ppLabel(i))}" title="Delete these pages">${ICONS.trash}</button>` : ''}
                 </span>` : ''}
             </li>`;
         }).join('')}
@@ -513,15 +516,15 @@ export function mountBook(root, bookId) {
     if (entry?.kind !== 'spread') return false;
     const { spread } = entry;
     if (!canRemovePages(spread)) {
-      toast('These pages have things other people added, so only the book\'s creator can remove them.');
+      toast('These pages have things other people added, so only the book\'s creator can delete them.');
       return false;
     }
     const items = [...spread.leftPage.items, ...spread.rightPage.items];
     const label = ppLabel(at);
     const ok = await confirmDialog({
-      title: `Remove ${label}?`,
-      body: items.length ? `This removes these two pages and the ${items.length} ${items.length === 1 ? 'thing' : 'things'} on them, for everyone in the book. It can't be undone.` : 'This removes these two blank pages for everyone in the book.',
-      confirmLabel: 'Remove pages',
+      title: `Delete ${label}?`,
+      body: items.length ? `This deletes these two pages and the ${items.length} ${items.length === 1 ? 'thing' : 'things'} on them, for everyone in the book. It can't be undone.` : 'This deletes these two blank pages for everyone in the book.',
+      confirmLabel: 'Delete pages',
       danger: true,
     });
     if (!ok) return false;
@@ -535,7 +538,7 @@ export function mountBook(root, bookId) {
     index = Math.max(0, Math.min(index, entries.length - 1));
     if (!currentSpread() && editMode) setEditMode(false);
     showSpread();
-    toast(`Removed ${label}`);
+    toast(`Deleted ${label}`);
     return true;
   }
 

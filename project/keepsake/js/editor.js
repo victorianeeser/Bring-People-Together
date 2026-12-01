@@ -15,7 +15,7 @@ import { openPhotoEditor } from './photoedit.js';
 import { putPhoto, resizeImage } from './storage.js';
 import { STICKERS, STICKER_COLORS, TRAY, ELEMENT_TRAY, stickerSvg, isBrandSticker, isTape } from './stickers.js';
 import { itemStyle, textFontSize, itemLabel, NOTE_ALIGNS, NOTE_LABELS } from './pages.js';
-import { esc, toast, announce, brandColor, confirmDialog } from './ui.js';
+import { esc, toast, announce, brandColor, confirmDialog, ICONS } from './ui.js';
 
 const svg = (body) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${body}</svg>`;
 const ROTATE_ICON = svg('<path d="M19 12a7 7 0 1 1-2.1-5M19 4v4.5h-4.5"/>');
@@ -122,7 +122,7 @@ export function panelHtml() {
           <div class="bg-row" role="group" aria-label="${group} backgrounds">
             ${Object.entries(items).map(([id, label]) => `<button type="button" class="bg-mini" data-edit="page-bg" data-bg-choice="${id}" aria-label="${label}" aria-pressed="false"><span class="bg-swatch" data-bg="${id}"></span><span class="bg-name">${label}</span></button>`).join('')}
           </div>`).join('')}
-        <button type="button" class="link-btn remove-pages-link" data-action="remove-spread">Remove these pages</button>
+        <button type="button" class="pill-btn delete-pages-pill" data-action="remove-spread">${ICONS.trash}Delete these pages</button>
       </section>
 
       <section class="panel-section" aria-labelledby="text-title">
