@@ -104,7 +104,7 @@ function tocEntryHtml(book, item, interactive) {
   const spreadIndex = spreadIndexOf(book, item.spreadId);
   const page = spreadIndex > 0 ? spreadPageNumbers(spreadIndex)[0] : null;
   const done = item.status === 'done';
-  const face = (m) => `<span class="avatar" style="--avatar:${esc(brandColor(m.color))}" title="${esc(m.name)}">${esc(m.name.charAt(0))}</span>`;
+  const face = (m) => `<span class="avatar" style="--avatar:${esc(brandColor(m.color))};--avatar-ink:${inkFor(m.color)}" title="${esc(m.name)}">${esc(String(m.name || '?').trim().charAt(0).toUpperCase())}</span>`;
   const title = interactive
     ? `<button type="button" class="toc-title toc-open" data-action="toc-item" data-id="${esc(item.id)}" aria-haspopup="dialog">${esc(item.title)}<span class="visually-hidden">${done ? ', done' : ''}</span></button>`
     : `<span class="toc-title">${esc(item.title)}</span>`;

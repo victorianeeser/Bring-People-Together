@@ -1,8 +1,8 @@
 // Library (home): carousel and grid of books, search, and book actions.
 
-import { myBooks, getBook, deleteBook, leaveBook, resetDemo, subscribe, addMember, onlyMeLeft } from './state.js';
+import { myBooks, getBook, deleteBook, leaveBook, resetDemo, subscribe, addMember, onlyMeLeft, removeMember } from './state.js';
 import { openJoinBooks, inviteText } from './join.js';
-import { ROOM, onPresence } from './sync.js';
+import { ROOM, onPresence, isBlocked, setBlocked } from './sync.js';
 import { ME } from './identity.js'; // Reset wipes every book for everyone, so it's hidden in the real class room
 import { isEmail } from './model.js';
 import { bookHtml, hydrateCovers, pagesLabel } from './covers.js';
@@ -186,6 +186,11 @@ export function mountLibrary(root, { focus = true } = {}) {
             <span class="avatar" style="--avatar:${esc(c)};--avatar-ink:${inkFor(c)}" aria-hidden="true">${esc(String(m.name || '?').trim().charAt(0).toUpperCase())}</span>
             <span class="people-name">${esc(m.name || 'Someone')}${m.id === ME ? ' <em>(you)</em>' : ''}</span>
             ${s ? `<span class="people-status is-${s}">${s === 'here' ? 'in this book now' : 'online'}</span>` : ''}
+            ${m.id === ME ? '' : `<span class="people-tools">
+              <button type="button" class="people-tool" data-action="block-person" data-id="${esc(m.id)}" aria-pressed="${isBlocked(m.id)}"
+                title="${isBlocked(m.id) ? 'Let them see you here again' : "They won't see when you're here, and you won't see them"}">${isBlocked(m.id) ? 'Unblock' : 'Block'}</button>
+              ${book.createdBy === ME ? `<button type="button" class="people-tool danger-text" data-action="remove-person" data-id="${esc(m.id)}">Remove</button>` : ''}
+            </span>`}
           </li>`;
         }).join('')}
       </ul>`;
@@ -374,6 +379,30 @@ export function mountLibrary(root, { focus = true } = {}) {
     reset,
     share,
     people: () => setPeople(!peopleOpen()),
+    // threats.md "Feeling watched": blocking hides you from them (and them from you) in who's here and live cursors.
+    'block-person': (btn) => {
+      const id = btn.dataset.id;
+      const name = getBook(ui.selectedId)?.members.find((m) => m.id === id)?.name || 'them';
+      const on = !isBlocked(id);
+      setBlocked(id, on);
+      renderPeople();
+      toast(on ? `Blocked ${name}. They won't see when you're here.` : `Unblocked ${name}`);
+    },
+    // threats.md "Getting removed from the book": only the book's creator, no announcement to the group.
+    'remove-person': async (btn) => {
+      const book = getBook(ui.selectedId);
+      const person = book?.members.find((m) => m.id === btn.dataset.id);
+      if (!book || !person) return;
+      const ok = await confirmDialog({
+        title: `Remove ${person.name || 'them'} from ${book.title}?`,
+        body: "Nobody else is told. They'll see a private note that they're no longer in the book, and they can't join again with the code.",
+        confirmLabel: 'Remove',
+        danger: true,
+      });
+      if (!ok || !removeMember(book.id, person.id)) return;
+      renderMain();
+      toast(`Removed ${person.name || 'them'}`);
+    },
     delete: remove,
     leave,
     'copy-code': copyCode,

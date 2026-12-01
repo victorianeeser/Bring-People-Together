@@ -6,7 +6,7 @@ import { mountLibrary, showInLibrary } from './library.js';
 import { mountBook } from './book.js';
 import { openTransition, closeTransition } from './transitions.js';
 import { isAnimating, setAnimating, initDevPanel } from './animation.js';
-import { startLive, ensureMe, getBook, subscribe, setMyColor, isMine } from './state.js';
+import { startLive, ensureMe, getBook, getBooks, subscribe, setMyColor, isMine, wasRemoved } from './state.js';
 import { ME, ME_NAME, MY_COLOR, LIVE_COLORS, hasName, setMyName } from './identity.js';
 import { ROOM, liveEnabled, onStatus, onPresence, startPresence, setPresenceBook, onSaveError } from './sync.js';
 import { esc, inkFor, brandColor, toast } from './ui.js';
@@ -175,7 +175,9 @@ const STATUS_TEXT = {
 function whereText(p) {
   const book = p.book ? getBook(p.book) : null;
   if (!book) return 'In the library';
-  if (!isMine(book)) return 'In another book'; // don't show the names of books you're not in
+  // threats.md ("A second book without you"): never show which books other people are in,
+  // not even that they're in one you're not in.
+  if (!isMine(book)) return 'Online';
   const parts = [`In ${book.title}`];
   if (p.page) parts.push(p.page);
   if (p.editing) parts.push('editing');
@@ -258,7 +260,7 @@ function mountPresenceBar() {
     const p = people[f.id];
     if (!p) { toast(`${f.name} left`); stopFollow(); return; }
     const book = p.book ? getBook(p.book) : null;
-    if (p.book && (!book || !isMine(book))) { toast(`${p.name || f.name} is in a book you're not in`); stopFollow(); return; }
+    if (p.book && (!book || !isMine(book))) { toast(`You can't follow ${p.name || f.name} right now`); stopFollow(); return; }
     const want = book ? `#/book/${encodeURIComponent(book.id)}` : '#/';
     const there = book ? current?.type === 'book' && current.id === book.id : current?.type === 'library';
     if (!there && !isAnimating()) location.hash = want;
@@ -278,6 +280,29 @@ function mountPresenceBar() {
   });
   subscribe(() => { if (!list.hidden) render(); }); // book titles can change
 }
+
+// threats.md "Getting removed from the book": a private, neutral note, shown once, only to the person.
+// No announcement to the group. If they had the book open, they go back to the library.
+const SEEN_KEY = 'keepsake.removedSeen';
+function checkRemoved() {
+  let seen = [];
+  try { seen = JSON.parse(localStorage.getItem(SEEN_KEY)) || []; } catch { /* private mode */ }
+  const book = getBooks().find((b) => wasRemoved(b) && !isMine(b) && !seen.includes(b.id));
+  if (!book) return;
+  try { localStorage.setItem(SEEN_KEY, JSON.stringify([...seen, book.id])); } catch { /* private mode */ }
+  if (bookIdFromHash() === book.id) location.hash = '#/';
+  const dialog = document.getElementById('confirm');
+  if (!dialog || dialog.open) { toast(`You're no longer in ${book.title}`); return; }
+  dialog.innerHTML = `
+    <form method="dialog" class="confirm-box">
+      <h2 id="confirm-title">You're no longer in ${esc(book.title)}</h2>
+      <p>You can still make your own books, or join another one with its code.</p>
+      <div class="confirm-actions"><button class="pill-btn solid" value="ok">OK</button></div>
+    </form>`;
+  dialog.setAttribute('aria-labelledby', 'confirm-title');
+  dialog.showModal();
+}
+subscribe(checkRemoved);
 
 async function startLiveMode() {
   mountPresenceBar();

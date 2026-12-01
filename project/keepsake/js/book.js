@@ -72,12 +72,10 @@ export function mountBook(root, bookId) {
           <h1>${esc(book.title)}</h1>
           <p id="page-label" aria-live="polite"></p>
           <p class="page-sub" id="page-sub"></p>
-          <div class="book-actions">
-            <button type="button" class="pill-btn edit-pill" data-action="toggle-edit" aria-pressed="false">Edit</button>
-          </div>
         </div>
         <div class="book-top-right">
           <div class="book-here" aria-label="Who's in this book now"></div>
+          <button type="button" class="pill-btn edit-pill" data-action="toggle-edit" aria-pressed="false">Edit</button>
           <button type="button" class="icon-btn glass" data-action="camera-roll" aria-label="Camera roll: every photo and video in this book" title="Camera roll" aria-haspopup="dialog">${ROLL_ICON}</button>
           <button type="button" class="icon-btn glass" data-action="overview" aria-label="See all spreads" aria-haspopup="dialog">${ICONS.grid}</button>
         </div>
@@ -96,10 +94,14 @@ export function mountBook(root, bookId) {
           </div>
           <div class="live-layer" aria-hidden="true"></div>
           <div class="by-layer"><span class="by-tag" aria-hidden="true" hidden></span><button type="button" class="sel-x" hidden aria-label="Remove">×</button><button type="button" class="sel-lock" hidden aria-label="Lock in place">${ICONS.unlock}</button></div>
-        </div>
-        <div class="turn-controls">
-          <button type="button" class="icon-btn glass small" data-action="prev" aria-label="Previous spread">${CHEVRON_LEFT}</button>
-          <button type="button" class="icon-btn glass small" id="next-btn" data-action="next" aria-label="Next spread">${CHEVRON_RIGHT}</button>
+          <!-- 11/30 crit: a folded corner on each outer page corner, a cue to turn the page like a real book -->
+          <button type="button" class="page-curl left" data-action="curl-prev" aria-label="Turn back a page" title="Turn back"><span class="curl-fold" aria-hidden="true"></span></button>
+          <button type="button" class="page-curl right" data-action="curl-next" aria-label="Turn the page" title="Turn the page"><span class="curl-fold" aria-hidden="true"></span><span class="curl-hint" aria-hidden="true">turn the page</span></button>
+          <!-- 11/30 crit: the arrows sit on either side of the book, not under it -->
+          <div class="turn-controls">
+            <button type="button" class="icon-btn small turn-btn" data-action="prev" aria-label="Previous spread">${CHEVRON_LEFT}</button>
+            <button type="button" class="icon-btn small turn-btn" id="next-btn" data-action="next" aria-label="Next spread">${CHEVRON_RIGHT}</button>
+          </div>
         </div>
       </main>
       <nav class="phone-bar" aria-label="Pages">
@@ -119,6 +121,14 @@ export function mountBook(root, bookId) {
     </div>`;
 
   const spreadEl = root.querySelector('#spread');
+  // 11/30 crit: until someone has turned a page once, the corner gently lifts with "turn the page".
+  const TURNED_KEY = 'keepsake.turnedPage';
+  const hasTurned = () => { try { return localStorage.getItem(TURNED_KEY) === '1'; } catch { return true; } };
+  root.querySelector('.book-view').classList.toggle('curl-hint-on', !hasTurned());
+  function markTurned() {
+    try { localStorage.setItem(TURNED_KEY, '1'); } catch { /* private mode */ }
+    root.querySelector('.book-view')?.classList.remove('curl-hint-on');
+  }
   const leftEl = root.querySelector('#page-left');
   const rightEl = root.querySelector('#page-right');
   const overview = root.querySelector('#overview');
@@ -143,6 +153,8 @@ export function mountBook(root, bookId) {
     root.querySelector('.edges.right').innerHTML = edgesHtml(after);
     root.querySelectorAll('[data-action="prev"]').forEach((b) => { b.disabled = index === 0; });
     root.querySelectorAll('[data-action="next"]').forEach((b) => { b.disabled = index >= total() - 1; });
+    root.querySelector('.page-curl.left').hidden = index === 0;
+    root.querySelector('.page-curl.right').hidden = index >= total() - 1;
     // On the last spread, the arrow under the book becomes "+ Add pages" (11/21: add pages where you run out of them).
     const nextBtn = root.querySelector('#next-btn');
     const atEnd = index >= total() - 1;
@@ -304,6 +316,7 @@ export function mountBook(root, bookId) {
     }
     announce(`${spreadTitle(book, index)}, ${ppLabel(index)}`);
     turning = false;
+    markTurned();
   }
 
   function jumpTo(target) {
@@ -552,6 +565,8 @@ export function mountBook(root, bookId) {
     prev: () => { stopFollow(); pageStep(-1); },
     next: () => { stopFollow(); pageStep(1); },
     'phone-next': () => { stopFollow(); pageStep(1); },
+    'curl-prev': () => { stopFollow(); pageStep(-1); },
+    'curl-next': () => { stopFollow(); pageStep(1); },
     'zoom-fit': () => resetZoom(),
     'add-another': () => { hideAdded(); setSheet(true); },
     overview: openOverview,
@@ -641,6 +656,10 @@ export function mountBook(root, bookId) {
     if (editMode) return; // in Edit mode the editor handles it
     const el = event.target.closest('.page-inner .pi-photo');
     if (!el || !currentSpread()) return;
+    // 11/30 crit: only the person who added a photo can edit it, so don't open Edit for anyone else's.
+    const sp = currentSpread();
+    const item = [...sp.leftPage.items, ...sp.rightPage.items].find((i) => i.id === el.dataset.id);
+    if (item && !item.slot && !canChange(book, item)) return;
     if (isPhone()) side = el.closest('.page.right') ? 'right' : 'left';
     setEditMode(true);
     if (editMode) editor.editPhoto(el.dataset.id);
@@ -1038,7 +1057,7 @@ export function mountBook(root, bookId) {
         const where = `${p.page || ''}${p.editing ? ' · editing' : ''}`;
         const same = p.spread === spreadKey();
         return `<button type="button" class="here-face${same ? ' is-same' : ''}" data-action="go-to-person" data-spread="${esc(p.spread || '')}"
-          style="--live:${esc(brandColor(p.color || '#9B9090'))};color:${inkFor(p.color || '#3D6FE0')}" title="${esc(`${p.name}${where ? ` · ${where}` : ''}`)}"
+          style="--live:${esc(brandColor(p.color || '#9B9090'))};color:${inkFor(p.color || '#9B9090')}" title="${esc(`${p.name}${where ? ` · ${where}` : ''}`)}"
           aria-label="${esc(`${p.name}${where ? `, ${where}` : ''}. Go to their pages`)}">${esc(String(p.name || '?').trim().charAt(0).toUpperCase())}</button>`;
       }).join('')}
       <span class="here-pill is-live"><span class="here-dot" aria-hidden="true"></span>${inBook.length + 1} here now</span>`;

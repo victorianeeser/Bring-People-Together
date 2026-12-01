@@ -245,9 +245,36 @@ export async function clearRemotePhotos() {
 // cursors/<id>  = { book, spread, x, y, sel }                    (changes many times a second)
 // Both are removed when the person closes the tab.
 let presence = {};
+let rawPresence = {};
+let rawCursors = {};
+let myId = null;
 let myPresence = null;
 let myPlace = { book: '', spread: '', page: '', editing: false }; // kept even before presence starts
 const presenceListeners = new Set();
+
+// Blocking (threats.md, "Feeling watched"): someone you block doesn't see you here, your cursor or
+// where you are, and you don't see them. Your blocks are kept in this browser and shared with your presence
+// so the other person's app can leave you out.
+const BLOCK_KEY = 'keepsake.blocked';
+let blocked = (() => { try { return JSON.parse(localStorage.getItem(BLOCK_KEY)) || []; } catch { return []; } })();
+export const isBlocked = (id) => blocked.includes(id);
+export function setBlocked(id, on) {
+  blocked = on ? [...new Set([...blocked, id])] : blocked.filter((x) => x !== id);
+  try { localStorage.setItem(BLOCK_KEY, JSON.stringify(blocked)); } catch { /* private mode */ }
+  setPresence({ blocks: blocked.length ? blocked : null });
+  applyBlocks();
+}
+const hiddenFromMe = (id, p) => id !== myId && (blocked.includes(id) || (Array.isArray(p?.blocks) && p.blocks.includes(myId)));
+function applyBlocks({ people = true, moves = true } = {}) {
+  if (people) {
+    presence = Object.fromEntries(Object.entries(rawPresence).filter(([id, p]) => !hiddenFromMe(id, p)));
+    presenceListeners.forEach((fn) => fn(presence));
+  }
+  if (moves) {
+    cursors = Object.fromEntries(Object.entries(rawCursors).filter(([id]) => !hiddenFromMe(id, rawPresence[id])));
+    cursorListeners.forEach((fn) => fn(cursors));
+  }
+}
 
 export function onPresence(fn) {
   presenceListeners.add(fn);
@@ -262,7 +289,8 @@ export async function startPresence(me) {
     ref: roomRef(`presence/${me.id}`),
     cursorRef: roomRef(`cursors/${me.id}`),
   };
-  myPlace = { ...myPlace, name: me.name, color: me.color };
+  myId = me.id;
+  myPlace = { ...myPlace, name: me.name, color: me.color, ...(blocked.length ? { blocks: blocked } : {}) };
   api.onValue(api.ref(api.db, '.info/connected'), (snap) => {
     if (!snap.val()) return;
     api.onDisconnect(myPresence.ref).remove();
@@ -270,20 +298,20 @@ export async function startPresence(me) {
     api.set(myPresence.ref, { ...myPlace, at: api.serverTimestamp() });
   });
   api.onValue(roomRef('presence'), (snap) => {
-    presence = snap.val() || {};
+    rawPresence = snap.val() || {};
     // If someone else here has your color, one of you (the later id) switches to a color nobody is using.
-    const others = Object.entries(presence).filter(([id]) => id !== me.id);
+    const others = Object.entries(rawPresence).filter(([id]) => id !== me.id);
     const taken = new Set(others.map(([, p]) => p.color));
     const clash = others.some(([id, p]) => p.color === myPlace.color && id < me.id);
-    if (presence[me.id] && clash && me.palette) {
+    if (rawPresence[me.id] && clash && me.palette) {
       const free = me.palette.find((c) => !taken.has(c));
       if (free) setPresence({ color: free });
     }
-    presenceListeners.forEach((fn) => fn(presence));
+    applyBlocks();
   });
   api.onValue(roomRef('cursors'), (snap) => {
-    cursors = snap.val() || {};
-    cursorListeners.forEach((fn) => fn(cursors));
+    rawCursors = snap.val() || {};
+    applyBlocks({ people: false });
   });
 }
 

@@ -4,6 +4,7 @@
 
 import { putPhoto, putVideo, resizeImage } from './storage.js';
 import { ME } from './identity.js';
+import { isHidden } from './moderation.js';
 import { toast } from './ui.js';
 
 export const MAX_VIDEO_MB = 7; // the database stores up to 10 MB per value, and sharing makes a file about a third bigger
@@ -62,7 +63,13 @@ export function addToRoll(book, entries) {
 // Every photo and video in the book, newest first: the camera roll plus anything already on a page
 // (photos added before the camera roll existed). Keys start with the upload time, so they sort by it.
 export function rollOf(book) {
-  const seen = new Map();
+  // A photo that's hidden (reported, "This is me. Hide it.", or removed for everyone) leaves the camera roll too.
+  const hiddenKeys = new Set();
+  for (const spread of book.spreads) {
+    for (const item of [...spread.leftPage.items, ...spread.rightPage.items]) if (item.photoKey && isHidden(item)) hiddenKeys.add(item.photoKey);
+  }
+  const seen = new Map(); // keys already listed (hidden ones count as listed, so they're never added)
+  for (const key of hiddenKeys) seen.set(key, null);
   for (const e of book.roll || []) if (!seen.has(e.key)) seen.set(e.key, e);
   for (const spread of book.spreads) {
     for (const item of [...spread.leftPage.items, ...spread.rightPage.items]) {
@@ -71,7 +78,7 @@ export function rollOf(book) {
       }
     }
   }
-  return [...seen.values()].sort((a, b) => (b.at || 0) - (a.at || 0));
+  return [...seen.values()].filter(Boolean).sort((a, b) => (b.at || 0) - (a.at || 0));
 }
 
 function timeOf(key) {

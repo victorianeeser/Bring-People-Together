@@ -201,7 +201,7 @@ The textures are in [`brand/textures/`](brand/textures/) (`grain.svg`, `fibers.s
 
 **Save** applies it for everyone, and Undo takes it back.
 
-**Who can edit a photo.** Anyone in the book can edit any photo or video: crop, frame, filter, move and resize, with no permission messages. Removing one stays with the person who added it (and the book's creator), so nobody can delete someone else's photos. The side panel says "Anyone can edit it. Only Tori can remove it." Stickers and notes still follow the original rule: only the person who added them (or the book's creator) can change them.
+**Who can edit a photo.** *Changed 11/30 (crit):* only the person who added a photo or video (or the book's creator) can crop, frame, filter, move, resize or remove it, the same rule as stickers and notes. See [11/30 crit fixes](#1130-crit-fixes-maya).
 
 ## Editing the page (11/19, from the 11/18 crit)
 
@@ -222,11 +222,43 @@ The textures are in [`brand/textures/`](brand/textures/) (`grain.svg`, `fibers.s
 ## Invite-only fixes (11/19, from the 11/18 crit)
 
 - **A book link doesn't open a book you're not in.** Opening a link to someone else's book (like `#/book/book-ixd415`) shows "This book is invite only" with **Join with a code**. Once you join with the right code, the book opens. Your library only ever shows the books you've joined.
-- **The who's here list doesn't name books you're not in.** It says "In another book" instead.
+- **The who's here list doesn't name books you're not in.** It says "Online" instead (changed 11/30, so it doesn't even show that someone is in a book you're not in).
 - **Delete only removes the book for you.** If anyone else is in the book, Delete becomes **Remove from my books**: it leaves your library and stays for everyone else, and you can join again with its code. It's only deleted for good when you're the last person in it.
 - **Reset demo data is hidden in the class room** (`?room=class`), because it wipes every book for everyone. It still shows in test rooms.
 
 People who used the 11/13 version before invite codes were added to every book automatically, and they're still members of those books.
+
+## 11/30 crit fixes (Maya)
+
+From the [11/30 crit notes](../../notes/crit/2026-11-30/crit-notes.md).
+
+**Buttons around the book**
+- **Arrows on either side of the book**, not under it. On the last pages, the right arrow becomes **+ Add pages**.
+- **No containers until you hover.** The back, camera roll and all-pages buttons, the arrows, Edit and "← back to contents" have no circle or pill around them until you point at them.
+- **Edit moved to the side**, next to who's here in the top right (it was in the middle under the title). While you're editing, the Edit panel's **Done editing** takes its place. Phones still use **Edit page** in the bottom bar.
+
+**Turning pages**
+- **A folded corner** on the outer bottom corner of each page, like a real book. It lifts when you point at it, and clicking or tapping it turns the page. Until someone has turned a page once, the corner lifts on its own a few times with a small "turn the page" note.
+
+**Live presence**
+- **"here now" in one place.** Inside a book, it's only in the top right. The bottom-left Live bar stays in the library, and inside a book it only comes back to show who you're following.
+
+**Photos**
+- **Only the person who added a photo can change it** (crop, frame, filter, move, resize, remove), plus the book's creator. Everyone else sees "Added by Wren. Only Wren can change it." Double-clicking someone else's photo does nothing. Whoever fills an empty layout frame is the one who added that photo.
+
+**Safety (every threat in [threats.md](../../threats.md) that applies to what the app has)**
+- **"This is me. Hide it."** Select someone else's photo in Edit mode and click **This is me. Hide it**. It's hidden for the whole group right away, without asking the person who posted it, and nobody is told who hid it. *(Unflattering or private photos)*
+- **Hidden photos leave the camera roll too.** Before, a reported or removed photo was gone from the page but still in Recently uploaded and the camera roll.
+- **Block.** Click the circles next to a book in the library, then **Block** under someone's name. They don't see you in who's here, your cursor or where you are, and you don't see them. **Unblock** undoes it. *(Feeling watched)*
+- **Remove someone from the book.** Only the person who made the book sees **Remove** under each name. Nobody else is told. The removed person gets a private note ("You're no longer in Crit test"), goes back to the library if they had the book open, and can't join again with the code. *(Getting removed from the book, The class demo book)*
+- **Never shows which books other people are in.** The who's here list says "Online" for someone in a book you're not in, and following them says "You can't follow them right now." *(A second book without you)*
+
+Already covered before 11/30: credit on everything, own-only edits, reports (hidden after 2, intimate photos right away with Take It Down and StopNCII), the add limit, and removing photo location. The threats about reminders, "Can't decide?", exports and memories don't apply yet because the app doesn't have those features. Not built: "the person in the photo can remove anything added on top of it" (the app doesn't know who's in a photo) and keeping a copy of your own photos after being removed.
+
+**Profile circles**
+- **The letter sits in the middle** of every circle, at every size.
+- **The bucket list's "who's in" circles** were 16px with a 7px letter in dark red on gray. They're now at least 18px, with the same letter color as every other circle (white on dark colors, dark red on light ones), and always a capital letter.
+- **Stacked circles overlap less**, so the letter underneath isn't covered.
 
 ## Edit cover and a simpler home page (11/21, Victoria)
 
@@ -303,7 +335,7 @@ If two people edit the **same spread** at the exact same moment, the last save w
 ## Safety features (from [threats.md](../../threats.md))
 
 - **Every photo, note and sticker shows who added it.** Hover over it, or select it in Edit mode, to see a tag with their name in their color. Nothing is anonymous. *(Mean captions and stickers)*
-- **You can only change your own things.** In Edit mode you can select anyone's item, but only the person who added it can move, resize, rotate, recolor, edit or remove it. The person who **made the book** can change anything. Undo only brings back your own things, so it can never erase what someone else added. Things in the demo books from before this feature have no name on them, so anyone can still change them. *(Erasing someone from the year)*
+- **You can only change your own things** (photos too, since 11/30). In Edit mode you can select anyone's item, but only the person who added it can move, resize, rotate, recolor, edit or remove it. The person who **made the book** can change anything. Undo only brings back your own things, so it can never erase what someone else added. Things in the demo books from before this feature have no name on them, so anyone can still change them. *(Erasing someone from the year)*
 - **Report.** Select someone else's photo, note or sticker in Edit mode and click **Report**, or open a plan on the bucket list and click **Report this plan**. It's hidden for you right away and hidden for everyone after **2 reports**. Reporting an **intimate photo** removes it for everyone on the first report and shows links to [Take It Down](https://takeitdown.ncmec.org/) and [StopNCII](https://stopncii.org/). Reported things stay in the database (hidden), so they could be reviewed. *(Mean captions, Piling on, Pressure to do risky things, An ex who's still in the group)*
 - **A limit on piling on.** One person can add at most **10 things to a spread per minute**. After that they're told how many seconds to wait. *(Piling on)*
 - **Photo location is removed.** Every uploaded photo is redrawn and saved as a new JPEG, which drops the hidden location (GPS) info. *(Location in photos)*

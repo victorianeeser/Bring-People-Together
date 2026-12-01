@@ -9,7 +9,7 @@ Due by Monday, December 7
 
 Due by Wednesday, December 2
 
-- **Maya:** refine the prototype based on the [11/30 crit notes](notes/crit/2026-11-30/crit-notes.md)
+- **Maya:** refine the prototype based on the [11/30 crit notes](notes/crit/2026-11-30/crit-notes.md) ([what changed](project/keepsake/README.md#1130-crit-fixes-maya)) ✅ **Done**
 
 Due by Monday, November 23
 

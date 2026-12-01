@@ -90,10 +90,24 @@ export function leaveBook(bookId) {
   return true;
 }
 
+// The book's creator can take someone out of it (threats.md: "Getting removed from the book" and
+// "The class demo book"). Nobody else is told. The removed person gets a private, neutral message,
+// and can't join again with the code.
+export const wasRemoved = (book) => Array.isArray(book?.removed) && book.removed.includes(ME);
+export function removeMember(bookId, memberId) {
+  const book = getBook(bookId);
+  if (!book || book.createdBy !== ME || memberId === ME) return false;
+  book.members = book.members.filter((m) => m.id !== memberId);
+  for (const item of book.bucketList) item.whosIn = item.whosIn.filter((id) => id !== memberId);
+  book.removed = [...new Set([...(Array.isArray(book.removed) ? book.removed : []), memberId])];
+  commit();
+  return true;
+}
+
 // Adds you to a book you picked.
 export function joinBook(bookId) {
   const book = getBook(bookId);
-  if (!book || !ME_NAME || isMine(book)) return false;
+  if (!book || !ME_NAME || isMine(book) || wasRemoved(book)) return false;
   book.members.push({ id: ME, name: ME_NAME, color: getMyColor() || nextColor(book) });
   commit();
   track(EVENTS.joinedBook, whichBook(bookId));
@@ -273,6 +287,17 @@ export function reportPageItem(bookId, itemId, options) {
   for (const spread of book?.spreads || []) {
     const item = [...spread.leftPage.items, ...spread.rightPage.items].find((i) => i.id === itemId);
     if (item) { addReport(item, options); commit(); track(EVENTS.reported, { kind: item.type }); return true; }
+  }
+  return false;
+}
+
+// "This is me. Hide it." (threats.md): hides a photo of yourself for the whole group, without asking
+// the person who posted it. It stays in the database (hidden), like a reported photo.
+export function hidePhotoOfMe(bookId, itemId) {
+  const book = getBook(bookId);
+  for (const spread of book?.spreads || []) {
+    const item = [...spread.leftPage.items, ...spread.rightPage.items].find((i) => i.id === itemId);
+    if (item) { item.removedForAll = true; item.hiddenAsMe = true; commit(); track(EVENTS.reported, { kind: 'photo of me' }); return true; }
   }
   return false;
 }

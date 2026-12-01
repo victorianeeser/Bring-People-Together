@@ -2,7 +2,7 @@
 // add photos (file picker or drag-and-drop), text, and stickers; undo and redo.
 // Every change saves right away. Item positions are percentages of the page.
 
-import { commit, reportPageItem } from './state.js';
+import { commit, reportPageItem, hidePhotoOfMe } from './state.js';
 import { track, EVENTS } from './analytics.js';
 import { ME } from './identity.js';
 import { canChange, canReport, adderOf, allowAdds } from './moderation.js';
@@ -15,7 +15,7 @@ import { openPhotoEditor } from './photoedit.js';
 import { putPhoto, resizeImage } from './storage.js';
 import { STICKERS, STICKER_COLORS, TRAY, ELEMENT_TRAY, stickerSvg, isBrandSticker, isTape } from './stickers.js';
 import { itemStyle, textFontSize, itemLabel, NOTE_ALIGNS, NOTE_LABELS } from './pages.js';
-import { esc, toast, announce, brandColor } from './ui.js';
+import { esc, toast, announce, brandColor, confirmDialog } from './ui.js';
 
 const svg = (body) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${body}</svg>`;
 const ROTATE_ICON = svg('<path d="M19 12a7 7 0 1 1-2.1-5M19 4v4.5h-4.5"/>');
@@ -78,6 +78,7 @@ export function panelHtml() {
             <button type="button" class="pill-btn small danger-text sel-remove" data-edit="delete">Remove</button>
           </div>
         </div>
+        <button type="button" class="link-btn report-btn" data-edit="hide-me" hidden>This is me. Hide it</button>
         <button type="button" class="link-btn report-btn" data-edit="report" hidden>Report</button>
       </section>
 
@@ -307,13 +308,14 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
   const save = () => commit();
   // Only your own things (or anything, if you made the book) can be moved, changed or removed.
   const mine = (found) => Boolean(found) && canChange(book, found.item);
-  // Photos and videos are a group thing: anyone in the book can edit them (crop, frame, filter, move, resize).
-  // Removing one still stays with the person who added it (and the book's creator).
-  const canEdit = (found) => mine(found) || (Boolean(found) && found.item.type === 'photo');
+  // 11/30 crit: photos follow the same rule as notes and stickers. Only the person who added a photo
+  // (or the book's creator) can crop, filter, move, resize or remove it. Everyone else can still report it,
+  // or hide a photo of themselves ("This is me. Hide it.", threats.md).
+  const canEdit = mine;
   function explainLocked(found) {
     const adder = adderOf(book, found.item);
     const who = adder?.name || 'the person who added it';
-    toast(found.item.type === 'photo' ? `Only ${who} can remove this. You can report it if it's not OK.` : `Only ${who} can change this. You can report it if it's not OK.`);
+    toast(found.item.type === 'photo' ? `Only ${who} can change this photo. If it's you, you can hide it.` : `Only ${who} can change this. You can report it if it's not OK.`)
   }
   // A cap on how fast one person can add things to a spread (threats.md: "Piling on").
   function underLimit(spread, count = 1) {
@@ -367,7 +369,7 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
       credit.hidden = !adder;
       if (adder) {
         credit.innerHTML = `Added by <span class="credit-name" style="--by:${esc(brandColor(adder.color))}">${adder.id === ME ? 'you' : esc(adder.name)}</span>`
-          + (mine(found) ? '' : item.type === 'photo' ? `. Anyone can edit it. Only ${esc(adder.name)} can remove it.` : `. Only ${esc(adder.name)} can change it.`);
+          + (mine(found) ? '' : `. Only ${esc(adder.name)} can change it.`);
       }
       panel.querySelector('#sel-edit-tools').hidden = !canEdit(found);
       const locked = Boolean(item.locked);
@@ -376,6 +378,7 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
       panel.querySelector('#selected-tools').classList.toggle('is-locked', locked);
       panel.querySelector('[data-edit="delete"]').hidden = !mine(found);
       panel.querySelector('[data-edit="report"]').hidden = !canReport(item);
+      panel.querySelector('[data-edit="hide-me"]').hidden = !canReport(item) || item.type !== 'photo' || Boolean(item.slot);
       rotateInput.value = Math.round(item.rotation || 0);
       panel.querySelector('#sel-rotate-out').textContent = `${Math.round(item.rotation || 0)}°`;
       sizeInput.value = Math.round(item.width);
@@ -645,6 +648,7 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
     record(snap);
     const { item } = again;
     item.photoKey = entry.key;
+    item.addedBy = ME; // whoever fills an empty frame added that photo, so it's theirs to change
     if (entry.video) item.video = true;
     item.srcAspect = entry.aspect || 0.78;
     item.crop = cropToSlot(item.srcAspect, item.aspect || 0.78);
@@ -721,7 +725,7 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
     const found = find(selectedId);
     if (!found || !canEdit(found) || !underLimit(found.spread)) return;
     record();
-    const { reports, removedForAll, ...rest } = JSON.parse(JSON.stringify(found.item));
+    const { reports, removedForAll, hiddenAsMe, ...rest } = JSON.parse(JSON.stringify(found.item));
     const copy = { ...rest, addedBy: ME, id: uid('pi'), x: found.item.x + 4, y: found.item.y + 4, z: topZ(found.spread) + 1 };
     found.page.items.push(copy);
     save();
@@ -768,6 +772,23 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
     redraw();
     if (result.intimate) showTakeDownHelp();
     else toast("Reported. It's hidden for you now.");
+  }
+
+  // "This is me. Hide it." (threats.md: Unflattering or private photos). Anyone can hide a photo of
+  // themselves for the whole group, without asking the person who posted it.
+  async function hideMeSelected() {
+    const found = find(selectedId);
+    if (!found || found.item.type !== 'photo' || !canReport(found.item)) return;
+    const ok = await confirmDialog({
+      title: 'Hide this photo for everyone?',
+      body: "It's hidden for the whole group right away. Nobody is told who hid it.",
+      confirmLabel: 'Hide it',
+    });
+    if (!ok) return;
+    hidePhotoOfMe(book.id, found.item.id);
+    selectedId = null;
+    redraw();
+    toast('Hidden for everyone');
   }
 
   // ---- Text editing (type right on the page) ----
@@ -1243,6 +1264,7 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
     backward: () => restack(-1),
     duplicate,
     report: reportSelected,
+    'hide-me': hideMeSelected,
     undo: () => undo(),
     redo: () => undo(true),
   };

@@ -1,6 +1,6 @@
 // "Join a book": books are invite-only. You type the code a friend sent you to join their book.
 
-import { findByCode, joinBook, isMine } from './state.js';
+import { findByCode, joinBook, isMine, wasRemoved } from './state.js';
 import { toast } from './ui.js';
 
 export function openJoinBooks({ onJoined } = {}) {
@@ -39,6 +39,7 @@ export function openJoinBooks({ onJoined } = {}) {
     if (!input.value.trim()) { fail('Type the invite code first.'); return; }
     const book = findByCode(input.value);
     if (!book) { fail("There's no book with that code. Check it and try again."); return; }
+    if (wasRemoved(book)) { fail("You can't join this book."); return; }
     dialog.close();
     if (isMine(book)) toast(`You're already in "${book.title}"`);
     else { joinBook(book.id); toast(`Joined "${book.title}"`); }

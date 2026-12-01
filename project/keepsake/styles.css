@@ -2319,3 +2319,121 @@ body { background-image: radial-gradient(ellipse 70% 60% at 50% 46%, var(--bg-ce
   /* The bucket list fills the screen down to the bottom bar (it scrolls inside). */
   .book-view.single:has(.spread.is-toc) .spread-area { height: max(var(--page-h), calc(100dvh - 230px)); }
 }
+
+/* ==================================================================
+   11/30 crit (Maya): calmer buttons around the book, a cue to turn the
+   page, "here now" in one place, and profile circles that fit.
+   ================================================================== */
+
+/* ---- Profile circles: the letter sits in the middle at every size ---- */
+.avatar, .here-face, .presence-face {
+  place-items: center; box-sizing: border-box; flex: none; overflow: hidden;
+  padding: 0.1em 0 0; /* Avenir's capitals sit a little high in their line, this centers them */
+  line-height: 1; letter-spacing: 0; text-align: center; white-space: nowrap; text-transform: uppercase;
+}
+/* Circles on the page (who's in on the bucket list) were 16px with a 7px letter. Never smaller than 18px. */
+.page .avatar { width: max(18px, 4.6cqw); height: max(18px, 4.6cqw); margin-left: min(-3px, -1cqw); font-size: max(8.5px, 2.1cqw); }
+.toc-by .avatar { width: max(18px, 3.6cqw); height: max(18px, 3.6cqw); margin-left: 0; font-size: max(8.5px, 1.7cqw); }
+.page .avatars .avatar:first-child { margin-left: 0; }
+/* Stacked circles overlap a little, not enough to cover the letter */
+.avatars .avatar, .here-face, .presence-faces .presence-face { margin-left: -4px; }
+.avatars .avatar:first-child, .here-face:first-of-type, .presence-faces .presence-face:first-child { margin-left: 0; }
+/* "just you" / "2 here now": text centered in the pill */
+.here-pill { min-height: 28px; padding: 0 12px; line-height: 1; }
+
+/* ---- "here now" in one place: inside a book it's the top right, so the bottom-left bar steps aside
+   (it comes back only to show who you're following) ---- */
+body:has(.book-view:not(.missing)) .presence-bar:not(.is-following) { display: none; }
+body:has(.book-view:not(.missing)) .presence-bar .presence-toggle,
+body:has(.book-view:not(.missing)) .presence-bar .presence-list { display: none; }
+
+/* ---- No containers until you hover: back, camera roll, all pages, arrows, Edit, back to contents ---- */
+.book-top .icon-btn.glass { background: transparent; border-color: transparent; }
+.book-top .icon-btn.glass:hover, .book-top .icon-btn.glass:focus-visible { background: var(--glass); border-color: var(--glass-line); }
+.turn-btn { border: 1px solid transparent; background: transparent; color: var(--ink); }
+.turn-btn svg { width: 24px; height: 24px; }
+.turn-btn:not(:disabled):hover, .turn-btn:focus-visible { background: var(--glass); border-color: var(--glass-line); }
+.turn-btn:disabled { opacity: 0; pointer-events: none; }
+.book-top-right .edit-pill:not([aria-pressed="true"]) { background: transparent; border-color: transparent; color: var(--ink); font-weight: 700; }
+.book-top-right .edit-pill:not([aria-pressed="true"]):hover,
+.book-top-right .edit-pill:not([aria-pressed="true"]):focus-visible { background: var(--glass); border-color: var(--glass-line); }
+.book-top-right .edit-pill.is-off { display: none; }
+.book-view.editing .book-top-right .edit-pill { display: none; } /* the Edit panel has its own Done editing */
+.back-contents { background: transparent; }
+button.back-contents:hover, button.back-contents:focus-visible { background: #F6E9E6; }
+
+/* ---- Phones keep their bottom bar: Edit page lives there ---- */
+.book-view.phone .book-top-right .edit-pill { display: none; }
+
+/* ---- Arrows on either side of the book (computers and tablets) ---- */
+@media (min-width: 701px) {
+  .spread-area > .turn-controls { display: block; position: absolute; inset: 0; z-index: 3; margin: 0; pointer-events: none; }
+  .turn-controls .turn-btn { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: auto; }
+  .turn-controls .turn-btn[data-action="prev"] { right: calc(100% + 34px); }
+  .turn-controls #next-btn { left: calc(100% + 34px); }
+  /* On the last pages, the right arrow becomes "+ add pages": a circle with the words under it */
+  .turn-controls #next-btn.is-add {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; width: auto; height: auto; padding: 8px 6px;
+    border-radius: 16px; border-color: transparent; background: transparent; color: var(--ink); font: 700 12px/1.1 var(--ui); white-space: nowrap;
+  }
+  .turn-controls #next-btn.is-add:hover, .turn-controls #next-btn.is-add:focus-visible { background: var(--glass); border-color: var(--glass-line); }
+  .turn-controls #next-btn.is-add svg {
+    width: 34px; height: 34px; padding: 8px; box-sizing: border-box; border: 1.5px dashed var(--glass-line); border-radius: 50%;
+  }
+}
+
+/* ---- Turning the page: a folded corner on the outer corners, like a real book ---- */
+.page-curl {
+  position: absolute; bottom: 0; z-index: 14; width: 56px; height: 56px; padding: 0; border: 0; background: none; cursor: pointer;
+}
+.page-curl[hidden], .book-view.editing .page-curl, .book-view.picking .page-curl { display: none; }
+.page-curl.right { right: 0; }
+.page-curl.left { left: 0; }
+.curl-fold {
+  position: absolute; bottom: 0; width: 30px; height: 30px;
+  transition: width 0.22s var(--ease), height 0.22s var(--ease);
+}
+/* The corner folds over: the back of the paper (with a soft shadow under its edge) on the inside,
+   and the background showing where the corner lifted away */
+.page-curl.right .curl-fold {
+  right: 0; border-top-left-radius: 8px;
+  background: linear-gradient(to top left, #EFE1DE 0 49%, rgba(81, 12, 13, 0.28) 50%, #F4EBE6 52%, #FFFFFF 85%);
+  box-shadow: -3px -3px 6px -3px rgba(81, 12, 13, 0.25);
+}
+.page-curl.left .curl-fold {
+  left: 0; border-top-right-radius: 8px;
+  background: linear-gradient(to top right, #EFE1DE 0 49%, rgba(81, 12, 13, 0.28) 50%, #F4EBE6 52%, #FFFFFF 85%);
+  box-shadow: 3px -3px 6px -3px rgba(81, 12, 13, 0.25);
+}
+.page-curl:hover .curl-fold, .page-curl:focus-visible .curl-fold { width: 44px; height: 44px; }
+.page-curl:focus-visible { outline: none; }
+.curl-hint {
+  position: absolute; right: 40px; bottom: 30px; padding: 3px 10px 4px; border-radius: 999px; background: var(--k-paper, #FBF5F1);
+  box-shadow: 0 2px 8px rgba(81, 12, 13, 0.14); color: var(--ink); font: 400 15px/1.1 var(--hand); white-space: nowrap;
+  opacity: 0; transform: translateY(4px); transition: opacity 0.2s, transform 0.2s; pointer-events: none;
+}
+.page-curl:hover .curl-hint, .page-curl:focus-visible .curl-hint { opacity: 1; transform: none; }
+/* Until you've turned a page once, the corner lifts now and then, with "turn the page" */
+.book-view.curl-hint-on .page-curl.right .curl-fold { animation: curl-lift 2.6s var(--ease) 1s 3; }
+.book-view.curl-hint-on .page-curl.right .curl-hint { animation: curl-say 7.8s ease 1s 1 both; }
+@keyframes curl-lift { 0%, 60%, 100% { width: 30px; height: 30px; } 30% { width: 46px; height: 46px; } }
+@keyframes curl-say { 0% { opacity: 0; transform: translateY(4px); } 8%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .book-view.curl-hint-on .page-curl.right .curl-fold { animation: none; }
+}
+/* Phones: a bigger corner to tap; not while you're editing a page */
+@media (max-width: 700px) {
+  .book-view.single .page-curl { display: none; }
+  .page-curl { width: 48px; height: 48px; }
+}
+
+/* ---- People list: Block (anyone) and Remove (the book's creator), on a line under the name ---- */
+.people-pop li:has(.people-tools) { flex-wrap: wrap; row-gap: 2px; }
+.people-tools { display: flex; gap: 14px; width: 100%; padding-left: 40px; }
+.people-tool {
+  padding: 0; border: 0; background: none; color: var(--on-dark-muted); cursor: pointer;
+  font: 600 var(--t-tiny, 12px)/1.3 var(--ui); text-decoration: underline; text-underline-offset: 2px;
+}
+.people-tool:hover, .people-tool:focus-visible { color: var(--ink); }
+.people-tool.danger-text { color: var(--danger, #B3261E); }
+.people-tool[aria-pressed="true"] { color: var(--ink); }
