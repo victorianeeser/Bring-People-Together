@@ -112,7 +112,5 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 ## Nov 30
 
 - **Leandra:** added [crit notes](notes/crit/2026-11-30/crit-notes.md) from class
-
-## Nov 30
-
-- **Maya:** marked everyone's user testing done and made the next [to do list](todo.md): 7 more user tests each, plus refining the prototype from the [11/30 crit notes](notes/crit/2026-11-30/crit-notes.md) and starting on the presentation. Added photo, safety and profile circle items to the [crit notes](notes/crit/2026-11-30/crit-notes.md)
+- **Victoria:** wrote up [user testing notes](notes/victoria/2026-11-24/victoria-user-testing.md) by date (11/22, 11/24, 11/27), 20 people total, and updated [numbers](numbers.md)
+- **Maya:** marked everyone's user testing done and made the next [to do list](todo.md): 7 more user tests each and the presentation (12/7), and refining the prototype from the [11/30 crit notes](notes/crit/2026-11-30/crit-notes.md) (12/2). Added photo, safety and profile circle items to the crit notes
