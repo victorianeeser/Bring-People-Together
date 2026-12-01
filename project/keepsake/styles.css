@@ -2469,23 +2469,3 @@ button.season-tab:hover, button.season-tab:focus-visible,
 /* Bold or italic words inside those buttons (like the code in "Code IXD415") turn white too */
 :is(.pill-btn:not(.solid), .icon-btn, .invite-code, .menu-item, .side-btn, .label-chip, .page-bg-btn, .ce-chip, .pe-chip,
     .font-choice, .color-chip, .follow-chip, .mini-btn, #hover-weight):not(:disabled):is(:hover, :focus-visible) :is(strong, em, b) { color: inherit; }
-
-/* ---- Delete these pages (Maya, 11/30): a trash button in the book's header, and a clear button
-   at the bottom of the Edit panel's Page tab. Both ask first. ---- */
-.delete-pages-btn[hidden] { display: none; }
-.book-view.phone .book-top-right .delete-pages-btn { display: none; } /* phones: it's in the Edit page sheet */
-.edit-panel .delete-pages-pill {
-  display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%; margin: 22px 0 4px;
-  border-color: rgba(179, 38, 30, 0.45); color: var(--danger, #B3261E); font-weight: 700;
-}
-.delete-pages-pill svg { width: 16px; height: 16px; }
-:is(.book-top-right .delete-pages-btn, .edit-panel .delete-pages-pill, #hover-weight):not(:disabled):is(:hover, :focus-visible) { background: #8E1C16; border-color: #8E1C16; color: #FFFFFF; }
-
-/* Room beside the book for the arrows (and "+ Add pages"), so they're never cut off by the window edge
-   or the Edit panel. The book keeps 130px free on each side. */
-@media (min-width: 701px) {
-  :root { --page-h: min(calc(100vh - 164px), calc((100vw - 260px) / 1.5)); }
-  .book-view.editing { --page-h: min(calc(100vh - 164px), calc((100vw - var(--panel-w) - 260px) / 1.5)); }
-  .turn-controls .turn-btn[data-action="prev"] { right: calc(100% + 28px); }
-  .turn-controls #next-btn { left: calc(100% + 28px); }
-}

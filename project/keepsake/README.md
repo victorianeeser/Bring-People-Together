@@ -239,9 +239,6 @@ From the [11/30 crit notes](../../notes/crit/2026-11-30/crit-notes.md).
 
 - **White text on maroon when you hover any button** with words or an icon (season tabs, Add pages, Edit panel tabs, chips, menus, links, dialogs), so it's always readable. Buttons that show a picture (stickers, colors, backgrounds, layouts, photos) keep their outline on hover so the picture isn't covered. Checked on every screen with a contrast test.
 
-- **Delete these pages.** A trash button in the book's top right (on any pages except the bucket list), and a red **Delete these pages** button at the bottom of the Edit panel's **Page** tab (that's where it is on phones). Both ask first and delete the two pages you're on for everyone. Same rule as before: only if everything on them is yours, or it's your book. The trash in **All spreads** still works too. Pages come in pairs (a spread), so it deletes both.
-- **Room beside the book for the arrows**, so they're never cut off by the window edge or the Edit panel (the book is a little smaller to make space).
-
 **Turning pages**
 - **A folded corner** on the outer bottom corner of each page, like a real book. It lifts when you point at it, and clicking or tapping it turns the page. Until someone has turned a page once, the corner lifts on its own a few times with a small "turn the page" note.
 
