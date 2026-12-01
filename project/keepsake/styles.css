@@ -2341,26 +2341,30 @@ body { background-image: radial-gradient(ellipse 70% 60% at 50% 46%, var(--bg-ce
 /* "just you" / "2 here now": text centered in the pill */
 .here-pill { min-height: 28px; padding: 0 12px; line-height: 1; }
 
-/* ---- "here now" in one place: inside a book it's the top right, so the bottom-left bar steps aside
-   (it comes back only to show who you're following) ---- */
-body:has(.book-view:not(.missing)) .presence-bar:not(.is-following) { display: none; }
-body:has(.book-view:not(.missing)) .presence-bar .presence-toggle,
-body:has(.book-view:not(.missing)) .presence-bar .presence-list { display: none; }
+/* ---- "here now" in one place: the Live bar in the bottom-left corner shows the count everywhere
+   (home and in a book). The top right of a book keeps only the faces, no second count. ---- */
+.book-here .here-pill.is-live { display: none; }
 
-/* ---- No containers until you hover: back, camera roll, all pages, arrows, Edit, back to contents ---- */
-.book-top .icon-btn.glass { background: transparent; border-color: transparent; }
-.book-top .icon-btn.glass:hover, .book-top .icon-btn.glass:focus-visible { background: var(--glass); border-color: var(--glass-line); }
-.turn-btn { border: 1px solid transparent; background: transparent; color: var(--ink); }
-.turn-btn svg { width: 24px; height: 24px; }
-.turn-btn:not(:disabled):hover, .turn-btn:focus-visible { background: var(--glass); border-color: var(--glass-line); }
-.turn-btn:disabled { opacity: 0; pointer-events: none; }
-.book-top-right .edit-pill:not([aria-pressed="true"]) { background: transparent; border-color: transparent; color: var(--ink); font-weight: 700; }
+/* ---- Buttons around the book: one clear style, easy to see (paper with a maroon outline and a soft
+   shadow), filled in on hover. Back, camera roll, all pages, the arrows and Edit. ---- */
+.book-top .icon-btn.glass, .turn-btn, .book-top-right .edit-pill:not([aria-pressed="true"]) {
+  border: 1.5px solid rgba(81, 12, 13, 0.45); background: #FFFDF9; color: var(--ink);
+  box-shadow: 0 2px 6px rgba(81, 12, 13, 0.12);
+  transition: background-color 0.15s, color 0.15s, transform 0.15s var(--ease);
+}
+.book-top .icon-btn.glass:hover, .book-top .icon-btn.glass:focus-visible,
+.turn-btn:not(:disabled):hover, .turn-btn:focus-visible,
 .book-top-right .edit-pill:not([aria-pressed="true"]):hover,
-.book-top-right .edit-pill:not([aria-pressed="true"]):focus-visible { background: var(--glass); border-color: var(--glass-line); }
+.book-top-right .edit-pill:not([aria-pressed="true"]):focus-visible { background: var(--ink); border-color: var(--ink); color: #FFFDF9; }
+.turn-controls .icon-btn.turn-btn { width: 48px; height: 48px; }
+.turn-controls .icon-btn.turn-btn svg { width: 24px; height: 24px; stroke-width: 2.4; }
+.turn-btn:not(:disabled):hover { transform: translateY(-50%) scale(1.06); }
+.turn-btn:disabled { opacity: 0; pointer-events: none; }
+.book-top-right .edit-pill:not([aria-pressed="true"]) { min-height: 36px; padding: 0 18px; font-weight: 700; }
 .book-top-right .edit-pill.is-off { display: none; }
 .book-view.editing .book-top-right .edit-pill { display: none; } /* the Edit panel has its own Done editing */
-.back-contents { background: transparent; }
-button.back-contents:hover, button.back-contents:focus-visible { background: #F6E9E6; }
+button.back-contents { border: 0.3cqw solid rgba(81, 12, 13, 0.35); background: #FFFDF9; }
+button.back-contents:hover, button.back-contents:focus-visible { background: var(--ink); color: #FFFDF9; }
 
 /* ---- Phones keep their bottom bar: Edit page lives there ---- */
 .book-view.phone .book-top-right .edit-pill { display: none; }
@@ -2373,13 +2377,11 @@ button.back-contents:hover, button.back-contents:focus-visible { background: #F6
   .turn-controls #next-btn { left: calc(100% + 34px); }
   /* On the last pages, the right arrow becomes "+ add pages": a circle with the words under it */
   .turn-controls #next-btn.is-add {
-    display: flex; flex-direction: column; align-items: center; gap: 6px; width: auto; height: auto; padding: 8px 6px;
-    border-radius: 16px; border-color: transparent; background: transparent; color: var(--ink); font: 700 12px/1.1 var(--ui); white-space: nowrap;
+    display: flex; flex-direction: column; align-items: center; gap: 6px; width: auto; height: auto; padding: 10px 12px;
+    border-radius: 18px; font: 700 12px/1.1 var(--ui); white-space: nowrap;
   }
-  .turn-controls #next-btn.is-add:hover, .turn-controls #next-btn.is-add:focus-visible { background: var(--glass); border-color: var(--glass-line); }
-  .turn-controls #next-btn.is-add svg {
-    width: 34px; height: 34px; padding: 8px; box-sizing: border-box; border: 1.5px dashed var(--glass-line); border-radius: 50%;
-  }
+  .turn-controls #next-btn.is-add:hover { transform: translateY(-50%); }
+  .turn-controls #next-btn.is-add svg { width: 22px; height: 22px; }
 }
 
 /* ---- Turning the page: a folded corner on the outer corners, like a real book ---- */

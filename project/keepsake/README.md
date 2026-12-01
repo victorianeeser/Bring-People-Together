@@ -234,14 +234,14 @@ From the [11/30 crit notes](../../notes/crit/2026-11-30/crit-notes.md).
 
 **Buttons around the book**
 - **Arrows on either side of the book**, not under it. On the last pages, the right arrow becomes **+ Add pages**.
-- **No containers until you hover.** The back, camera roll and all-pages buttons, the arrows, Edit and "← back to contents" have no circle or pill around them until you point at them.
+- **One clear button style, easy to see.** The back, camera roll and all-pages buttons, the arrows (now bigger), Edit and "← back to contents" are paper with a maroon outline and a soft shadow, and fill in maroon when you point at them. (We first tried hiding the containers until hover, but the buttons were too hard to see.)
 - **Edit moved to the side**, next to who's here in the top right (it was in the middle under the title). While you're editing, the Edit panel's **Done editing** takes its place. Phones still use **Edit page** in the bottom bar.
 
 **Turning pages**
 - **A folded corner** on the outer bottom corner of each page, like a real book. It lifts when you point at it, and clicking or tapping it turns the page. Until someone has turned a page once, the corner lifts on its own a few times with a small "turn the page" note.
 
 **Live presence**
-- **"here now" in one place.** Inside a book, it's only in the top right. The bottom-left Live bar stays in the library, and inside a book it only comes back to show who you're following.
+- **"here now" in one place.** The Live bar in the bottom-left corner shows how many people are here, on the home page and inside a book. The top right of a book keeps the faces of who's in it (click one to go to their pages), without a second count.
 
 **Photos**
 - **Only the person who added a photo can change it** (crop, frame, filter, move, resize, remove), plus the book's creator. Everyone else sees "Added by Wren. Only Wren can change it." Double-clicking someone else's photo does nothing. Whoever fills an empty layout frame is the one who added that photo.
