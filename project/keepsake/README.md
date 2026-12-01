@@ -239,6 +239,8 @@ From the [11/30 crit notes](../../notes/crit/2026-11-30/crit-notes.md).
 
 - **White text on maroon when you hover any button** with words or an icon (season tabs, Add pages, Edit panel tabs, chips, menus, links, dialogs), so it's always readable. Buttons that show a picture (stickers, colors, backgrounds, layouts, photos) keep their outline on hover so the picture isn't covered. Checked on every screen with a contrast test.
 
+- **The arrows always fit.** Looking through the book, it leaves room on each side for the arrows, so narrower windows don't cut them off. While editing, the Edit panel takes the right side, so the arrows sit just under the book and the book stays as big as it can. Checked at 800 to 1920 pixels wide.
+
 **Turning pages**
 - **A folded corner** on the outer bottom corner of each page, like a real book. It lifts when you point at it, and clicking or tapping it turns the page. Until someone has turned a page once, the corner lifts on its own a few times with a small "turn the page" note.
 
