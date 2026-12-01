@@ -2447,3 +2447,25 @@ button.season-tab:hover, button.season-tab:focus-visible,
   background: var(--k-maroon, #510C0D); border-color: var(--k-maroon, #510C0D); color: #FFFFFF;
 }
 #next-btn.is-add:hover svg, #next-btn.is-add:focus-visible svg { color: #FFFFFF; stroke: currentColor; }
+
+/* ---- Every text and icon button: white text on maroon when you hover (Maya, 11/30), so you can always
+   see it. Buttons that show a picture (stickers, colors, backgrounds, layouts, photos) keep their outline
+   hover instead, so the picture isn't covered. `#hover-weight` never matches anything: inside :is() it
+   gives this rule enough weight to win over the older, more specific hover rules. ---- */
+:is(.pill-btn:not(.solid), .icon-btn, .action .circle.glass, .add-person, .invite-code, .menu-item,
+    .side-btn, .label-chip, .align-btn, .page-bg-btn, .panel-tab:not([aria-selected="true"]),
+    .ce-chip, .pe-chip, .font-choice, .color-chip, .choice span, button.season-tab, button.toc-link,
+    .follow-chip, .follow-pill button, .chip-remove, .mini-btn, .people-tool, .link-btn, button.back-contents,
+    #hover-weight):not(:disabled):is(:hover, :focus-visible),
+.action:not(:disabled):hover .circle.glass,
+.presence-person:hover .follow-chip {
+  background: var(--k-maroon, #510C0D); border-color: var(--k-maroon, #510C0D); color: #FFFFFF;
+}
+:is(.pill-btn:not(.solid), .icon-btn, .side-btn, .color-chip, .ce-chip, .pe-chip, .mini-btn, #hover-weight):not(:disabled):is(:hover, :focus-visible) svg,
+.action:not(:disabled):hover .circle.glass svg { color: #FFFFFF; }
+/* Text links on a page or in a panel get a little room so the maroon reads as a highlight */
+:is(.link-btn, .people-tool):is(:hover, :focus-visible) { border-radius: 6px; text-decoration-color: transparent; }
+.link-btn, .people-tool { padding: 2px 6px; }
+/* Bold or italic words inside those buttons (like the code in "Code IXD415") turn white too */
+:is(.pill-btn:not(.solid), .icon-btn, .invite-code, .menu-item, .side-btn, .label-chip, .page-bg-btn, .ce-chip, .pe-chip,
+    .font-choice, .color-chip, .follow-chip, .mini-btn, #hover-weight):not(:disabled):is(:hover, :focus-visible) :is(strong, em, b) { color: inherit; }

@@ -237,6 +237,8 @@ From the [11/30 crit notes](../../notes/crit/2026-11-30/crit-notes.md).
 - **One clear button style, easy to see.** The back, camera roll and all-pages buttons, the arrows (now bigger), Edit and "← back to contents" are paper with a maroon outline and a soft shadow, and fill in maroon when you point at them. (We first tried hiding the containers until hover, but the buttons were too hard to see.)
 - **Edit moved to the side**, next to who's here in the top right (it was in the middle under the title). While you're editing, the Edit panel's **Done editing** takes its place. Phones still use **Edit page** in the bottom bar.
 
+- **White text on maroon when you hover any button** with words or an icon (season tabs, Add pages, Edit panel tabs, chips, menus, links, dialogs), so it's always readable. Buttons that show a picture (stickers, colors, backgrounds, layouts, photos) keep their outline on hover so the picture isn't covered. Checked on every screen with a contrast test.
+
 **Turning pages**
 - **A folded corner** on the outer bottom corner of each page, like a real book. It lifts when you point at it, and clicking or tapping it turns the page. Until someone has turned a page once, the corner lifts on its own a few times with a small "turn the page" note.
 
