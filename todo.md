@@ -1,5 +1,11 @@
 # To do
 
+Next
+
+- **Leandra:** user test with 7 people
+- **Maya:** user test with 7 people
+- **Victoria:** user test with 7 people
+
 Due by Monday, November 23
 
 - **Leandra:** get some kind of analytics running on our project (the minimum metric is the # of users) ([visitor stats](https://plausible.io/keepsake2.netlify.app)) ✅ **Done**

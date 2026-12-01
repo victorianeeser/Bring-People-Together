@@ -112,3 +112,7 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 ## Nov 30
 
 - **Leandra:** added [crit notes](notes/crit/2026-11-30/crit-notes.md) from class
+
+## Nov 30
+
+- **Maya:** marked everyone's user testing done and made the next [to do list](todo.md): 7 more user tests each
