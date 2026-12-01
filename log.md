@@ -115,3 +115,7 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 - **Victoria:** wrote up [user testing notes](notes/victoria/2026-11-24/victoria-user-testing.md) by date (11/22, 11/24, 11/27), 20 people total, and updated [numbers](numbers.md)
 - **Maya:** marked everyone's user testing done and made the next [to do list](todo.md): 7 more user tests each and the presentation (12/7), and refining the prototype from the [11/30 crit notes](notes/crit/2026-11-30/crit-notes.md) (12/2). Added photo, safety and profile circle items to the crit notes
 - **Maya:** with Claude Code, made the [11/30 crit fixes](project/keepsake/README.md#1130-crit-fixes-maya) in [Keepsake](project/keepsake/): arrows beside the book, clearer buttons, Edit on the side, a page corner to turn the page, the Live count only in the corner, only you can edit your photos, "This is me. Hide it", block, remove someone, and profile circles that fit
+
+## Dec 1
+
+- **Leandra:** moved the live site to my Netlify, since the old one (keepsake2) ran out of deploy credits. Keepsake is now at [keepsake-proto.netlify.app](https://keepsake-proto.netlify.app/), and the [visitor stats](https://plausible.io/keepsake-proto.netlify.app) moved with it (same count, just renamed). Updated the links in the README and the steps for [updating the live site](project/keepsake/README.md#updating-the-live-site) (drag the `keepsake` folder into Netlify, since pushing to GitHub no longer updates it)

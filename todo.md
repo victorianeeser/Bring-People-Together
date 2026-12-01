@@ -13,7 +13,7 @@ Due by Wednesday, December 2
 
 Due by Monday, November 23
 
-- **Leandra:** get some kind of analytics running on our project (the minimum metric is the # of users) ([visitor stats](https://plausible.io/keepsake2.netlify.app)) ✅ **Done**
+- **Leandra:** get some kind of analytics running on our project (the minimum metric is the # of users) ([visitor stats](https://plausible.io/keepsake-proto.netlify.app)) ✅ **Done**
 - **Leandra:** user test with 10–15 people (10 people: [notes and photos](notes/leandra/2026-11-24/leandra-phone-testing.md)) ✅ **Done**
 - **Maya:** user test with 10–15 people (11 people: [notes and recordings](notes/maya/2026-11-22-keepsake-user-testing/user-test-thoughts.md)) ✅ **Done**
 - **Maya:** polish the prototype: add more stickers and branding elements that look like real scrapbook pieces, and fix any bugs ✅ **Done**

@@ -2,18 +2,18 @@
 
 Victoria's 11/21 version of the [Keepsake scrapbook](../2026-11-18-keepsake/) (Maya's 11/18–11/19 folder is unchanged). What's new is listed under **Edit cover and a simpler home page (11/21, Victoria)** below: two fonts only, a simpler home page, Edit cover, brand colors for everyone, the Edit panel in tabs, layouts, snap guides, multi-select, note labels, locking, more page backgrounds, and new places to add and remove pages.
 
-**To update the live link:** push your changes to `main` on GitHub. [keepsake2.netlify.app](https://keepsake2.netlify.app/) updates itself from this folder (see [Updating the live site](#updating-the-live-site)). This folder was called `2026-11-21` until 11/22.
+**To update the live link:** drag this `keepsake` folder onto the **keepsake-proto** site's **Deploys** page in Netlify (see [Updating the live site](#updating-the-live-site)). Pushing to GitHub doesn't update it. This folder was called `2026-11-21` until 11/22.
 
 Originally: a copy of the [live scrapbook](../2026-11-13-live/) (with Leandra's safety features), branded as **Keepsake** using Maya's handmade brand boards in Figma (Branding page: the Keepsake board, the sticker set and the multiplayer states).
 
 **Live link: [Keepsake
-](https://keepsake2.netlify.app/#/)
+](https://keepsake-proto.netlify.app/#/)
 
 Join the class book with the invite code **IXD415**. Change `class` to a new room name for each test session (for example `?room=test1`) so every group starts with fresh books.
 
 It uses the same Firebase rooms as the 11/13 live version, so the books there show up here in the Keepsake look.
 
-**Analytics:** visits to the live site are counted with [Plausible](https://plausible.io) (Leandra's account). **Public dashboard: https://plausible.io/keepsake2.netlify.app** (anyone can view it; nobody can change it). Plausible uses no cookies and doesn't collect personal data. The script is in the `<head>` of [`index.html`](index.html). It only counts visits on keepsake2.netlify.app, not when you run the site on your own computer.
+**Analytics:** visits to the live site are counted with [Plausible](https://plausible.io) (Leandra's account). **Public dashboard: https://plausible.io/keepsake-proto.netlify.app** (anyone can view it; nobody can change it). Plausible uses no cookies and doesn't collect personal data. The script is in the `<head>` of [`index.html`](index.html). It only counts visits on keepsake-proto.netlify.app, not when you run the site on your own computer.
 
 The site also sends these events ([`js/analytics.js`](js/analytics.js)). Each one only shows up in Plausible once it's added as a goal (**Site settings > Goals > Add goal > Custom event**, with the name exactly as written):
 
@@ -37,7 +37,7 @@ Book events carry one label, `book`: either "IxD 415 class book" or "other book"
 
 Two steps. Both need Leandra's logins, so nobody else can do them.
 
-Step 1 was for the old scrapbook-proto site. The live site is now keepsake2, which updates itself when changes are pushed to GitHub (see [Updating the live site](#updating-the-live-site)).
+This was for the old scrapbook-proto site (now keepsake-proto). For how to update the live site now, see [Updating the live site](#updating-the-live-site).
 
 **1. Update the live site (Netlify).** This puts all of the 11/19 changes online: the 11/18 crit fixes (invite-only books, delete only for you, editable bucket list, backgrounds, the × remove button, videos, recently uploaded, camera roll, photo editor, tape colors, brand fonts, following someone), the cleaned-up edit panel and home page, and the paper textures.
 
@@ -127,15 +127,15 @@ To check it worked: open the live link, go to a page, click **Edit**, and add a 
 
 ## Updating the live site
 
-The live site is [keepsake2.netlify.app](https://keepsake2.netlify.app/). Netlify builds it from this `keepsake` folder on the `main` branch, so it updates itself. Nobody needs to drag anything into Netlify anymore.
+The live site is [keepsake-proto.netlify.app](https://keepsake-proto.netlify.app/), on Leandra's Netlify (since 12/1). It's a Netlify Drop site, so it **doesn't update itself** when changes are pushed to GitHub. Leandra updates it by hand when the code changes:
 
-1. Make your changes in this folder.
-2. Commit and push them to `main` on GitHub.
-3. Wait a minute or two, then reload [keepsake2.netlify.app](https://keepsake2.netlify.app/). In Netlify, the site's **Deploys** page shows **Published** when it's done.
+1. Pull the latest from GitHub.
+2. In [Netlify](https://app.netlify.com), open the **keepsake-proto** site and go to **Deploys**.
+3. Drag this `keepsake` folder onto the drop area at the bottom of the page. Wait for it to say **Published**.
 
-The books are saved in Firebase, so nothing is lost when the site is updated. Changes to the database rules ([`database.rules.json`](database.rules.json)) still have to be pasted into the Firebase console by hand (see step 2 above).
+Pushing notes, the log or numbers doesn't need a new deploy, only changes to this folder do. The books are saved in Firebase, so nothing is lost when the site is updated. Changes to the database rules ([`database.rules.json`](database.rules.json)) still have to be pasted into the Firebase console by hand (see step 2 above).
 
-Before keepsake2, Keepsake ran at scrapbook-proto.netlify.app, a Netlify Drop site that only changed when someone dragged the folder onto it. That site isn't updated anymore.
+Before 12/1, Keepsake ran at keepsake2.netlify.app (Victoria's Netlify), which updated itself from GitHub until its deploy credits ran out. Before that, it was scrapbook-proto.netlify.app, which is now keepsake-proto.
 
 ## What the branding changed
 

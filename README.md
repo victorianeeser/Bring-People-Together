@@ -2,8 +2,8 @@
 
 ## Try Keepsake
 
-- **Live prototype: https://keepsake2.netlify.app/** Type your name, then click **Join** and enter the code **IXD415** to join our class book.
-- **Visitor stats: https://plausible.io/keepsake2.netlify.app**
+- **Live prototype: https://keepsake-proto.netlify.app/** Type your name, then click **Join** and enter the code **IXD415** to join our class book.
+- **Visitor stats: https://plausible.io/keepsake-proto.netlify.app**
 
 ## Our idea: a shared scrapbook for your friend group
 
@@ -30,8 +30,8 @@ Friend groups first, like college roommates and friends from a team or club. Fam
 - **Class demo:** for the final presentation, make a book for our class that classmates join with a QR code.
 
 ### Where to find things
-- **Try it live:** [keepsake2.netlify.app](https://keepsake2.netlify.app/), the [Keepsake version](project/keepsake/). Join the class book with the code **IXD415**.
-- **Analytics:** [our public Plausible dashboard](https://plausible.io/keepsake2.netlify.app): visitors to the live site and what they do (joining, adding ideas, "I'm in", adding to pages). No cookies, and no names or anything people type.
+- **Try it live:** [keepsake-proto.netlify.app](https://keepsake-proto.netlify.app/), the [Keepsake version](project/keepsake/). Join the class book with the code **IXD415**.
+- **Analytics:** [our public Plausible dashboard](https://plausible.io/keepsake-proto.netlify.app): visitors to the live site and what they do (joining, adding ideas, "I'm in", adding to pages). No cookies, and no names or anything people type.
 - **Prototype:** [project/2026-11-10-rough-draft](project/2026-11-10-rough-draft/), started from Victoria's 11/8 prototype
 - **User testing:** [Victoria's 5 tests](notes/victoria/2026-11-08/victoria-bucketlist-user-testing.md), [Maya's Keepsake tests](notes/maya/2026-11-22-keepsake-user-testing/user-test-thoughts.md)
 - **Multiplayer demo:** [notes/multiplayer-poc](notes/multiplayer-poc/), a shared whiteboard anyone can join from a link
