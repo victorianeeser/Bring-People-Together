@@ -115,4 +115,4 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 
 ## Nov 30
 
-- **Maya:** marked everyone's user testing done and made the next [to do list](todo.md): 7 more user tests each
+- **Maya:** marked everyone's user testing done and made the next [to do list](todo.md): 7 more user tests each, plus refining the prototype from the [11/30 crit notes](notes/crit/2026-11-30/crit-notes.md)

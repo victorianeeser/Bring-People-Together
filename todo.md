@@ -4,6 +4,7 @@ Next
 
 - **Leandra:** user test with 7 people
 - **Maya:** user test with 7 people
+- **Maya:** refine the prototype based on the [11/30 crit notes](notes/crit/2026-11-30/crit-notes.md)
 - **Victoria:** user test with 7 people
 
 Due by Monday, November 23
