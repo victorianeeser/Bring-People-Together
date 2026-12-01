@@ -108,3 +108,7 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 ## Nov 28
 
 - **Maya:** user tested [Keepsake](https://keepsake2.netlify.app/) with Logan (11 people so far). [Notes and recording](notes/maya/2026-11-22-keepsake-user-testing/user-test-thoughts.md#logan-1128)
+
+## Nov 30
+
+- **Leandra:** added [crit notes](notes/crit/2026-11-30/crit-notes.md) from class
