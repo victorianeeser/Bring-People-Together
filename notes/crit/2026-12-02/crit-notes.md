@@ -14,7 +14,7 @@ Feedback on the Keepsake scrapbook.
 - In the block section, show three dots with block, report, etc.
 
 **Stickers**
-- Make more stickers that fit our storytelling for the presentation
+- Make Florida beach stickers that fit our storytelling for the presentation
 
 **Presenting**
 - Maybe add a present mode
