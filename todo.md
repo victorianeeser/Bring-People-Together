@@ -1,11 +1,14 @@
 # To do
 
+Due by Wednesday, December 9 (final)
+
+- **Everyone:** collaborate with each other and create the presentation for the final
+
 Due by Monday, December 7
 
 - **Leandra:** user test with 7 people
 - **Maya:** user test with 7 people
 - **Victoria:** user test with 7 people
-- **Everyone:** start thinking about the presentation
 
 Due by Wednesday, December 2
 
