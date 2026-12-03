@@ -7,6 +7,7 @@ Due by Wednesday, December 9 (final)
 - **Leandra:** work on the solution slides
 - **Victoria:** work on the intro and problem/research slides
 - **Everyone:** work on the what we learned slides
+- **Leandra:** update and refine the prototype based on the [12/2 crit notes](notes/crit/2026-12-02/crit-notes.md)
 - **Maya:** give each book its own code so friends can join a book with it
 
 Due by Monday, December 7

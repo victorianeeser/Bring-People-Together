@@ -122,4 +122,4 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 
 ## Dec 2
 
-- **Maya:** added [crit notes](notes/crit/2026-12-02/crit-notes.md) from class and updated the [to do list](todo.md): everyone makes the final presentation together by Wednesday 12/9, and each book gets its own join code. Split up the presentation slides (Maya process, Leandra solution, Victoria intro and problem/research, everyone what we learned)
+- **Maya:** added [crit notes](notes/crit/2026-12-02/crit-notes.md) from class and updated the [to do list](todo.md): everyone makes the final presentation together by Wednesday 12/9, and each book gets its own join code. Split up the presentation slides (Maya process, Leandra solution, Victoria intro and problem/research, everyone what we learned), and Leandra refines the prototype from the 12/2 crit notes
