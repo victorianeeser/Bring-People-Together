@@ -1,6 +1,6 @@
 # 12/3 | Keepsake user testing
 
-5 of 7 testers so far
+6 of 7 testers so far
 
 Tested the [live Keepsake site](https://keepsake-proto.netlify.app/), joining the class book with the code **IXD415**.
 
@@ -70,4 +70,14 @@ Sophia's recording starts once Keepsake opens, and her camera roll is blurred fo
   <img src="images/sophia-im-in-on-tacos.jpg" alt="Tacos details with Sophia (you) in the Who's in list" width="200">
   <img src="images/sophia-dog-photo-on-tacos-page.jpg" alt="Her black dog photo on the tacos page" width="200">
   <img src="images/sophia-smiley-sticker-on-sunset-walk-page.jpg" alt="A smiley sticker next to the we did it sticker" width="200">
+</p>
+
+## Cami E
+
+**What she did:**
+- Joined the class book and typed in her name as "Cami". She's the second Cami in the member list, with the pink circle. The first one, with the dark circle, is Cami from the [11/23 testing](../2026-11-22-keepsake-user-testing/user-test-thoughts.md).
+- Looked around and clicked through the pages.
+
+<p>
+  <img src="images/cami-e-in-ixd-415-member-list.png" alt="Two Camis in the IxD 415 member list. Cami E has the pink circle" width="250">
 </p>
