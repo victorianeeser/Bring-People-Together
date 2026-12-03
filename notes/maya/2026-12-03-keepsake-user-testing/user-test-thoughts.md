@@ -1,6 +1,6 @@
 # 12/3 | Keepsake user testing
 
-2 of 7 testers so far
+3 of 7 testers so far
 
 Tested the [live Keepsake site](https://keepsake-proto.netlify.app/), joining the class book with the code **IXD415**.
 
@@ -26,3 +26,9 @@ Tested the [live Keepsake site](https://keepsake-proto.netlify.app/), joining th
 <p>
   <img src="images/brian-try-new-pizza-place-bucket-list-idea.png" alt="Brian's bucket list idea, Try new pizza place every week, open with its details" width="500">
 </p>
+
+## Patricia
+
+**What she did:**
+- Joined the class book and typed in her name. Her circle showed up as "P" in the Live bar.
+- Looked around the book.
