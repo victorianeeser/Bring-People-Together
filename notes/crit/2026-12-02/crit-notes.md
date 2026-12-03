@@ -15,3 +15,6 @@ Feedback on the Keepsake scrapbook.
 
 **Stickers**
 - Make more stickers that fit our storytelling for the presentation
+
+**Presenting**
+- Maybe add a present mode
