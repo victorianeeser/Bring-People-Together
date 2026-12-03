@@ -3,6 +3,10 @@
 Due by Wednesday, December 9 (final)
 
 - **Everyone:** collaborate with each other and create the presentation for the final
+- **Maya:** work on the process slides
+- **Leandra:** work on the solution slides
+- **Victoria:** work on the intro and problem/research slides
+- **Everyone:** work on the what we learned slides
 - **Maya:** give each book its own code so friends can join a book with it
 
 Due by Monday, December 7
