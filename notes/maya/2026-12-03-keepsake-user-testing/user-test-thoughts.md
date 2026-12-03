@@ -1,6 +1,6 @@
 # 12/3 | Keepsake user testing
 
-3 of 7 testers so far
+4 of 7 testers so far
 
 Tested the [live Keepsake site](https://keepsake-proto.netlify.app/), joining the class book with the code **IXD415**.
 
@@ -31,4 +31,10 @@ Tested the [live Keepsake site](https://keepsake-proto.netlify.app/), joining th
 
 **What she did:**
 - Joined the class book and typed in her name. Her circle showed up as "P" in the Live bar.
+- Looked around the book.
+
+## Perry
+
+**What she did:**
+- Joined the class book and typed in her name.
 - Looked around the book.

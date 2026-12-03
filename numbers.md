@@ -12,11 +12,11 @@ Running tally of people each of us interviewed or tested. Update every week.
 | 2026-11-23 | 6 | 5 | 2 | 13 |
 | 2026-11-26 | | | 5 | 5 |
 | 2026-11-27 | 3 | | 3 | 6 |
-| 2026-11-30 | | 3 | | 3 |
+| 2026-11-30 | | 4 | | 4 |
 | 2026-12-07 | | | | |
-| **Subtotal** | | | | **83** |
+| **Subtotal** | | | | **84** |
 
-**Progress:** 83 of 100 (83%)
+**Progress:** 84 of 100 (84%)
 
 ## What counts
 
