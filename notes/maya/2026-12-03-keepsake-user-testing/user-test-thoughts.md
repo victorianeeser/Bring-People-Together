@@ -36,8 +36,12 @@ Sophia's recording starts once Keepsake opens, and her camera roll is blurred fo
 ## Patricia
 
 **What she did:**
-- Joined the class book and typed in her name. Her circle showed up as "P" in the Live bar.
+- Joined the class book and typed in her name as "Pat P". Her circle showed up as "P" in the Live bar.
 - Looked around the book.
+
+<p>
+  <img src="images/patricia-pat-p-in-ixd-415-member-list.png" alt="Pat P in the IxD 415 member list on the library page" width="250">
+</p>
 
 ## Perry
 
@@ -54,7 +58,7 @@ Sophia's recording starts once Keepsake opens, and her camera roll is blurred fo
 4. No other thoughts: "this is kinda fun!"
 
 **From the recording (2.4 min, Safari):**
-- She opened the old link, **keepsake2.netlify.app**, not keepsake-proto, so everything she added is on the old site.
+- She opened the old link, **keepsake2.netlify.app**, not keepsake-proto. It still shares the same class book: she saw Jami's and Brian's bucket list items, and she shows up in the member list on keepsake-proto.
 - Typed in her name, tapped **Join**, typed the code IXD415 and joined "IxD 415". The Live bar showed "2 here" with an S and M.
 - Opened the bucket list and tapped **Sunset walk** to see its details. It made a spread for "Sunset walk" on page 25, and she added a "we did it!" sticker there.
 - Opened **All spreads**, went back to the shelf, then back into the book.
