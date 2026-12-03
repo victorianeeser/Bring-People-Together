@@ -22,3 +22,7 @@ Tested the [live Keepsake site](https://keepsake-proto.netlify.app/), joining th
 - Added "Try new pizza place every week" to the bucket list (Food · Someday). Its details show "Added by Brian · Dec 3" with him as the only one in.
 - Flipped through the pages.
 - Added a photo inside the scrapbook.
+
+<p>
+  <img src="images/brian-try-new-pizza-place-bucket-list-idea.png" alt="Brian's bucket list idea, Try new pizza place every week, open with its details" width="500">
+</p>
