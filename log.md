@@ -122,4 +122,4 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 
 ## Dec 2
 
-- **Maya:** added [crit notes](notes/crit/2026-12-02/crit-notes.md) from class
+- **Maya:** added [crit notes](notes/crit/2026-12-02/crit-notes.md) from class and updated the [to do list](todo.md): everyone makes the final presentation together by Wednesday 12/9
