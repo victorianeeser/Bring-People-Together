@@ -119,3 +119,7 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 ## Dec 1
 
 - **Leandra:** moved the live site to my Netlify, since the old one (keepsake2) ran out of deploy credits. Keepsake is now at [keepsake-proto.netlify.app](https://keepsake-proto.netlify.app/), and the [visitor stats](https://plausible.io/keepsake-proto.netlify.app) moved with it (same count, just renamed). Updated the links in the README and the steps for [updating the live site](project/keepsake/README.md#updating-the-live-site) (drag the `keepsake` folder into Netlify, since pushing to GitHub no longer updates it)
+
+## Dec 2
+
+- **Maya:** added [crit notes](notes/crit/2026-12-02/crit-notes.md) from class
