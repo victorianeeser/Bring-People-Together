@@ -13,7 +13,7 @@ Due by Wednesday, December 9 (final)
 Due by Monday, December 7
 
 - **Leandra:** user test with 7 people
-- **Maya:** user test with 7 people (1 so far: [notes](notes/maya/2026-12-03-keepsake-user-testing/user-test-thoughts.md))
+- **Maya:** user test with 7 people (2 so far: [notes](notes/maya/2026-12-03-keepsake-user-testing/user-test-thoughts.md))
 - **Victoria:** user test with 7 people
 
 Due by Wednesday, December 2
