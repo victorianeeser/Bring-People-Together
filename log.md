@@ -126,4 +126,4 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 
 ## Dec 3
 
-- **Maya:** started the last 7 [user tests](notes/maya/2026-12-03-keepsake-user-testing/user-test-thoughts.md) (6 so far: Jami, Brian, Patricia, Perry, Sophia and Cami E) and updated [numbers](numbers.md)
+- **Maya:** finished the last 7 [user tests](notes/maya/2026-12-03-keepsake-user-testing/user-test-thoughts.md) (Jami, Brian, Patricia, Perry, Sophia, Cami E and Megan) and updated [numbers](numbers.md)

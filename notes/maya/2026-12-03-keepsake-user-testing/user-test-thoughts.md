@@ -1,6 +1,6 @@
 # 12/3 | Keepsake user testing
 
-6 of 7 testers so far
+7 of 7 testers
 
 Tested the [live Keepsake site](https://keepsake-proto.netlify.app/), joining the class book with the code **IXD415**.
 
@@ -80,4 +80,15 @@ Sophia's recording starts once Keepsake opens, and her camera roll is blurred fo
 
 <p>
   <img src="images/cami-e-in-ixd-415-member-list.png" alt="Two Camis in the IxD 415 member list. Cami E has the pink circle" width="250">
+</p>
+
+## Megan
+
+**What she did:**
+- Joined the class book and typed in her name as "megan". She has the yellow circle in the member list.
+- Flipped through the book and looked through it.
+- Added a photo of a sunset and a smiley star sticker on pages 29–30.
+
+<p>
+  <img src="images/megan-star-sticker-and-sunset-photo-on-pages-29-30.png" alt="Megan's smiley star sticker and sunset photo on pages 29 and 30" width="500">
 </p>
