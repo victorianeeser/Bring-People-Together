@@ -133,3 +133,7 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
   - **People:** Mute and Block in a ⋯ menu, custom 6-character invite codes, faces at the top right show who's on which page when you hover
   - **Buttons:** bigger buttons, and a pencil for Edit
   - **Bucket list:** a cleaner page, a "← bucket list" tab on the book's top edge, and a way to undo "We did it!"
+
+## Dec 4
+
+- **Maya:** finished my [presentation slides](notes/maya/2026-12-04-presentation-slides/presentation-slides.md): simplified process slides, added 4 user testing slides, put the deck in order, wrote speaker notes and my "what we learned" post-it

@@ -3,7 +3,7 @@
 Due by Wednesday, December 9 (final)
 
 - **Everyone:** collaborate with each other and create the presentation for the final
-- **Maya:** work on the process slides
+- **Maya:** work on the process slides (process + user testing: [slides](notes/maya/2026-12-04-presentation-slides/presentation-slides.md)) ✅ **Done**
 - **Leandra:** work on the solution slides
 - **Victoria:** work on the intro and problem/research slides
 - **Everyone:** work on the what we learned slides
