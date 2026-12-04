@@ -32,11 +32,18 @@ Friend groups first, like college roommates and friends from a team or club. Fam
 ### Where to find things
 - **Try it live:** [keepsake-proto.netlify.app](https://keepsake-proto.netlify.app/), the [Keepsake version](project/keepsake/). Join the class book with the code **IXD415**.
 - **Analytics:** [our public Plausible dashboard](https://plausible.io/keepsake-proto.netlify.app): visitors to the live site and what they do (joining, adding ideas, "I'm in", adding to pages). No cookies, and no names or anything people type.
-- **Prototype:** [project/2026-11-10-rough-draft](project/2026-11-10-rough-draft/), started from Victoria's 11/8 prototype
-- **User testing:** [Victoria's 5 tests](notes/victoria/2026-11-08/victoria-bucketlist-user-testing.md), [Maya's Keepsake tests](notes/maya/2026-11-22-keepsake-user-testing/user-test-thoughts.md), [Maya's 12/3 tests](notes/maya/2026-12-03-keepsake-user-testing/user-test-thoughts.md)
+- **Prototype code:** [project/keepsake](project/keepsake/) is the current version. Earlier versions are in [project/](project/), starting from Victoria's 11/8 prototype
+- **User testing** (running total in [numbers.md](numbers.md)):
+  - **Victoria:** [11/8 bucket list](notes/victoria/2026-11-08/victoria-bucketlist-user-testing.md), [11/13 first scrapbook](notes/victoria/2026-11-13/victoria-user-testing.md), [11/22–11/27 Keepsake with 20 people](notes/victoria/2026-11-24/victoria-user-testing.md)
+  - **Leandra:** [11/14 first live version](notes/leandra/2026-11-14/group-testing-notes.md), [11/24–11/27 Keepsake with 10 people](notes/leandra/2026-11-24/leandra-phone-testing.md), [12/4 at work](notes/leandra/2026-12-04/leandra-user-testing.md)
+  - **Maya:** [11/4 Settle It](notes/maya/2026-11-04/settle-it-prototype/), [11/15 live scrapbook](notes/maya/2026-11-15/maya-user-testing.md), [11/22–11/28 Keepsake with 11 people](notes/maya/2026-11-22-keepsake-user-testing/user-test-thoughts.md), [12/3 with 7 people](notes/maya/2026-12-03-keepsake-user-testing/user-test-thoughts.md)
+- **Storyboards:** [Maya](notes/maya/2026-11-04/maya-storyboard-ideas.md), [Victoria](notes/victoria/2026-11-04/victoria-sketches.md), [Leandra](notes/leandra/2026-11-04/leandra-sketches.md)
+- **Storyboards + test photos in Figma:** [Storyboards + Testing page](https://www.figma.com/design/eXyBNM0n3Ky0jqW9cRPPvq/Bring-People-Together?node-id=297-2)
+- **Crit notes:** [notes/crit](notes/crit/), one folder per class crit
+- **Final presentation:** [Figma Slides deck](https://www.figma.com/slides/4EhCgs0Byf13EpFVGf2jUC/Keepsake)
 - **Multiplayer demo:** [notes/multiplayer-poc](notes/multiplayer-poc/), a shared whiteboard anyone can join from a link
 - **Threats:** [threats.md](threats.md): how the book could be used to bully or leave someone out, and what we would build to prevent it
-- **Research, inspo, persona and wireframes:** [our Figma file](https://www.figma.com/design/eXyBNM0n3Ky0jqW9cRPPvq/Bring-People-Together)
+- **Research, inspo, persona, wireframes, branding, storyboards and test photos:** [our Figma file](https://www.figma.com/design/eXyBNM0n3Ky0jqW9cRPPvq/Bring-People-Together)
 
 ## Who we're designing for, and why
 
