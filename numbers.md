@@ -4,7 +4,7 @@ Running tally of people each of us interviewed or tested. Update every week.
 
 **Goal:** 100 people reached (minimum)
 
-| Week of | Victoria | Maya | Leandra | Total |
+| Date | Victoria | Maya | Leandra | Total |
 |---|---|---|---|---|
 | 2026-11-02 | 3 | 3 | 3 | 9 |
 | 2026-11-09 | 10 | 10 | 10 | 30 |
