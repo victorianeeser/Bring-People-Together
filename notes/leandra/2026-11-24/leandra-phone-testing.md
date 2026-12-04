@@ -1,6 +1,6 @@
-# User testing
+# Phone layout user testing
 
-Testing Keepsake on [keepsake-proto.netlify.app](https://keepsake-proto.netlify.app/) (keepsake2.netlify.app before 12/1), 15 people in all.
+Testing the phone layout on [keepsake2.netlify.app](https://keepsake2.netlify.app/), 10 people in all. More testing on 12/4: [notes](../2026-12-04/leandra-user-testing.md).
 
 ## 11/24 | 2 people
 
@@ -50,20 +50,3 @@ Sent 3 people the link and talked them through it on a group call. I could see t
 ### What happened
 
 - They thought it was pretty easy.
-
-## 12/4 | 5 people at work
-
-Tested 5 people at work: 3 together at the same time, and 2 on their own.
-
-### What happened
-
-- They really liked the idea and thought it was fun and intuitive.
-- New stickers land in the middle of the page for everyone, so they pile up on top of each other when several people add at once.
-- There's still no "Saved" message or any status showing that changes are saved. Is that important?
-- They wondered if profile pictures would make it easier to tell people apart, instead of circles with a letter.
-
-### What to change
-
-- Place new stickers somewhere free on the page, or near where each person is working, instead of the middle.
-- Decide whether to show a "Saved" status.
-- Try profile pictures (or more than one letter) in the people circles.
