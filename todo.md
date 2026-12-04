@@ -12,7 +12,7 @@ Due by Wednesday, December 9 (final)
 
 Due by Monday, December 7
 
-- **Leandra:** user test with 7 people
+- **Leandra:** user test with 7 people (5 so far: [notes](notes/leandra/2026-11-24/leandra-phone-testing.md#124--5-people-at-work))
 - **Maya:** user test with 7 people ([notes](notes/maya/2026-12-03-keepsake-user-testing/user-test-thoughts.md)) ✅ **Done**
 - **Victoria:** user test with 7 people
 
