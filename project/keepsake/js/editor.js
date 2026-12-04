@@ -13,7 +13,7 @@ import { hydratePhotos } from './pages.js';
 import { LAYOUTS, layoutById, layoutPreview, cropToSlot } from './layouts.js';
 import { openPhotoEditor } from './photoedit.js';
 import { putPhoto, resizeImage } from './storage.js';
-import { STICKERS, STICKER_COLORS, TRAY, ELEMENT_TRAY, stickerSvg, isBrandSticker, isTape } from './stickers.js';
+import { STICKERS, STICKER_COLORS, TRAY, ELEMENT_TRAY, FLORIDA_TRAY, stickerSvg, isBrandSticker, isTape } from './stickers.js';
 import { itemStyle, textFontSize, itemLabel, NOTE_ALIGNS, NOTE_LABELS } from './pages.js';
 import { esc, toast, announce, brandColor, confirmDialog } from './ui.js';
 
@@ -157,6 +157,10 @@ export function panelHtml() {
         <h3 id="stickers-title">Stickers</h3>
         <div class="sticker-grid">
           ${TRAY.map((kind) => `<button type="button" class="tray-btn" data-edit="add-sticker" data-kind="${kind}" aria-label="Add ${esc(STICKERS[kind].label)}">${STICKERS[kind].svg()}</button>`).join('')}
+        </div>
+        <h3 class="tray-sub">Vacation</h3>
+        <div class="sticker-grid">
+          ${FLORIDA_TRAY.map((kind) => `<button type="button" class="tray-btn" data-edit="add-sticker" data-kind="${kind}" aria-label="Add ${esc(STICKERS[kind].label)}">${STICKERS[kind].svg()}</button>`).join('')}
         </div>
         <h3 class="tray-sub">Tape &amp; doodles</h3>
         <div class="sticker-grid element-grid">
@@ -1299,8 +1303,8 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
     addPhotos(event.dataTransfer.files);
   });
 
-  // Drag a sticker from the panel onto a page.
-  panel.querySelector('.sticker-grid').addEventListener('pointerdown', (event) => {
+  // Drag a sticker from the panel onto a page (from every row: stickers, Vacation, tape & doodles).
+  panel.querySelectorAll('.sticker-grid').forEach((grid) => grid.addEventListener('pointerdown', (event) => {
     const btn = event.target.closest('.tray-btn');
     if (!btn || event.button !== 0) return;
     const start = { x: event.clientX, y: event.clientY };
@@ -1336,7 +1340,7 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
     btn.addEventListener('pointermove', onMove);
     btn.addEventListener('pointerup', onUp);
     btn.addEventListener('pointercancel', onUp);
-  });
+  }));
 
   // ---- Keyboard ----
   let lastNudge = 0;

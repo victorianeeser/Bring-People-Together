@@ -264,7 +264,17 @@ export function setBlocked(id, on) {
   setPresence({ blocks: blocked.length ? blocked : null });
   applyBlocks();
 }
-const hiddenFromMe = (id, p) => id !== myId && (blocked.includes(id) || (Array.isArray(p?.blocks) && p.blocks.includes(myId)));
+// Muting is quieter than blocking: you stop seeing their cursor, typing and where they are, but they still
+// see you and are never told. Kept only in this browser, not shared with anyone.
+const MUTE_KEY = 'keepsake.muted';
+let muted = (() => { try { return JSON.parse(localStorage.getItem(MUTE_KEY)) || []; } catch { return []; } })();
+export const isMuted = (id) => muted.includes(id);
+export function setMuted(id, on) {
+  muted = on ? [...new Set([...muted, id])] : muted.filter((x) => x !== id);
+  try { localStorage.setItem(MUTE_KEY, JSON.stringify(muted)); } catch { /* private mode */ }
+  applyBlocks();
+}
+const hiddenFromMe = (id, p) => id !== myId && (blocked.includes(id) || muted.includes(id) || (Array.isArray(p?.blocks) && p.blocks.includes(myId)));
 function applyBlocks({ people = true, moves = true } = {}) {
   if (people) {
     presence = Object.fromEntries(Object.entries(rawPresence).filter(([id, p]) => !hiddenFromMe(id, p)));

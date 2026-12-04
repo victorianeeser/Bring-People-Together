@@ -216,7 +216,13 @@ export function markDone(bookId, itemId) {
   const book = getBook(bookId);
   const item = findItem(book, itemId);
   if (!item) return null;
-  if (item.spreadId) return book.spreads.find((s) => s.id === item.spreadId) || null;
+  const kept = item.spreadId ? book.spreads.find((s) => s.id === item.spreadId) : null;
+  if (kept) { // marked done before and then undone: reuse its pages
+    item.status = 'done';
+    item.doneAt = new Date().toISOString();
+    commit();
+    return kept;
+  }
   const spread = createSpread(item.title, item.id);
   book.spreads.push(spread);
   item.status = 'done';
@@ -225,6 +231,23 @@ export function markDone(bookId, itemId) {
   commit();
   track(EVENTS.weDidIt, whichBook(bookId));
   return spread;
+}
+
+// 12/3: undo "We did it!". The idea goes back on the list. Its spread is removed if nothing was added to it
+// yet; otherwise the pages stay (and come back if it's marked done again). Returns true if pages were kept.
+export function markNotDone(bookId, itemId) {
+  const book = getBook(bookId);
+  const item = findItem(book, itemId);
+  if (!item) return false;
+  item.status = 'idea';
+  delete item.doneAt;
+  const at = book.spreads.findIndex((s) => s.id === item.spreadId);
+  const spread = book.spreads[at];
+  const blank = spread && !spread.leftPage.items.length && !spread.rightPage.items.length;
+  if (blank) book.spreads.splice(at, 1);
+  if (!spread || blank) item.spreadId = null;
+  commit();
+  return Boolean(spread && !blank);
 }
 
 // Adds two blank pages (a spread) at a spot in book.spreads. Returns the new spread.

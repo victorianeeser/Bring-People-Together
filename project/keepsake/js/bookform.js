@@ -1,8 +1,8 @@
 // The New book form, also used for Book settings (rename, change cover, turn the bucket list on or off).
 
-import { COVER_PRESETS, MEMBER_COLORS, createBook, uid } from './model.js';
+import { COVER_PRESETS, MEMBER_COLORS, createBook, uid, randomCode, normalizeCode } from './model.js';
 import { ME, ME_NAME } from './seed.js';
-import { addBook, updateBook } from './state.js';
+import { addBook, updateBook, findByCode } from './state.js';
 import { coverHtml } from './covers.js';
 import { openCoverEditor } from './coveredit.js';
 import { putPhoto, resizeImage, photoUrl, deletePhotos } from './storage.js';
@@ -33,6 +33,16 @@ export function openBookForm({ book = null, onSaved } = {}) {
         <input name="title" maxlength="40" autocomplete="off" value="${esc(state.title)}" aria-describedby="title-error" placeholder="Friends, Summer trip, Movie nights">
       </label>
       <p class="field-error" id="title-error" hidden></p>
+
+      <label class="field"><span>Invite code <span class="optional">(6 letters or numbers)</span></span>
+        <span class="code-row">
+          <input name="code" class="code-input" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false"
+            value="${esc(book?.code || randomCode())}" aria-describedby="code-note code-error">
+          <button type="button" class="pill-btn small" data-form="new-code">New code</button>
+        </span>
+      </label>
+      <p class="form-note" id="code-note">Friends type this to join. Make your own or use the one we made.</p>
+      <p class="field-error" id="code-error" hidden></p>
 
       <fieldset class="field">
         <legend>Cover</legend>
@@ -149,6 +159,18 @@ export function openBookForm({ book = null, onSaved } = {}) {
     uploadCover(fileInput.files[0]);
     fileInput.value = '';
   });
+  const codeField = form.elements.code;
+  codeField.addEventListener('input', () => {
+    // Letters and numbers only, shown in capitals.
+    codeField.value = normalizeCode(codeField.value).slice(0, 6);
+    form.querySelector('#code-error').hidden = true;
+    codeField.removeAttribute('aria-invalid');
+  });
+  form.querySelector('[data-form="new-code"]').addEventListener('click', () => {
+    codeField.value = randomCode();
+    codeField.dispatchEvent(new Event('input'));
+  });
+
   titleInput.addEventListener('input', () => {
     titleError.hidden = true;
     titleInput.removeAttribute('aria-invalid');
@@ -195,6 +217,19 @@ export function openBookForm({ book = null, onSaved } = {}) {
       titleInput.focus();
       return;
     }
+    const codeInput = form.elements.code;
+    const code = normalizeCode(codeInput.value);
+    const codeError = form.querySelector('#code-error');
+    const taken = findByCode(code);
+    const codeProblem = code.length !== 6 ? 'The invite code needs exactly 6 letters or numbers.'
+      : taken && taken.id !== book?.id ? 'Another book already uses that code. Try a different one.' : '';
+    if (codeProblem) {
+      codeError.textContent = codeProblem;
+      codeError.hidden = false;
+      codeInput.setAttribute('aria-invalid', 'true');
+      codeInput.focus();
+      return;
+    }
     const hasBucketList = form.elements.bucket.checked;
     let result;
     if (isNew) {
@@ -202,11 +237,11 @@ export function openBookForm({ book = null, onSaved } = {}) {
         { id: ME, name: ME_NAME, color: MEMBER_COLORS[0] },
         ...state.people.map((name, i) => ({ id: uid('member'), name, color: MEMBER_COLORS[(i + 1) % MEMBER_COLORS.length] })),
       ];
-      result = createBook({ title, cover: state.cover, members, hasBucketList });
+      result = { ...createBook({ title, cover: state.cover, members, hasBucketList }), code };
       addBook(result);
     } else {
       const oldCover = book.cover;
-      result = updateBook(book.id, { title, cover: state.cover, hasBucketList });
+      result = updateBook(book.id, { title, cover: state.cover, hasBucketList, code });
       if (oldCover?.type === 'photo' && oldCover.photoKey !== state.cover.photoKey) deletePhotos([oldCover.photoKey]).catch(() => {});
     }
     saved = true;

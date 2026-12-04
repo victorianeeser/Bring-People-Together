@@ -1,6 +1,6 @@
 // Rendering pages and spreads to HTML. Used by the open book, the overview, and the open/close animation.
 
-import { CATEGORIES, SEASONS, fontCss, pageBg, bgOpacity, bgSize } from './model.js';
+import { CATEGORIES, SEASONS, fontCss, pageBg, bgOpacity, bgSize, tocSpreadsFor } from './model.js';
 import { photoLookHtml } from './photolook.js';
 import { stickerSvg, STICKERS } from './stickers.js';
 import { photoUrl } from './storage.js';
@@ -10,10 +10,29 @@ import { isHidden, adderOf } from './moderation.js';
 // The book as a list of spreads. With a bucket list on, the table of contents is spread 0.
 export function spreadsOf(book) {
   const list = book.spreads.map((spread) => ({ kind: 'spread', spread }));
-  return book.hasBucketList ? [{ kind: 'toc' }, ...list] : list;
+  const toc = Array.from({ length: tocParts(book) }, (_, part) => ({ kind: 'toc', part }));
+  return [...toc, ...list];
 }
 
+// 12/3: a long bucket list gets more spreads. The first spread holds 5 ideas a page (under the heading and
+// season tabs); each extra spread holds 7 a page.
+const TOC_FIRST = 5;
+const TOC_PAGE = 7;
+export function tocParts(book) {
+  if (!book.hasBucketList) return 0;
+  return tocSpreadsFor(book.bucketList.filter((item) => !isHidden(item)).length);
+}
+// Where a spread is, as a key everyone shares (presence, follow): the spread's id, or "contents" for the
+// bucket list ("contents-1", "contents-2"… for its extra spreads).
+export const entryKey = (entry) => (!entry ? '' : entry.kind === 'spread' ? entry.spread.id : entry.part ? `contents-${entry.part}` : 'contents');
+export const indexOfKey = (book, key) => spreadsOf(book).findIndex((entry) => entryKey(entry) === key);
+
 export const spreadPageNumbers = (index) => [index * 2 + 1, index * 2 + 2];
+// 12/3: how page numbers show everywhere on screen: "3 - 4" (a short dash with thin spaces)
+export const pageRange = (index) => {
+  const [a, b] = spreadPageNumbers(index);
+  return `${a}\u2009-\u2009${b}`;
+};
 export const ppLabel = (index) => {
   const [a, b] = spreadPageNumbers(index);
   return `pp. ${a}–${b}`;
@@ -93,11 +112,10 @@ export const pageItemsHtml = (page, interactive = false, book = null) =>
 // Table of contents: the bucket list. In the open book it's interactive (buttons);
 // in thumbnails and the opening cover it's a plain copy, so nothing nests inside other buttons.
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-const TOC_LEFT = 5;
 
 export const spreadIndexOf = (book, spreadId) => spreadsOf(book).findIndex((e) => e.kind === 'spread' && e.spread.id === spreadId);
 
-function tocEntryHtml(book, item, interactive) {
+function tocEntryHtml(book, item, interactive, season = null) {
   const members = Object.fromEntries(book.members.map((m) => [m.id, m]));
   const adder = members[item.addedBy];
   const going = item.whosIn.map((id) => members[id]).filter(Boolean);
@@ -119,23 +137,25 @@ function tocEntryHtml(book, item, interactive) {
       <span class="toc-main">
         ${title}
         <span class="toc-meta">
-          <span class="cat-dot" style="background:${CATEGORIES[item.category] || '#DDD'}"></span>${esc(item.category)} · ${esc(item.season || 'Someday')}
+          <span class="cat-dot" style="background:${CATEGORIES[item.category] || '#DDD'}"></span>${esc(item.category)}${season ? '' : ` · ${esc(item.season || 'Someday')}`}
           ${adder ? `<span class="toc-by">added by ${face(adder)}</span>` : ''}
+          ${link ? `<span class="toc-sep" aria-hidden="true">·</span>${link}` : ''}
         </span>
       </span>
-      <span class="avatars toc-going" aria-label="${going.length} in">${going.slice(0, 4).map(face).join('')}</span>
-      ${link}
+      <span class="avatars toc-going" aria-label="${going.length} in">${going.slice(0, 3).map(face).join('')}${going.length > 3 ? `<span class="avatar toc-more-faces">+${going.length - 3}</span>` : ''}</span>
+
     </li>`;
 }
 
 // Ideas in season order (Summer, Fall, Winter, Spring, Someday), optionally just one season.
+// 12/3: done ideas go to the end, so what's still to do stays together.
 export function sortedIdeas(book, season = null) {
   const rank = (i) => { const r = SEASONS.indexOf(i.season || 'Someday'); return r < 0 ? SEASONS.length : r; };
   return book.bucketList
     .map((item, order) => ({ item, order }))
     .filter(({ item }) => !isHidden(item))
     .filter(({ item }) => !season || (item.season || 'Someday') === season)
-    .sort((a, b) => rank(a.item) - rank(b.item) || a.order - b.order)
+    .sort((a, b) => (a.item.status === 'done') - (b.item.status === 'done') || rank(a.item) - rank(b.item) || a.order - b.order)
     .map(({ item }) => item);
 }
 
@@ -149,21 +169,33 @@ function seasonTabsHtml(season, interactive) {
   return `<div class="season-tabs" role="group" aria-label="Show ideas for">${tab(null, 'All')}${SEASONS.map((s) => tab(s, s)).join('')}</div>`;
 }
 
-// single (phones, 11/23): one page at a time, so the whole bucket list goes on one scrolling page.
-function tocHtml(book, interactive, season = null, single = false) {
+// single (phones, 11/23): one page at a time, so a spread's ideas go on one scrolling page.
+// part: which bucket list spread (0 = the first, with the heading and season tabs).
+function tocHtml(book, interactive, season = null, single = false, part = 0) {
   const items = sortedIdeas(book, season);
-  const split = single ? Infinity : TOC_LEFT;
-  const left = items.slice(0, split);
-  const right = items.slice(split);
-  const add = interactive
-    ? '<button type="button" class="toc-add" data-action="add-idea">+ Add an idea</button>'
-    : '<span class="toc-add">+ Add an idea</span>';
-  const empty = !items.length
+  const parts = tocParts(book);
+  const per = part === 0 ? TOC_FIRST : TOC_PAGE;
+  const start = part === 0 ? 0 : TOC_FIRST * 2 + (part - 1) * TOC_PAGE * 2;
+  const isLast = part === parts - 1;
+  let left = items.slice(start, start + per);
+  let right = items.slice(start + per, isLast ? undefined : start + per * 2);
+  if (single) { left = [...left, ...right]; right = []; }
+  // "Add an idea" goes right after the last idea shown (on the first spread when there are none)
+  const shownTo = start + left.length + right.length;
+  const endsHere = (left.length || right.length || part === 0) && (isLast || shownTo >= items.length) && (part === 0 || start < items.length);
+  const add = !endsHere ? '' : interactive
+    ? '<button type="button" class="toc-add" data-action="add-idea">Add an idea</button>'
+    : '<span class="toc-add">Add an idea</span>';
+  const addLeft = single || left.length < per;
+  const empty = part === 0 && !items.length
     ? `<p class="toc-empty">${season ? `Nothing for ${season.toLowerCase() === 'someday' ? 'someday' : season} yet.` : 'Nothing here yet. Add the first thing your group wants to do.'}</p>`
     : '';
+  const list = (arr) => `<ul class="toc-list">${arr.map((i) => tocEntryHtml(book, i, interactive, season)).join('')}</ul>`;
+  const more = `${part > 0 ? ' toc-more' : ''}`;
+  const head = part === 0 ? `<h2 class="toc-heading">Our bucket list</h2>${book.bucketList.length ? seasonTabsHtml(season, interactive) : ''}` : '';
   return {
-    left: `<div class="toc"><h2 class="toc-heading">Our bucket list</h2>${book.bucketList.length ? seasonTabsHtml(season, interactive) : ''}${empty}<ul class="toc-list">${left.map((i) => tocEntryHtml(book, i, interactive)).join('')}</ul>${items.length < split ? add : ''}</div>`,
-    right: `<div class="toc toc-right"><ul class="toc-list">${right.map((i) => tocEntryHtml(book, i, interactive)).join('')}</ul>${items.length >= split ? add : ''}</div>`,
+    left: `<div class="toc${more}">${head}${empty}${list(left)}${addLeft ? add : ''}</div>`,
+    right: `<div class="toc toc-right${more}">${list(right)}${addLeft ? '' : add}</div>`,
   };
 }
 
@@ -171,19 +203,14 @@ function tocHtml(book, interactive, season = null, single = false) {
 export function spreadPagesHtml(book, index, { interactive = false, season = null, single = false } = {}) {
   const entry = spreadsOf(book)[index];
   if (!entry) return { left: '', right: '' };
-  if (entry.kind === 'toc') return tocHtml(book, interactive, season, single);
+  if (entry.kind === 'toc') return tocHtml(book, interactive, season, single, entry.part || 0);
   const { spread } = entry;
-  // Finished spreads link back to the table of contents.
-  const back = book.hasBucketList && spread.linkedItemId
-    ? (interactive
-      ? '<button type="button" class="back-contents" data-action="back-to-contents">← back to contents</button>'
-      : '<span class="back-contents">← back to contents</span>')
-    : '';
   const isEmpty = ![...spread.leftPage.items, ...spread.rightPage.items].some((item) => !isHidden(item));
   const hint = isEmpty && interactive
     ? `<p class="page-empty"><strong>${esc(spread.title || 'nothing here yet')}</strong>start with a photo,<br>a note or a sticker</p>`
     : '';
-  return { left: back + pageItemsHtml(spread.leftPage, interactive, book), right: hint + pageItemsHtml(spread.rightPage, interactive, book) };
+  // 12/3: the "← bucket list" link is now a tab on the book's top edge (book.js), so it's not drawn on the page
+  return { left: pageItemsHtml(spread.leftPage, interactive, book), right: hint + pageItemsHtml(spread.rightPage, interactive, book) };
 }
 
 // Uploaded photos live in IndexedDB; fill them in after the HTML is on the page.

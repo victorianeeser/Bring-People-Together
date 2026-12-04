@@ -7,7 +7,7 @@
 import { COVER_COLORS, COVER_PATTERNS, PAGE_BG_GROUPS, TEXT_COLORS, coverStyle, uid } from './model.js';
 import { coverHtml, patternSvg, hydrateCovers } from './covers.js';
 import { putPhoto, resizeImage, deletePhotos } from './storage.js';
-import { STICKERS, TRAY, ELEMENT_TRAY } from './stickers.js';
+import { STICKERS, TRAY, ELEMENT_TRAY, FLORIDA_TRAY } from './stickers.js';
 import { STICKER_WIDTH, STICKER_ASPECT } from './editor.js';
 import { ICONS, esc, toast, confirmDialog } from './ui.js';
 
@@ -136,6 +136,8 @@ export function openCoverEditor({ cover, title = 'Your title', seed = 'cover', o
         <p class="panel-hint">Type in the box under Selected.</p>`;
       case 'stickers': return `
         <div class="sticker-grid">${TRAY.map(trayBtn).join('')}</div>
+        <h3 class="tray-sub">Vacation</h3>
+        <div class="sticker-grid">${FLORIDA_TRAY.map(trayBtn).join('')}</div>
         <h3 class="tray-sub">Tape &amp; doodles</h3>
         <div class="sticker-grid element-grid">${ELEMENT_TRAY.map(trayBtn).join('')}</div>
         <p class="panel-hint">Click a sticker to add it. Drag anything on the cover to move it.</p>`;

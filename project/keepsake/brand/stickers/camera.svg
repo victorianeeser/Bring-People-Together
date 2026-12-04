@@ -1,0 +1,17 @@
+<svg viewBox="-8.0 2.0 216.0 216.0" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#4D2E2E" flood-opacity="0.16"/></filter></defs>
+<g filter="url(#shadow)">
+<path d="M24 72 H62 L74 52 H126 L138 72 H176 Q188 72 188 84 V156 Q188 168 176 168 H24 Q12 168 12 156 V84 Q12 72 24 72 Z" fill="white" stroke="white" stroke-width="14" stroke-linejoin="round"/>
+<path d="M146 80 H170 V94 H146 Z" fill="white" stroke="white" stroke-width="14" stroke-linejoin="round"/>
+<path d="M100 78 A42 42 0 1 0 100.1 78 Z" fill="white" stroke="white" stroke-width="14" stroke-linejoin="round"/>
+<path d="M100 96 A24 24 0 1 0 100.1 96 Z" fill="white" stroke="white" stroke-width="14" stroke-linejoin="round"/>
+<path d="M24 64 H48 V72 H24 Z" fill="white" stroke="white" stroke-width="14" stroke-linejoin="round"/>
+<path d="M24 72 H62 L74 52 H126 L138 72 H176 Q188 72 188 84 V156 Q188 168 176 168 H24 Q12 168 12 156 V84 Q12 72 24 72 Z" fill="#D06B6B" stroke="#3A2E2E" stroke-width="3" stroke-linejoin="round"/>
+<path d="M146 80 H170 V94 H146 Z" fill="#F2CF72" stroke="#3A2E2E" stroke-width="3" stroke-linejoin="round"/>
+<path d="M100 78 A42 42 0 1 0 100.1 78 Z" fill="#FFFDFB" stroke="#3A2E2E" stroke-width="3" stroke-linejoin="round"/>
+<path d="M100 96 A24 24 0 1 0 100.1 96 Z" fill="#510C0D" stroke="#3A2E2E" stroke-width="3" stroke-linejoin="round"/>
+
+<path d="M24 64 H48 V72 H24 Z" fill="#510C0D" stroke="#3A2E2E" stroke-width="3" stroke-linejoin="round"/>
+</g>
+</svg>

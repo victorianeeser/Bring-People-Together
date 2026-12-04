@@ -25,7 +25,7 @@
   /* Two fonts only: Figma Hand (--big) and Avenir. Body text and buttons use Avenir too. */
   --ui: var(--display);
   /* Big moments: Figma Hand on the board. It isn't a web font, so the logo is the real outlined
-     Figma Hand artwork (brand/logo.svg) and other big moments use Kalam Bold, the closest free match. */
+     Figma Hand artwork (brand/logo.svg) and other big moments use Kalam Regular, the closest free match. */
   --big: Kalam, 'Figma Hand', cursive;
   /* Figma Hand is only for three things, always lowercase: the keepsake logo (artwork), the bucket list
      heading, and book titles (covers, the library, the open book). Everything else is Avenir. */
@@ -766,11 +766,11 @@ body {
 .grid-title { font: 600 17px/1.2 var(--display); }
 .book-heading h1 { font: 600 22px/1.2 var(--display); }
 .book-heading p { font-family: var(--hand); font-size: 15px; }
-.cover-title { font-family: var(--big); font-weight: 700; letter-spacing: 0; }
+.cover-title { font-family: var(--big); font-weight: 400; letter-spacing: 0; }
 .confirm h2, .join-form h2, .panel-head h2, .overview-head h2, .idea-pop h2 { font-family: var(--display); font-weight: 700; letter-spacing: 0; }
 .confirm h2, .join-form h2 { font-size: 26px; }
 .idea-pop h2 { font-size: 25px; }
-.toc-heading { font-family: var(--big); font-weight: 700; color: var(--ink); letter-spacing: 0; }
+.toc-heading { font-family: var(--big); font-weight: 400; color: var(--ink); letter-spacing: 0; }
 .toc-title { font: 400 4.2cqw/1.2 var(--hand); }
 .toc-add { font: 400 4cqw/1 var(--hand); color: var(--k-berry); }
 .toc-mark { border-color: var(--k-maroon); border-radius: 1.4cqw; }
@@ -881,7 +881,7 @@ body {
   background: url(./brand/elements/stitched-edge.svg) center / 100% 100% no-repeat; opacity: .9;
 }
 .cover-title {
-  position: static; display: block; color: #510C0D; font: 700 10cqw/1.05 var(--big); letter-spacing: 0; text-align: left; text-wrap: balance;
+  position: static; display: block; color: #510C0D; font: 400 10cqw/1.05 var(--big); letter-spacing: 0; text-align: left; text-wrap: balance;
 }
 .cover-doodle { position: absolute; z-index: 2; right: 7%; bottom: calc(9% + 4cqw); width: 15%; height: auto; transform: translate(20%, -100%) rotate(8deg); pointer-events: none; }
 .cover-photo + .cover-tape { top: 3%; }
@@ -922,8 +922,6 @@ body {
 .library-main::after { left: 9%; bottom: 20%; width: 34px; height: 39px; background-image: url(./brand/elements/star-small.svg); transform: rotate(-14deg); }
 .library-main { position: relative; }
 .join-form { position: relative; }
-.join-form::before { content: ""; position: absolute; right: 22px; top: 20px; width: 30px; height: 30px; background: url(./brand/elements/doodle-sparkle.svg) center / contain no-repeat; }
-.join-form::after { content: ""; position: absolute; left: 20px; top: 64px; width: 34px; height: 32px; background: url(./brand/elements/doodle-heart.svg) center / contain no-repeat; transform: rotate(-12deg); }
 
 /* Empty page (state 8): the dashed card gets the board's little stickers around it */
 .page-empty::before, .page-empty::after { content: ""; position: absolute; background-repeat: no-repeat; background-size: contain; pointer-events: none; }
@@ -1384,7 +1382,7 @@ body { background-size: 300px 300px, 22px 22px, auto; }
 [data-bg="gingham"] .page { background-size: 28px 28px; }
 
 /* Figma Hand: only the bucket list heading and book titles, always lowercase (11/21) */
-.toc-heading, .cover-title, .sel-title, .grid-title, .book-heading h1 { font-family: var(--big); font-weight: 700; text-transform: lowercase; letter-spacing: 0; }
+.toc-heading, .cover-title, .sel-title, .grid-title, .book-heading h1 { font-family: var(--big); font-weight: 400; text-transform: lowercase; letter-spacing: 0; }
 .sel-title { font-size: 36px; }
 .book-heading h1 { font-size: 24px; }
 .grid-title { font-size: 19px; }
@@ -1546,9 +1544,9 @@ body { background-image: radial-gradient(ellipse 70% 60% at 50% 46%, var(--bg-ce
 .presence-chev { width: 11px; height: 11px; }
 
 /* A bigger open book (11/21): less room kept around it */
-:root { --page-h: min(calc(100vh - 150px), calc((100vw - 120px) / 1.5)); }
+:root { --page-h: min(calc(100vh - 150px), calc((100vw - 300px) / 1.5)); }
 .book-view.editing { --page-h: min(calc(100vh - 150px), calc((100vw - var(--panel-w) - 80px) / 1.5)); }
-:root { --page-h: min(calc(100vh - 158px), calc((100vw - 120px) / 1.5)); }
+:root { --page-h: min(calc(100vh - 158px), calc((100vw - 300px) / 1.5)); }
 .book-view.editing { --page-h: min(calc(100vh - 158px), calc((100vw - var(--panel-w) - 80px) / 1.5)); }
 .book-stage { gap: 10px; padding-bottom: 8px; }
 
@@ -1635,7 +1633,7 @@ body { background-image: radial-gradient(ellipse 70% 60% at 50% 46%, var(--bg-ce
 [data-bg="dots"] { --bgs: 20px 20px; --bgs-sw: 9px 9px; }
 [data-bg="dots-lg"] { --bgs: 34px 34px; --bgs-sw: 15px 15px; --bgi: radial-gradient(circle, rgba(81, 12, 13, .16) 0 13%, transparent 15%); }
 [data-bg="dots-berry"] { --bgs: 26px 26px; --bgs-sw: 12px 12px; --bgi: radial-gradient(circle, rgba(208, 107, 107, .45) 0 15%, transparent 17%); }
-[data-bg="dots-rose"] { --bgc: #F3E4E2; --bgs: 22px 22px; --bgs-sw: 10px 10px; --bgi: radial-gradient(circle, rgba(255, 253, 251, .95) 0 14%, transparent 16%); }
+[data-bg="dots-rose"] { --bgc: #DCE8F4; --bgs: 22px 22px; --bgs-sw: 10px 10px; --bgi: radial-gradient(circle, rgba(255, 253, 251, .95) 0 14%, transparent 16%); }
 [data-bg="dots-butter"] { --bgc: #FBF0CC; --bgs: 22px 22px; --bgs-sw: 10px 10px; --bgi: radial-gradient(circle, rgba(208, 107, 107, .3) 0 12%, transparent 14%); }
 
 /* Grid */
@@ -1882,7 +1880,7 @@ body { background-image: radial-gradient(ellipse 70% 60% at 50% 46%, var(--bg-ce
 .presence-faces .presence-face { width: 22px; height: 22px; font-size: 10px; }
 .by-tag { font-size: 11px; }
 /* Room for the slightly bigger header and buttons */
-:root { --page-h: min(calc(100vh - 164px), calc((100vw - 120px) / 1.5)); }
+:root { --page-h: min(calc(100vh - 164px), calc((100vw - 300px) / 1.5)); }
 .book-view.editing { --page-h: min(calc(100vh - 164px), calc((100vw - var(--panel-w) - 80px) / 1.5)); }
 
 /* ------------------------------------------------------------------
@@ -1930,7 +1928,7 @@ body { background-image: radial-gradient(ellipse 70% 60% at 50% 46%, var(--bg-ce
 .live-tag { font-size: 13.5px; }
 
 /* Room for the bigger header and buttons */
-:root { --page-h: min(calc(100vh - 176px), calc((100vw - 120px) / 1.5)); }
+:root { --page-h: min(calc(100vh - 176px), calc((100vw - 300px) / 1.5)); }
 .book-view.editing { --page-h: min(calc(100vh - 176px), calc((100vw - var(--panel-w) - 80px) / 1.5)); }
 
 /* The people circles open a list of everyone in the book (11/21) */
@@ -1959,7 +1957,7 @@ body { background-image: radial-gradient(ellipse 70% 60% at 50% 46%, var(--bg-ce
 /* More room at the bottom of the screen (11/21) */
 .library-actions { margin-bottom: 40px; }
 .book-stage { padding-bottom: 26px; }
-:root { --page-h: min(calc(100vh - 196px), calc((100vw - 120px) / 1.5)); }
+:root { --page-h: min(calc(100vh - 196px), calc((100vw - 300px) / 1.5)); }
 .book-view.editing { --page-h: min(calc(100vh - 196px), calc((100vw - var(--panel-w) - 80px) / 1.5)); }
 :root { --book-h: clamp(200px, min(60vh, calc(100vh - 318px)), 520px); }
 
@@ -2283,7 +2281,7 @@ body { background-image: radial-gradient(ellipse 70% 60% at 50% 46%, var(--bg-ce
   .book-view.single.editing .edit-panel.tabs-mode .panel-head {
     position: fixed; top: 0; left: 0; right: 0; z-index: 22; margin: 0; padding: 12px 14px; background: var(--bg);
   }
-  .book-view.single.editing .panel-head h2 { font: 700 19px/1.1 var(--big); text-transform: lowercase; }
+  .book-view.single.editing .panel-head h2 { font: 400 19px/1.1 var(--big); text-transform: lowercase; }
 
   /* ---- The tools along the bottom; tap one for a short sheet that sits over the page instead of shrinking it ---- */
   .book-view.single.editing .edit-panel {
@@ -2429,16 +2427,27 @@ button.back-contents:hover, button.back-contents:focus-visible { background: var
   .page-curl { width: 48px; height: 48px; }
 }
 
-/* ---- People list: Block (anyone) and Remove (the book's creator), on a line under the name ---- */
-.people-pop li:has(.people-tools) { flex-wrap: wrap; row-gap: 2px; }
-.people-tools { display: flex; gap: 14px; width: 100%; padding-left: 40px; }
-.people-tool {
-  padding: 0; border: 0; background: none; color: var(--on-dark-muted); cursor: pointer;
-  font: 600 var(--t-tiny, 12px)/1.3 var(--ui); text-decoration: underline; text-underline-offset: 2px;
+/* ---- People list: a ⋯ button on the right opens Mute, Block and (for the book's maker) Remove ---- */
+.person-more { position: relative; margin-left: auto; }
+.person-dots {
+  display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--on-dark-muted); cursor: pointer; transition: background-color .15s ease, color .15s ease;
 }
-.people-tool:hover, .people-tool:focus-visible { color: var(--ink); }
-.people-tool.danger-text { color: var(--danger, #B3261E); }
-.people-tool[aria-pressed="true"] { color: var(--ink); }
+.person-dots svg { width: 20px; height: 20px; fill: currentColor; }
+.person-dots:hover, .person-dots:focus-visible, .person-dots[aria-expanded="true"] { background: var(--k-maroon, #510C0D); color: #fff; }
+.people-pop li:has(.person-menu) { flex-wrap: wrap; }
+.person-menu {
+  display: grid; width: 100%; margin-top: 4px; padding: 6px;
+  border: 1px solid #EADBD8; border-radius: 14px; background: #FFFDFB; box-shadow: 0 12px 28px -10px rgba(81, 12, 13, .35);
+}
+.person-menu button {
+  display: grid; gap: 2px; padding: 8px 10px; border: 0; border-radius: 10px; background: none; color: var(--ink);
+  text-align: left; cursor: pointer;
+}
+.person-menu button strong { font: 600 var(--t-ui, 14px)/1.2 var(--display); }
+.person-menu button small { color: var(--on-dark-muted); font: 500 var(--t-tiny, 12px)/1.3 var(--display); }
+.person-menu button:hover, .person-menu button:focus-visible { background: #F3DCD8; }
+.person-menu .danger-text strong { color: var(--danger, #B3261E); }
 
 /* ---- Hover: white text on maroon, so it stays readable (season tabs and every Add pages button) ---- */
 button.season-tab:hover, button.season-tab:focus-visible,
@@ -2473,7 +2482,7 @@ button.season-tab:hover, button.season-tab:focus-visible,
 /* Room beside the book for the arrows (and "+ Add pages"), so they're never cut off by the window edge
    or the Edit panel on narrower windows. The book keeps 130px free on each side. */
 @media (min-width: 701px) {
-  :root { --page-h: min(calc(100vh - 164px), calc((100vw - 260px) / 1.5)); }
+  :root { --page-h: min(calc(100vh - 164px), calc((100vw - 300px) / 1.5)); }
   .turn-controls .turn-btn[data-action="prev"] { right: calc(100% + 28px); }
   .turn-controls #next-btn { left: calc(100% + 28px); }
   /* While editing, the Edit panel takes the room on the right, so the book stays as big as it can be
@@ -2488,3 +2497,240 @@ button.season-tab:hover, button.season-tab:focus-visible,
   .book-view.editing .turn-controls #next-btn.is-add svg { width: 16px; height: 16px; }
   .book-view.editing .turn-controls .turn-btn:not(:disabled):hover { transform: none; }
 }
+
+/* ---- New book: your own invite code (12/3) ---- */
+.code-row { display: flex; gap: 8px; align-items: center; }
+.code-row .code-input { flex: 1; min-width: 0; }
+.book-form #code-note { margin-top: 6px; }
+
+/* ---- Sticker trays: every sticker fits inside its tile, centered, with room around it (12/3) ---- */
+.sticker-grid .tray-btn { grid-template: minmax(0, 1fr) / minmax(0, 1fr); padding: 9px; overflow: hidden; }
+.sticker-grid.element-grid .tray-btn { padding: 12px; }
+.sticker-grid .tray-btn > img, .sticker-grid .tray-btn > svg {
+  width: 100%; height: 100%; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain;
+}
+
+/* ---- Gingham and Big gingham in light blue (12/3). Gingham matches Sage gingham, in blue (see below):
+   the older gingham-only rules above (their own color, image and size) are undone here so both draw the same way. ---- */
+[data-bg="gingham"], [data-bg="gingham-lg"] {
+  --bgc: #F7FAFD; --bgi: linear-gradient(90deg, rgba(120, 165, 210, .16) 50%, transparent 50%), linear-gradient(rgba(120, 165, 210, .16) 50%, transparent 50%);
+}
+/* 12/3: Gingham is Sage gingham's size and pattern, in blue. */
+[data-bg="gingham"] { --bgc: #F6F9FC; --bgs: 32px 32px; --bgs-sw: 14px 14px;
+  --bgi: linear-gradient(90deg, rgba(120, 165, 210, .14) 50%, transparent 50%), linear-gradient(rgba(120, 165, 210, .14) 50%, transparent 50%); }
+[data-bg="gingham"] .page, .bg-swatch[data-bg="gingham"] { background-color: var(--bgc); background-image: var(--bgi); }
+[data-bg="gingham"] .page { background-size: var(--bgs); }
+.bg-picker .bg-swatch[data-bg="gingham"], .bg-row .bg-swatch[data-bg="gingham"] { background-size: var(--bgs-sw); }
+
+/* ---- A smaller interface on computers (12/3): the bars, buttons, edit panel, pop-ups and dialogs are drawn
+   at 93% (was 85%, a bit too small), while the books and pages keep their size. ---- */
+@media (min-width: 701px) {
+  .people-pop, .idea-pop, .toast, #confirm, .overview { zoom: .93; }
+  /* 12/3: the bars and buttons went back to full size (they still looked small at 93%) */
+  /* The edit panel is 360px wide before scaling, so the book makes room for 335px. */
+  /* 12/3: the edit panel is back to full size (360px) */
+  .book-view.editing { --panel-w: 360px; }
+}
+
+/* ---- All spreads: the move and trash buttons stay on top of stickers and photos, and the spread you
+   hover darkens a little so the buttons stand out (12/3). ---- */
+.thumb-spread { position: relative; isolation: isolate; } /* its stickers stack inside the thumbnail only */
+.thumb-move { z-index: 3; }
+.thumb-spread::after {
+  content: ""; position: absolute; inset: 0; z-index: 1000; background: rgba(81, 12, 13, 0.22);
+  opacity: 0; transition: opacity .15s ease; pointer-events: none;
+}
+.thumb:has(.thumb-move):is(:hover, :focus-within) .thumb-spread::after { opacity: 1; }
+
+/* ---- Page arrows (12/3): beside the book while editing too, the same size as the camera and All spreads
+   buttons in the top right, and a little farther from the book. ---- */
+@media (min-width: 701px) {
+  .turn-controls .icon-btn.turn-btn { width: 41px; height: 41px; }
+  .turn-controls .icon-btn.turn-btn svg { width: 20px; height: 20px; }
+  .turn-controls .turn-btn[data-action="prev"] { right: calc(100% + 48px); }
+  .turn-controls #next-btn { left: calc(100% + 48px); }
+  /* Editing: undo "arrows under the book" and leave room on both sides of the book for them instead */
+  .book-view.editing { --page-h: min(calc(100vh - 164px), calc((100vw - var(--panel-w) - 270px) / 1.5)); }
+  .book-view.editing .spread-area > .turn-controls { display: block; inset: 0; pointer-events: none; }
+  .book-view.editing .turn-controls .turn-btn { position: absolute; top: 50%; transform: translateY(-50%); }
+  .book-view.editing .turn-controls .turn-btn:not(:disabled):hover { transform: translateY(-50%) scale(1.06); }
+  .book-view.editing .turn-controls #next-btn.is-add { flex-direction: column; padding: 10px 12px; }
+  .book-view.editing .turn-controls #next-btn.is-add:hover { transform: translateY(-50%); }
+  .book-view.editing .turn-controls #next-btn.is-add svg { width: 22px; height: 22px; }
+}
+
+/* ---- "Who added this" tag on hover: smaller (12/3) ---- */
+.by-tag { padding: 0 6px 1px; font-size: 9.5px; line-height: 1.35; border-radius: 999px; box-shadow: 0 1px 3px rgba(81, 12, 13, .16); }
+
+/* ---- Back to the bucket list: a small round arrow on every page (12/3) ---- */
+.back-contents {
+  display: grid; place-items: center; width: clamp(24px, 9cqw, 38px); height: clamp(24px, 9cqw, 38px); padding: 0;
+  border-radius: 50%; border: 1.5px solid rgba(81, 12, 13, 0.3); background: #FFFDF9; color: var(--k-maroon, #510C0D);
+  box-shadow: 0 1px 3px rgba(81, 12, 13, 0.12);
+}
+.back-contents svg { width: 58%; height: 58%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.book-view.single .back-contents { width: 30px; height: 30px; padding: 0; }
+/* 12/3: as small as the "who added this" name tag (about 14px tall) */
+.back-contents, .book-view.single .back-contents { width: 16px; height: 16px; border-width: 1px; }
+.back-contents svg { width: 10px; height: 10px; stroke-width: 2.6; }
+/* 12/3: "← bucket list", a small pill the size of the name tag */
+.back-contents, .book-view.single .back-contents {
+  display: inline-flex; align-items: center; gap: 3px; width: auto; height: 16px; padding: 0 7px 0 5px; border-radius: 999px;
+  font: 600 9.5px/1 var(--ui); white-space: nowrap;
+}
+.back-contents svg { width: 9px; height: 9px; flex: none; }
+.back-contents, button.back-contents { box-shadow: none; } /* 12/3: no shadow */
+/* 12/3: a bit bigger so it's easy to read and click */
+.back-contents, .book-view.single .back-contents { height: 22px; gap: 4px; padding: 0 10px 0 7px; font-size: 12.5px; border-width: 1.5px; }
+.back-contents svg { width: 12px; height: 12px; }
+
+/* ---- Live (12/3): one place for who's here. The top-right "just you" / "N here now" pill in a book is gone;
+   the Live bar in the bottom left shows who's in this book and who's elsewhere. Cursor names are smaller. ---- */
+.presence-list h2 + ul + h2 { margin-top: 12px; }
+.live-tag { padding: 2px 7px 3px; font-size: 11px; line-height: 1.25; }
+
+/* Top right in a book: other people's faces with the pages they're on (12/3) */
+.book-here { gap: 6px; }
+.book-here .here-face { position: relative; margin: 0; overflow: visible; }
+.book-here .here-face::after {
+  /* 12/3: the name and pages show only on hover, like the sticker name tag */
+  content: attr(data-tag); position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
+  padding: 1px 9px 2px; border-radius: 999px; background: var(--live); color: inherit; font: 400 15px/1.35 var(--hand);
+  text-transform: lowercase; white-space: nowrap; box-shadow: 0 1px 3px rgba(81, 12, 13, .16);
+  opacity: 0; pointer-events: none; transition: opacity .12s;
+}
+.book-here .here-face:hover::after, .book-here .here-face:focus-visible::after { opacity: 1; }
+.presence-face.presence-more { background: #FFFDF9; color: var(--k-maroon, #510C0D); border: 1px solid rgba(81, 12, 13, .25); font-size: 10px; letter-spacing: -0.02em; }
+
+/* 12/3: Live bar is just "Live · N"; faces with pages are back at the top right. Edit is a pencil icon. */
+.edit-btn.is-off { display: inline-grid; visibility: hidden; }
+.edit-btn svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.book-here { margin-right: 4px; }
+.here-face.here-more { background: var(--k-paper, #FBF5F1); color: var(--k-maroon, #510C0D); cursor: default; font-size: 11px; }
+.here-face.here-more:hover { transform: none; }
+.book-here .here-face.here-more::after { display: none; }
+/* Bucket list page: the plus sits where the pencil is; the hidden pencil gives up its spot */
+.edit-btn.is-off:has(+ .add-idea-btn:not([hidden])) { display: none; }
+.add-idea-btn[hidden] { display: none; }
+.add-idea-btn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* ---- Bucket list page, cleaned up (12/3): even rows with a light dashed line between them, a simple maroon
+   check when done, one quiet line of details (who added it is in the idea's details), small faces on the right,
+   and "Add an idea" lined up as the last row. ---- */
+.toc-list { gap: 0; }
+.toc-entry { gap: 2.6cqw; padding: 2.3cqw 1.2cqw; border-bottom: 1px dashed rgba(81, 12, 13, 0.16); border-radius: 0; }
+.toc-entry:hover { background: rgba(81, 12, 13, 0.035); }
+.toc-mark { width: 4.2cqw; height: 4.2cqw; border-width: 0.35cqw; border-radius: 1.1cqw; }
+.toc-mark svg { width: 3.2cqw; height: 3.2cqw; stroke: currentColor; }
+.is-done .toc-mark, .book-view.single .is-toc .toc-entry.is-done .toc-mark { background: var(--k-maroon); border-color: var(--k-maroon); color: #FFFFFF; }
+.is-done .toc-title { color: var(--k-taupe); text-decoration-thickness: 0.16cqw; text-decoration-color: rgba(81, 12, 13, 0.4); }
+.toc-meta { gap: 1cqw; margin-top: 0.3cqw; color: var(--k-taupe); }
+.cat-dot { width: 1.8cqw; height: 1.8cqw; box-shadow: none; }
+.toc-by { display: none; }
+.toc-going .avatar { width: 4.4cqw; height: 4.4cqw; margin-left: -1.3cqw; font-size: 2cqw; }
+.toc-going .avatar:first-child { margin-left: 0; }
+.toc-add { display: flex; align-items: center; gap: 2.6cqw; width: 100%; margin-top: 0; padding: 2.3cqw 1.2cqw; }
+.toc-add::before {
+  content: "+"; display: grid; place-items: center; flex: none; width: 4.2cqw; height: 4.2cqw; box-sizing: border-box;
+  border: 0.3cqw dashed currentColor; border-radius: 1.1cqw; font: 500 3.2cqw/1 var(--ui);
+}
+button.toc-add:hover { text-decoration: none; background: rgba(81, 12, 13, 0.035); }
+.book-view.single .is-toc .toc-add { justify-content: center; }
+.book-view.single .is-toc .toc-add::before { width: auto; height: auto; border: 0; font: inherit; }
+/* The right page's list starts level with the left page's first idea (under the heading and season tabs) */
+.book-view:not(.single) .toc-right, .thumb .toc-right { padding-top: 28.8cqw; }
+.toc-going .avatar, .avatars.toc-going .avatar { width: 4.6cqw; height: 4.6cqw; margin-left: -1.5cqw; border: 0.3cqw solid #FFFDF9; font-size: 2.1cqw; }
+.toc-going .avatar:first-child, .avatars.toc-going .avatar:first-child { margin-left: 0; }
+
+/* Season tabs, quieter (12/3): plain words, the chosen one dark with a short underline. `#hover-weight`
+   (never matches) gives these enough weight to win over the maroon pill hover above. */
+.season-tabs { gap: 3.4cqw; margin: -0.6cqw 0 3cqw; }
+.season-tabs .season-tab:is(.season-tab, #hover-weight) {
+  padding: 0.4cqw 0 0.7cqw; border: 0; border-bottom: 0.4cqw solid transparent; border-radius: 0; background: none;
+  color: var(--k-taupe); font: 600 2.7cqw/1.2 var(--ui);
+}
+.season-tabs .season-tab:is(.season-tab, #hover-weight)[aria-pressed="true"] { color: var(--k-maroon); border-bottom-color: var(--k-maroon); background: none; }
+.season-tabs button.season-tab:is(.season-tab, #hover-weight):not(:disabled):is(:hover, :focus-visible) { color: var(--k-maroon); background: none; border-color: transparent; border-bottom-color: rgba(81, 12, 13, 0.35); }
+.season-tabs button.season-tab:is(.season-tab, #hover-weight)[aria-pressed="true"]:is(:hover, :focus-visible) { border-bottom-color: var(--k-maroon); }
+.book-view.single .is-toc .season-tabs { gap: 18px; }
+.book-view.single .is-toc .season-tabs .season-tab:is(.season-tab, #hover-weight) { padding: 4px 0 5px; border-bottom-width: 2px; font-size: 13px; }
+/* The bucket list's extra spreads (a long list): no heading, so the ideas start near the top of both pages */
+.toc.toc-more, .book-view:not(.single) .toc-right.toc-more, .thumb .toc-right.toc-more { padding-top: 9cqw; }
+
+/* Bucket list rows line up when lots of people join (12/3): faces sit in a fixed column on the right (3 faces,
+   then "+N"), and page links get their own column when any idea has one. Done ideas fade their faces. */
+.toc-entry { grid-template-columns: 4.2cqw minmax(0, 1fr) 13.5cqw; }
+.toc-going { display: flex; justify-content: flex-end; padding-left: 0; }
+.toc-going .avatar.toc-more-faces { background: #F3ECE8; color: var(--k-maroon); font-family: var(--ui); font-weight: 700; letter-spacing: -0.02em; }
+/* The page link sits in the details line: "Adventure · Fall · p. 3 →" */
+.toc-meta .toc-link { margin: 0.2cqw 0 0.2cqw -0.2cqw; padding: 0.55cqw 1.8cqw 0.65cqw; border-radius: 999px; font: 500 2.6cqw/1.2 var(--ui); color: var(--k-berry); opacity: 1; }
+.toc-sep { color: var(--k-taupe); }
+.book-view.single .is-toc .toc-meta .toc-link { margin-left: -2px; padding: 1px 7px 2px; background: none; font-size: 12px; }
+.is-done .toc-going { opacity: 0.45; }
+.book-view.single .is-toc .toc-entry { grid-template-columns: 26px minmax(0, 1fr) 62px; }
+/* 12/3: the "← bucket list" pill in a lighter weight */
+.back-contents, .book-view.single .back-contents { font-weight: 500; }
+
+/* Undo in a toast (12/3: undo "We did it!") and "Not done yet" in the idea's details */
+.toast.show:has(.toast-action) { pointer-events: auto; }
+.toast-action {
+  margin-left: 12px; padding: 2px 10px 3px; border: 1px solid rgba(251, 245, 241, 0.6); border-radius: 999px; background: none;
+  color: inherit; font: 600 13px/1.3 var(--ui); cursor: pointer; vertical-align: 1px;
+}
+.toast-action:hover, .toast-action:focus-visible { background: var(--k-paper, #FBF5F1); color: var(--k-maroon, #510C0D); }
+.pop-undo { display: block; margin: 10px 0 0; color: var(--k-taupe, #9B9090); font-size: 13px; }
+.pop-undo:hover { color: var(--k-maroon, #510C0D); }
+
+/* 12/3: the Live bar sits as far from the edges as the top buttons (the top bar's padding) */
+@media (min-width: 701px) {
+  .presence-bar { left: 40px; bottom: 32px; }
+}
+@media (min-width: 701px) and (max-width: 760px) {
+  .presence-bar { left: 16px; bottom: 22px; }
+}
+
+/* 12/3: Tag and Tape notes drew their shape with clip-path, which also cut off the resize and rotate handles
+   and the selection outline. Same shapes, drawn as backgrounds now, so nothing around the note is clipped. */
+.pi-text.label-tag, .label-sample.label-tag {
+  clip-path: none;
+  background:
+    radial-gradient(circle at .75em 50%, #FFFDFB .17em, transparent .19em),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1' preserveAspectRatio='none'%3E%3Cpath d='M1 0V1L0 .5Z' fill='%23F4E2B4'/%3E%3C/svg%3E") left center / .86em 100% no-repeat,
+    linear-gradient(#F4E2B4, #F4E2B4) right center / calc(100% - .85em) 100% no-repeat;
+}
+.pi-text.label-tape, .label-sample.label-tape {
+  clip-path: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 10 3 0H97L100 10 98 50 100 90 97 100H3L0 90 2 50Z' fill='rgb(185,209,140)' fill-opacity='.8'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* 12/3 polish: the "← bucket list" pill isn't shown in the All spreads previews (it can't be clicked there and
+   covered the page), it's smaller on phones, and phones use the "Edit page" button instead of the pencil. */
+.thumb .back-contents, .thumb-spread .back-contents { display: none !important; }
+.book-view.phone .back-contents, .book-view.phone.single .back-contents { height: 17px; gap: 3px; padding: 0 7px 0 5px; font-size: 10px; border-width: 1px; }
+.book-view.phone .back-contents svg { width: 9px; height: 9px; }
+.book-view.phone .book-top-right .edit-btn { display: none; }
+
+/* ---- "← bucket list" tab (12/3): sticks up from the top-left of the book like a notebook tab, so it never
+   covers what's on the page. ---- */
+.bl-tab {
+  position: absolute; left: 5%; bottom: 100%; z-index: 4; display: inline-flex; align-items: center; gap: 5px;
+  height: 26px; padding: 0 13px 2px 10px; border: 0; border-radius: 9px 9px 0 0; background: #FFFDF9; color: var(--k-maroon, #510C0D);
+  font: 500 12.5px/1 var(--ui); white-space: nowrap; cursor: pointer;
+  box-shadow: 0 -3px 8px -4px rgba(81, 12, 13, 0.22), inset 0 -1px 0 rgba(81, 12, 13, 0.06);
+  transform: translateY(2px); transition: transform 0.15s, background 0.15s;
+}
+.bl-tab[hidden] { display: none; }
+.bl-tab svg { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bl-tab:hover, .bl-tab:focus-visible { transform: translateY(-1px); background: #F6E9E6; }
+.book-view.phone .bl-tab { height: 22px; padding: 0 10px 1px 8px; font-size: 11px; }
+.book-view.phone .bl-tab svg { width: 10px; height: 10px; }
+/* A soft rose, like a colored index tab, so it reads as a tab and not part of the background */
+.bl-tab { background: #F3DCD8; box-shadow: 0 -2px 6px -3px rgba(81, 12, 13, 0.25); }
+.bl-tab:hover, .bl-tab:focus-visible { background: #EDCBC6; }
+/* 12/3: white, and it stays put (no lift or color change on hover) */
+.bl-tab, .bl-tab:hover, .bl-tab:focus-visible { background: #FFFFFF; transform: translateY(2px); transition: none; }
+/* 12/3: sits exactly on the book's top edge (no overlap into the page) with the text centered in it */
+.bl-tab, .bl-tab:hover, .bl-tab:focus-visible { transform: none; padding: 1px 13px 0 11px; }
+.book-view.phone .bl-tab { padding: 1px 10px 0 8px; }
+/* 12/3: a light grey on hover (it still doesn't move) */
+.bl-tab:hover, .bl-tab:focus-visible { background: #F1EEEC; }

@@ -32,6 +32,8 @@ export const BRAND_STICKERS = {
   'k-tape': brand('tape', 'Pink tape'),
   'k-bff': brand('bff', 'BFF badge'),
   'k-you': brand('you-are-here', 'You are here cursor'),
+  'k-rainbow': brand('rainbow', 'Rainbow'),
+  'k-camera': brand('camera', 'Camera'),
 };
 
 // Keepsake board "Elements": tape, stars and the hand-drawn doodles, also exported from Figma.
@@ -52,6 +54,23 @@ export const BRAND_ELEMENTS = {
   'e-sparkle': element('doodle-sparkle', 'Hand-drawn sparkle'),
   'e-arrow': element('doodle-arrow', 'Hand-drawn arrow'),
   'e-underline': element('underline', 'Hand-drawn underline'),
+};
+
+// Vacation stickers, started as the Florida beach set (12/2 crit: stickers for our Florida trip story).
+// Drawn in the same style as the brand set: white cut-out edge, dark outline, soft shadow.
+export const FLORIDA_STICKERS = {
+  'fl-palm': brand('florida-palm', 'Palm tree'),
+  'fl-flamingo': brand('florida-flamingo', 'Flamingo'),
+  'fl-orange': brand('florida-orange', 'Florida orange'),
+  'fl-umbrella': brand('florida-umbrella', 'Beach umbrella'),
+  'fl-shell': brand('florida-shell', 'Seashell'),
+  'fl-starfish': brand('florida-starfish', 'Starfish'),
+  'fl-wave': brand('florida-wave', 'Wave'),
+  'fl-flipflops': brand('florida-flipflops', 'Flip-flops'),
+  'fl-sunglasses': brand('florida-sunglasses', 'Sunglasses'),
+  'fl-label': brand('florida-label', 'Florida, sunshine state label'),
+  'fl-suitcase': brand('vacation-suitcase', 'Suitcase'),
+  'fl-plane': brand('vacation-plane', 'Airplane'),
 };
 
 // Stickers saved before the branding (in the demo books and older pages) draw as their Keepsake match.
@@ -120,12 +139,14 @@ export const STICKERS = {
   'washi-mint': washi('Mint washi tape', TEAL),
 };
 
-Object.assign(STICKERS, BRAND_STICKERS, BRAND_ELEMENTS);
+Object.assign(STICKERS, BRAND_STICKERS, BRAND_ELEMENTS, FLORIDA_STICKERS);
 
-// The 14 Keepsake stickers shown in the edit panel, in the same order as the Figma sticker set.
+// The 16 Keepsake stickers shown in the edit panel, in the same order as the Figma sticker set.
 export const TRAY = Object.keys(BRAND_STICKERS);
 // Tape and doodles get their own row in the edit panel.
 export const ELEMENT_TRAY = Object.keys(BRAND_ELEMENTS);
+// The Vacation set gets its own row too.
+export const FLORIDA_TRAY = Object.keys(FLORIDA_STICKERS);
 
 // Tape can be recolored (11/18 crit): it's drawn inline with the same zigzag shape as the board's tape.
 const TAPE_PATH = 'M6.6 0H202.4L209 6.6L202.4 13.2L209 19.8L202.4 25.3L209 31.9L202.4 38.5L209 44L202.4 50.6H6.6L0 44L6.6 38.5L0 31.9L6.6 25.3L0 19.8L6.6 13.2L0 6.6L6.6 0Z';

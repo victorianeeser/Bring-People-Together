@@ -202,31 +202,38 @@ function mountPresenceBar() {
 
   function render() {
     const live = status === 'live';
-    const here = live ? Object.entries(people).map(([id, p]) => ({ id, ...p }))
+    // 12/3: only people inside one of your books count (and you). People in the library or in books you're
+    // not in aren't shown, so everyone listed can be followed.
+    const inMyBook = (p) => { const b = p.book ? getBook(p.book) : null; return Boolean(b && isMine(b)); };
+    const here = live ? Object.entries(people).map(([id, p]) => ({ id, ...p })).filter((p) => p.id === ME || inMyBook(p))
       .sort((a, b) => (b.id === ME) - (a.id === ME) || String(a.name).localeCompare(String(b.name))) : [];
     toggle.disabled = !live;
+    // 12/3: the bar shows just Live and how many people are here; faces are at the top right of a book. Opening it lists who's in
+    // your book first, then everyone elsewhere. (Faces at the top right of a book show where people are in it.)
+    const myBook = people[ME]?.book || '';
+    const inBook = myBook ? here.filter((p) => p.book === myBook) : here;
+    const elsewhere = myBook ? here.filter((p) => p.book !== myBook) : [];
+    const count = live ? ` · ${here.length}` : '';
     toggle.innerHTML = `
       <span class="presence-dot is-${status}" aria-hidden="true"></span>
-      <span class="presence-text">${esc(STATUS_TEXT[status] || '')}${live ? ` · ${here.length} here` : ''}</span>
-      ${live ? `<span class="presence-faces">${here.slice(0, 6).map(face).join('')}</span>` : ''}
+      <span class="presence-text">${esc(STATUS_TEXT[status] || '')}${count}</span>
       ${live ? '<svg class="presence-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>' : ''}`;
     toggle.setAttribute('aria-label', live ? `Live, ${here.length} here. Show who's here` : STATUS_TEXT[status] || '');
+    const row = (p) => {
+      const who = `${face(p)}
+        <span class="presence-who">
+          <strong>${esc(p.name || 'Someone')}${p.id === ME ? ' <em>(you)</em>' : ''}</strong>
+          <span>${esc(whereText(p))}</span>
+        </span>`;
+      if (p.id === ME) return `<li>${who}</li>`;
+      const on = getFollow()?.id === p.id;
+      return `<li><button type="button" class="presence-person${on ? ' is-following' : ''}" data-follow="${esc(p.id)}" aria-pressed="${on}"
+        aria-label="${esc(`${on ? 'Stop following' : 'Follow'} ${p.name || 'them'}. ${whereText(p)}`)}">${who}<span class="follow-chip">${on ? 'following' : 'follow'}</span></button></li>`;
+    };
+    const group = (title, ps) => `<h2>${title} <span>${ps.length}</span></h2><ul>${ps.map(row).join('')}</ul>`;
     list.innerHTML = `
-      <h2>Here now <span>${here.length}</span></h2>
-      <ul>
-        ${here.map((p) => {
-          const who = `${face(p)}
-            <span class="presence-who">
-              <strong>${esc(p.name || 'Someone')}${p.id === ME ? ' <em>(you)</em>' : ''}</strong>
-              <span>${esc(whereText(p))}</span>
-            </span>`;
-          if (p.id === ME) return `<li>${who}</li>`;
-          const on = getFollow()?.id === p.id;
-          return `<li><button type="button" class="presence-person${on ? ' is-following' : ''}" data-follow="${esc(p.id)}" aria-pressed="${on}"
-            aria-label="${esc(`${on ? 'Stop following' : 'Follow'} ${p.name || 'them'}. ${whereText(p)}`)}">${who}<span class="follow-chip">${on ? 'following' : 'follow'}</span></button></li>`;
-        }).join('')}
-      </ul>
-      <p class="presence-tip">Click someone to follow them to the pages they're on.</p>`;
+      ${myBook ? group('In this book', inBook) + (elsewhere.length ? group('In your other books', elsewhere) : '') : group('In your books', here)}
+      <p class="presence-tip">${here.length > 1 ? "Click someone to follow them to the pages they're on." : 'Nobody else is in your books right now.'}</p>`;
     const f = getFollow();
     bar.classList.toggle('is-following', Boolean(f));
     followPill.hidden = !f;

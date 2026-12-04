@@ -58,12 +58,21 @@ export function avatarStack(members, { max = 6 } = {}) {
 }
 
 let toastTimer = null;
-export function toast(message) {
+// action (optional): { label, onClick } adds a button, like "Undo", and keeps the toast up a little longer.
+export function toast(message, action = null) {
   const el = document.getElementById('toast');
   el.textContent = message;
+  if (action) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toast-action';
+    btn.textContent = action.label;
+    btn.addEventListener('click', () => { el.classList.remove('show'); action.onClick(); });
+    el.append(btn);
+  }
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  toastTimer = setTimeout(() => el.classList.remove('show'), action ? 6000 : 2800);
 }
 
 export function announce(message) {

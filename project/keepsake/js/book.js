@@ -3,8 +3,9 @@
 import { getBook, commit, subscribe, addSpread, removeSpread, isMine } from './state.js';
 import { canChange } from './moderation.js';
 import { openJoinBooks } from './join.js';
-import { spreadsOf, spreadPagesHtml, ppLabel, spreadTitle, spreadBg, spreadBgVars, hydratePhotos, textFontSize } from './pages.js';
+import { spreadsOf, entryKey, indexOfKey, tocParts, spreadPagesHtml, ppLabel, pageRange, spreadTitle, spreadBg, spreadBgVars, hydratePhotos, textFontSize } from './pages.js';
 import { storeMedia, addToRoll, rollOf, tileHtml, MAX_VIDEO_MB } from './media.js';
+const PENCIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L15.8 4.7a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.5 19 4 20z"/><path d="M14 6.5l3.5 3.5"/></svg>';
 const ROLL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M8.5 6l1.5-2.5h4L15.5 6"/><circle cx="12" cy="12.5" r="3.4"/></svg>';
 import { ANIMATION, isAnimating, reducedMotion } from './animation.js';
 import { ICONS, esc, announce, isTyping, dialogOpen, toast, inkFor, brandColor, confirmDialog } from './ui.js';
@@ -75,13 +76,16 @@ export function mountBook(root, bookId) {
         </div>
         <div class="book-top-right">
           <div class="book-here" aria-label="Who's in this book now"></div>
-          <button type="button" class="pill-btn edit-pill" data-action="toggle-edit" aria-pressed="false">Edit</button>
+          <button type="button" class="icon-btn glass edit-btn" data-action="toggle-edit" aria-pressed="false" aria-label="Edit this spread" title="Edit">${PENCIL_ICON}</button>
+          <button type="button" class="icon-btn glass add-idea-btn" data-action="add-idea" aria-label="Add an idea" title="Add an idea" hidden>${ICONS.plus}</button>
           <button type="button" class="icon-btn glass" data-action="camera-roll" aria-label="Camera roll: every photo and video in this book" title="Camera roll" aria-haspopup="dialog">${ROLL_ICON}</button>
           <button type="button" class="icon-btn glass" data-action="overview" aria-label="See all spreads" aria-haspopup="dialog">${ICONS.grid}</button>
         </div>
       </header>
       <main class="book-stage">
         <div class="spread-area">
+          <!-- 12/3: a tab on the book's top edge back to the bucket list (was a pill on the page, over people's things) -->
+          <button type="button" class="bl-tab" data-action="back-to-contents" aria-label="Back to the bucket list" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>bucket list</span></button>
           <button type="button" class="edges left" data-action="prev" aria-label="Previous spread"></button>
           <button type="button" class="edges right" data-action="next" aria-label="Next spread"></button>
           <div class="spread" id="spread" tabindex="-1">
@@ -164,11 +168,17 @@ export function mountBook(root, bookId) {
     nextBtn.innerHTML = atEnd ? `${ICONS.plus}<span>Add pages</span>` : CHEVRON_RIGHT;
     nextBtn.setAttribute('aria-label', atEnd ? 'Add two pages at the end' : 'Next spread');
     nextBtn.title = atEnd ? 'Add pages' : '';
-    root.querySelector('#page-label').textContent = ppLabel(index);
-    const pill = root.querySelector('.edit-pill');
+    // 12/3: just the numbers under the title ("1 - 2" with a short dash and thin spaces, instead of "pp. 1–2")
+    root.querySelector('#page-label').textContent = pageRange(index);
+    const pill = root.querySelector('.edit-btn');
     const canEdit = Boolean(currentSpread());
     pill.classList.toggle('is-off', !canEdit);
-    pill.textContent = editMode ? 'Done editing' : 'Edit';
+    // 12/3: on the bucket list page a plus (add an idea) takes the pencil's place, so the buttons don't shift
+    const blTab = root.querySelector('.bl-tab');
+    if (blTab) blTab.hidden = !book.hasBucketList || !canEdit;
+    const addIdeaBtn = root.querySelector('.add-idea-btn');
+    if (addIdeaBtn) addIdeaBtn.hidden = canEdit || !book.hasBucketList;
+    pill.title = editMode ? 'Done editing' : 'Edit';
     pill.setAttribute('aria-pressed', editMode);
     pill.setAttribute('aria-label', editMode ? 'Done editing' : 'Edit this spread');
     spreadEl.classList.toggle('is-editing', editMode && Boolean(currentSpread()));
@@ -191,19 +201,18 @@ export function mountBook(root, bookId) {
     editor?.setSingleSide(on && entry?.kind === 'spread' ? side : null);
   }
   // Page numbers count the scrapbook pages (the bucket list isn't numbered).
-  const listOffset = () => (book.hasBucketList ? 1 : 0);
-  const pageCountPhone = () => book.spreads.length * 2;
-  const pageNoPhone = () => (index - listOffset()) * 2 + (side === 'right' ? 2 : 1);
+  // 12/3: phones number pages the same way as computers (the bucket list is pages 1 - 2)
+  const pageCountPhone = () => spreadsOf(book).length * 2;
+  const pageNoPhone = () => index * 2 + (side === 'right' ? 2 : 1);
   function updatePhoneChrome() {
     const panelTitle = root.querySelector('#edit-panel .panel-head h2');
     if (!isPhone()) { if (panelTitle) panelTitle.textContent = 'Edit spread'; return; }
     const entry = spreadsOf(book)[index];
     const isToc = entry?.kind === 'toc';
-    const first = (index - listOffset()) * 2 + 1;
     root.querySelector('#page-sub').textContent = isToc ? '' : String(entry?.spread.title || '').toLowerCase();
     root.querySelector('.phone-page').textContent = isToc ? 'bucket list'
       : picking ? 'tap the page you want to edit'
-      : `pages ${first}–${first + 1} of ${pageCountPhone()}`;
+      : `${pageRange(index)} of ${pageCountPhone()}`;
     if (panelTitle) panelTitle.textContent = isToc ? 'Edit' : `editing page ${pageNoPhone()}`;
     // Dots: the bucket list, then every spread. Long books show the dots around where you are.
     const count = total();
@@ -348,7 +357,7 @@ export function mountBook(root, bookId) {
                   <span class="page left"><span class="page-inner">${pages.left}</span></span>
                   <span class="page right"><span class="page-inner">${pages.right}</span></span>
                 </span>
-                <span class="thumb-label"><strong>${ppLabel(i)}</strong> ${esc(spreadTitle(book, i))}</span>
+                <span class="thumb-label"><strong>${pageRange(i)}</strong> ${esc(spreadTitle(book, i))}</span>
               </button>
               ${hereOnThumb(entry)}
               ${movable ? `
@@ -422,7 +431,7 @@ export function mountBook(root, bookId) {
 
   // Who's on which page (multiplayer state 5): faces over each spread in "See all spreads".
   function hereOnThumb(entry) {
-    const key = entry.kind === 'spread' ? entry.spread.id : 'contents';
+    const key = entryKey(entry);
     const on = Object.entries(people).filter(([, p]) => p.book === bookId && p.spread === key);
     if (!on.length) return '';
     const others = on.filter(([id]) => id !== ME);
@@ -500,7 +509,7 @@ export function mountBook(root, bookId) {
     editor.refresh();
     if (zoomFrom) zoomPlay(on, zoomFrom);
     announce(on ? 'Editing. The edit panel is open on the right.' : 'Done editing');
-    if (!on) root.querySelector('.edit-pill')?.focus({ preventScroll: true });
+    if (!on) root.querySelector('.edit-btn')?.focus({ preventScroll: true });
   }
 
   // Pages can be removed only when everything on them is yours (or it's your book), so nobody can
@@ -606,7 +615,7 @@ export function mountBook(root, bookId) {
     },
     'go-to-person': (btn) => {
       const key = btn.dataset.spread;
-      const target = key === 'contents' ? 0 : spreadsOf(book).findIndex((e) => e.kind === 'spread' && e.spread.id === key);
+      const target = indexOfKey(book, key);
       if (target >= 0 && target !== index) turnTo(target);
     },
     move: (btn) => {
@@ -905,7 +914,7 @@ export function mountBook(root, bookId) {
   new MutationObserver(() => requestAnimationFrame(showBy)).observe(spreadEl, { subtree: true, attributes: true, attributeFilter: ['class', 'style'], childList: true }); // style: follow items while they're dragged
   const hereEl = root.querySelector('.book-here');
   const stage = root.querySelector('.book-stage');
-  const spreadKey = () => currentSpread()?.id || 'contents';
+  const spreadKey = () => entryKey(spreadsOf(book)[index]) || 'contents';
   let myPoint = null; // where your pointer is, as fractions of the spread
   let mySel = null;
   let myDrag = null; // what you're dragging right now
@@ -1039,28 +1048,27 @@ export function mountBook(root, bookId) {
     const f = getFollow();
     const p = f && people[f.id];
     if (!p || p.book !== bookId || turning || isAnimating()) return;
-    const target = p.spread === 'contents' ? 0 : spreadsOf(book).findIndex((e) => e.kind === 'spread' && e.spread.id === p.spread);
+    const target = indexOfKey(book, p.spread);
     if (target >= 0 && target !== index) turnTo(target);
   }
   const offFollow = onFollow(() => followTurn());
 
-  // Top right: everyone in this book right now. Click someone to go to the pages they're on.
+  // Top right (12/3): a face for everyone else in this book right now, with the pages they're on under it,
+  // so you can see where they are as they turn pages. Click a face to go to their pages. Nothing shows when
+  // you're the only one here (the Live bar in the bottom left counts everyone).
   function paintHere() {
     const inBook = Object.entries(people).filter(([id, p]) => id !== ME && p.book === bookId)
       .sort(([, a], [, b]) => String(a.name).localeCompare(String(b.name)));
-    // Keepsake multiplayer states: "who's here now" (faces + "N here now") and "just you here" (invite).
-    const MY_COLOR_B = brandColor(people[ME]?.color || MY_COLOR);
-    const meFace = `<span class="here-face is-me" style="--live:${esc(MY_COLOR_B)};color:${inkFor(MY_COLOR_B)}" title="You" aria-hidden="true">${esc(String(ME_NAME || 'you').trim().charAt(0).toUpperCase())}</span>`;
-    hereEl.innerHTML = !inBook.length ? `
-      ${meFace}<span class="here-pill">just you</span>` : `
-      ${meFace}${inBook.map(([id, p]) => {
-        const where = `${p.page || ''}${p.editing ? ' · editing' : ''}`;
-        const same = p.spread === spreadKey();
-        return `<button type="button" class="here-face${same ? ' is-same' : ''}" data-action="go-to-person" data-spread="${esc(p.spread || '')}"
-          style="--live:${esc(brandColor(p.color || '#9B9090'))};color:${inkFor(p.color || '#9B9090')}" title="${esc(`${p.name}${where ? ` · ${where}` : ''}`)}"
-          aria-label="${esc(`${p.name}${where ? `, ${where}` : ''}. Go to their pages`)}">${esc(String(p.name || '?').trim().charAt(0).toUpperCase())}</button>`;
-      }).join('')}
-      <span class="here-pill is-live"><span class="here-dot" aria-hidden="true"></span>${inBook.length + 1} here now</span>`;
+    const extra = inBook.length - 5;
+    hereEl.innerHTML = inBook.slice(0, 5).map(([id, p]) => {
+      const page = String(p.page || '').replace(/^pp?\.\s*/, '').replace(/\s*[–—-]\s*/g, '\u2009-\u2009');
+      const where = `${p.page || ''}${p.editing ? ' · editing' : ''}`;
+      const same = p.spread === spreadKey();
+      const c = brandColor(p.color || '#9B9090');
+      return `<button type="button" class="here-face${same ? ' is-same' : ''}" data-action="go-to-person" data-spread="${esc(p.spread || '')}"
+        data-tag="${esc(`${p.name || 'Someone'}${page ? ` · ${page}` : ''}`)}" style="--live:${esc(c)};color:${inkFor(c)}"
+        aria-label="${esc(`${p.name}${where ? `, ${where}` : ''}. Go to their pages`)}">${esc(String(p.name || '?').trim().charAt(0).toUpperCase())}</button>`;
+    }).join('') + (extra > 0 ? `<span class="here-face here-more" title="${extra} more in this book">+${extra}</span>` : '');
   }
   const onResizeLive = () => { paintLive(); showBy(); };
   window.addEventListener('resize', onResizeLive);

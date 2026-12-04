@@ -45,7 +45,7 @@ export const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 // 11/22: three note fonts. Figma Hand (shown as Kalam) is always lowercase, like everywhere else.
 export const FONTS = {
   avenir: { label: 'Avenir', role: 'Clean', family: 'var(--display)', weight: 500, size: 0.82 },
-  kalam: { label: 'Figma Hand', role: 'Big moments', family: 'var(--big)', weight: 700, size: 1, lowercase: true },
+  kalam: { label: 'Figma Hand', role: 'Big moments', family: 'var(--big)', weight: 400, size: 1, lowercase: true },
   script: { label: 'Script', role: 'Handwritten', family: 'var(--script)', weight: 400, size: 1.05 },
 };
 // Note colors and tape colors, from the brand palette.
@@ -81,15 +81,17 @@ export const COVER_PRESETS = [
 // Page backgrounds (bucket list and any spread), in the Keepsake palette.
 // Grouped for the Page tab (11/21: more choices, like small, medium and large dots). Old ids keep working.
 export const PAGE_BG_GROUPS = [
-  ['Plain', { paper: 'Paper', rose: 'Rose', blush: 'Blush', butter: 'Butter', mint: 'Mint', sage: 'Sage' }],
-  ['Dots', { 'dots-sm': 'Small dots', dots: 'Medium dots', 'dots-lg': 'Large dots', 'dots-berry': 'Berry dots', 'dots-rose': 'Rose dots', 'dots-butter': 'Butter dots' }],
+  ['Plain', { paper: 'Paper', mint: 'Mint', sage: 'Sage' }],
+  ['Dots', { 'dots-sm': 'Small dots', dots: 'Medium dots', 'dots-lg': 'Large dots', 'dots-berry': 'Berry dots', 'dots-rose': 'Blue dots', 'dots-butter': 'Butter dots' }],
   ['Grid', { 'grid-sm': 'Small grid', grid: 'Medium grid', 'grid-lg': 'Large grid' }],
   ['Lines', { 'lined-sm': 'Narrow lines', lined: 'Medium lines', 'lined-lg': 'Wide lines' }],
   ['Patterns', { gingham: 'Gingham', 'gingham-lg': 'Big gingham', 'gingham-sage': 'Sage gingham', stripes: 'Pink stripes', 'stripes-butter': 'Butter stripes', 'stripes-sage': 'Sage stripes' }],
 ];
-export const PAGE_BACKGROUNDS = Object.assign({}, ...PAGE_BG_GROUPS.map(([, items]) => items));
+// 12/3: Rose, Blush and Butter left the Page tab, but pages that already use them still show them.
+const RETIRED_PLAIN = { rose: 'Rose', blush: 'Blush', butter: 'Butter' };
+export const PAGE_BACKGROUNDS = Object.assign({}, ...PAGE_BG_GROUPS.map(([, items]) => items), RETIRED_PLAIN);
 // Plain colors have no pattern, so only their opacity can change (not their size).
-export const PLAIN_BGS = new Set(Object.keys(PAGE_BG_GROUPS[0][1]));
+export const PLAIN_BGS = new Set([...Object.keys(PAGE_BG_GROUPS[0][1]), ...Object.keys(RETIRED_PLAIN)]);
 // A page's background settings: opacity 0.1–1 and pattern size 0.5–2.5 (1 = as drawn).
 export const bgOpacity = (spread) => clampNum(spread?.bgOpacity, 0.1, 1, 1);
 export const bgSize = (spread) => clampNum(spread?.bgSize, 0.5, 2.5, 1);
@@ -175,12 +177,15 @@ export function createPageItem(type, props) {
 }
 
 // The table of contents (when on) is pages 1–2 and isn't stored in `spreads`.
-export const spreadCount = (book) => book.spreads.length + (book.hasBucketList ? 1 : 0);
+// 12/3: a long bucket list takes more spreads: 10 ideas on the first, 14 on each one after.
+export const tocSpreadsFor = (ideas) => (ideas <= 10 ? 1 : 1 + Math.ceil((ideas - 10) / 14));
+export const tocSpreads = (book) => (book.hasBucketList ? tocSpreadsFor(book.bucketList.length) : 0);
+export const spreadCount = (book) => book.spreads.length + tocSpreads(book);
 export const pageCount = (book) => spreadCount(book) * 2;
 
 // Page numbers for a spread in `book.spreads`, e.g. [3, 4].
 export function pagesForSpread(book, spreadIndex) {
-  const first = (spreadIndex + (book.hasBucketList ? 1 : 0)) * 2 + 1;
+  const first = (spreadIndex + tocSpreads(book)) * 2 + 1;
   return [first, first + 1];
 }
 

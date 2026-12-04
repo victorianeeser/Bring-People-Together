@@ -127,3 +127,9 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 ## Dec 3
 
 - **Maya:** finished the last 7 [user tests](notes/maya/2026-12-03-keepsake-user-testing/user-test-thoughts.md) (Jami, Brian, Patricia, Perry, Sophia, Cami E and Megan) and updated [numbers](numbers.md)
+- **Victoria:** with Claude Code, polished [Keepsake](project/keepsake/):
+  - **Stickers:** added Vacation stickers and a rainbow and camera
+  - **Pages:** blue dots and blue gingham paper
+  - **People:** Mute and Block in a ⋯ menu, custom 6-character invite codes, faces at the top right show who's on which page when you hover
+  - **Buttons:** bigger buttons, and a pencil for Edit
+  - **Bucket list:** a cleaner page, a "← bucket list" tab on the book's top edge, and a way to undo "We did it!"

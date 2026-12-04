@@ -2,7 +2,7 @@
 
 import { CATEGORIES, COSTS, SEASONS } from './model.js';
 import { ME } from './seed.js';
-import { toggleImIn, markDone, addBucketItem, updateBucketItem, removeBucketItem, reportIdea, getBook } from './state.js';
+import { toggleImIn, markDone, markNotDone, addBucketItem, updateBucketItem, removeBucketItem, reportIdea, getBook } from './state.js';
 import { canReport, canChange } from './moderation.js';
 import { confirmDialog } from './ui.js';
 import { openReportDialog } from './report.js';
@@ -61,6 +61,7 @@ export function createIdeaPopover(container, { book, turnTo, rerender, findAncho
           ? (page ? `<button type="button" class="pill-btn solid" data-pop="go" data-index="${spreadIndex}">Go to page ${page} →</button>` : '')
           : '<button type="button" class="pill-btn solid" data-pop="did-it">We did it!</button>'}
       </div>
+      ${done ? '<button type="button" class="link-btn pop-undo" data-pop="undo">Not done yet? Put it back on the list</button>' : ''}
       ${canChange(book, it) ? '<button type="button" class="pill-btn pop-edit" data-pop="edit">Edit this idea</button>' : ''}
       ${canReport(it) ? '<button type="button" class="link-btn pop-report" data-pop="report">Report this plan</button>' : ''}`;
   }
@@ -114,8 +115,17 @@ export function createIdeaPopover(container, { book, turnTo, rerender, findAncho
       close({ refocus: false });
       rerender();
       const target = spreadIndexOf(book, spread.id);
-      toast(`Made a spread for "${it.title}" on page ${spreadPageNumbers(target)[0]}`);
+      toast(`Made a spread for "${it.title}" on page ${spreadPageNumbers(target)[0]}`, {
+        label: 'Undo',
+        onClick: () => { markNotDone(book.id, it.id); rerender(); turnTo(0); announce(`${it.title} is back on the list`); },
+      });
       turnTo(target);
+    }
+    if (action === 'undo') {
+      const kept = markNotDone(book.id, it.id);
+      close({ refocus: false });
+      rerender();
+      toast(kept ? `"${it.title}" is back on the list. Its pages stay in the book.` : `"${it.title}" is back on the list`);
     }
     if (action === 'go') {
       close({ refocus: false });

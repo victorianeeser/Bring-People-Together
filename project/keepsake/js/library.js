@@ -2,7 +2,7 @@
 
 import { myBooks, getBook, deleteBook, leaveBook, resetDemo, subscribe, addMember, onlyMeLeft, removeMember } from './state.js';
 import { openJoinBooks, inviteText } from './join.js';
-import { ROOM, onPresence, isBlocked, setBlocked } from './sync.js';
+import { ROOM, onPresence, isBlocked, setBlocked, isMuted, setMuted } from './sync.js';
 import { ME } from './identity.js'; // Reset wipes every book for everyone, so it's hidden in the real class room
 import { isEmail } from './model.js';
 import { bookHtml, hydrateCovers, pagesLabel } from './covers.js';
@@ -168,6 +168,7 @@ export function mountLibrary(root, { focus = true } = {}) {
   let people = {};
   const peopleOpen = () => Boolean(main.querySelector('#people-pop')) && !main.querySelector('#people-pop').hidden;
   const stopPresence = onPresence((next) => { people = next || {}; if (peopleOpen()) renderPeople(); });
+  let personMenu = null; // whose ⋯ menu is open in the people list
   function renderPeople() {
     const pop = main.querySelector('#people-pop');
     const book = getBook(ui.selectedId);
@@ -184,13 +185,20 @@ export function mountLibrary(root, { focus = true } = {}) {
           const s = status(m);
           return `<li>
             <span class="avatar" style="--avatar:${esc(c)};--avatar-ink:${inkFor(c)}" aria-hidden="true">${esc(String(m.name || '?').trim().charAt(0).toUpperCase())}</span>
-            <span class="people-name">${esc(m.name || 'Someone')}${m.id === ME ? ' <em>(you)</em>' : ''}</span>
+            <span class="people-name">${esc(m.name || 'Someone')}${m.id === ME ? ' <em>(you)</em>' : ''}${isMuted(m.id) ? ' <em>(muted)</em>' : ''}${isBlocked(m.id) ? ' <em>(blocked)</em>' : ''}</span>
             ${s ? `<span class="people-status is-${s}">${s === 'here' ? 'in this book now' : 'online'}</span>` : ''}
-            ${m.id === ME ? '' : `<span class="people-tools">
-              <button type="button" class="people-tool" data-action="block-person" data-id="${esc(m.id)}" aria-pressed="${isBlocked(m.id)}"
-                title="${isBlocked(m.id) ? 'Let them see you here again' : "They won't see when you're here, and you won't see them"}">${isBlocked(m.id) ? 'Unblock' : 'Block'}</button>
-              ${book.createdBy === ME ? `<button type="button" class="people-tool danger-text" data-action="remove-person" data-id="${esc(m.id)}">Remove</button>` : ''}
+            ${m.id === ME ? '' : `<span class="person-more">
+              <button type="button" class="person-dots" data-action="person-menu" data-id="${esc(m.id)}" aria-haspopup="menu"
+                aria-expanded="${personMenu === m.id}" aria-label="More for ${esc(m.name || 'this person')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
             </span>`}
+              ${m.id !== ME && personMenu === m.id ? `<span class="person-menu" role="menu">
+                <button type="button" role="menuitem" data-action="mute-person" data-id="${esc(m.id)}">
+                  <strong>${isMuted(m.id) ? 'Unmute' : 'Mute'}</strong><small>${isMuted(m.id) ? 'See their cursor and where they are again' : "Stop seeing their cursor and where they are. They won't know."}</small></button>
+                <button type="button" role="menuitem" data-action="block-person" data-id="${esc(m.id)}">
+                  <strong>${isBlocked(m.id) ? 'Unblock' : 'Block'}</strong><small>${isBlocked(m.id) ? 'Let them see you here again' : "They won't see when you're here, and you won't see them"}</small></button>
+                ${book.createdBy === ME ? `<button type="button" role="menuitem" class="danger-text" data-action="remove-person" data-id="${esc(m.id)}">
+                  <strong>Remove from book</strong><small>Only you can do this, as the book's maker</small></button>` : ''}
+              </span>` : ''}
           </li>`;
         }).join('')}
       </ul>`;
@@ -200,10 +208,15 @@ export function mountLibrary(root, { focus = true } = {}) {
     const btn = main.querySelector('.people-btn');
     if (!pop || !btn) return;
     pop.hidden = !open;
+    if (!open) personMenu = null;
     btn.setAttribute('aria-expanded', String(open));
     if (open) renderPeople();
   }
-  const onPeopleOutside = (event) => { if (peopleOpen() && !event.target.closest('.people-pop, .people-btn')) setPeople(false); };
+  const onPeopleOutside = (event) => {
+    if (!peopleOpen()) return;
+    if (!event.target.closest('.people-pop, .people-btn')) { setPeople(false); return; }
+    if (personMenu && !event.target.closest('.person-more, .person-menu')) { personMenu = null; renderPeople(); }
+  };
   document.addEventListener('pointerdown', onPeopleOutside);
 
   // Add someone to the selected book by name and email.
@@ -380,11 +393,26 @@ export function mountLibrary(root, { focus = true } = {}) {
     share,
     people: () => setPeople(!peopleOpen()),
     // threats.md "Feeling watched": blocking hides you from them (and them from you) in who's here and live cursors.
+    'person-menu': (btn) => {
+      personMenu = personMenu === btn.dataset.id ? null : btn.dataset.id;
+      renderPeople();
+      main.querySelector('.person-menu [role="menuitem"]')?.focus();
+    },
+    'mute-person': (btn) => {
+      const id = btn.dataset.id;
+      const name = getBook(ui.selectedId)?.members.find((m) => m.id === id)?.name || 'them';
+      const on = !isMuted(id);
+      setMuted(id, on);
+      personMenu = null;
+      renderPeople();
+      toast(on ? `Muted ${name}. You won't see their cursor or where they are.` : `Unmuted ${name}`);
+    },
     'block-person': (btn) => {
       const id = btn.dataset.id;
       const name = getBook(ui.selectedId)?.members.find((m) => m.id === id)?.name || 'them';
       const on = !isBlocked(id);
       setBlocked(id, on);
+      personMenu = null;
       renderPeople();
       toast(on ? `Blocked ${name}. They won't see when you're here.` : `Unblocked ${name}`);
     },
@@ -400,6 +428,7 @@ export function mountLibrary(root, { focus = true } = {}) {
         danger: true,
       });
       if (!ok || !removeMember(book.id, person.id)) return;
+      personMenu = null;
       renderMain();
       toast(`Removed ${person.name || 'them'}`);
     },
@@ -458,6 +487,7 @@ export function mountLibrary(root, { focus = true } = {}) {
     if (isAnimating() || dialogOpen()) return;
     if (event.key === 'Escape') {
       if (ui.menuOpen) { setMenu(false); root.querySelector('[data-action="more"]').focus(); return; }
+      if (personMenu && peopleOpen()) { const id = personMenu; personMenu = null; renderPeople(); main.querySelector(`.person-dots[data-id="${CSS.escape(id)}"]`)?.focus(); return; }
       if (peopleOpen()) { setPeople(false); main.querySelector('.people-btn')?.focus(); return; }
       if (event.target === search && search.value) { search.value = ''; setQuery(''); }
       return;
