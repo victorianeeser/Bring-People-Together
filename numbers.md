@@ -26,9 +26,9 @@ The most people in Keepsake **at the same time**, with proof. The goal is 5 or m
 | Date | Who ran it | Version | Most at once | Evidence |
 |---|---|---|---|---|
 | 2026-11-14 | Leandra | first live version, on laptops | 5 | [notes](notes/leandra/2026-11-14/group-testing-notes.md) (Live bar showed "5 here") |
-| 2026-12-04 | Leandra | final version (new live site) | 5 | [notes](notes/leandra/2026-12-04/leandra-user-testing.md) |
+| 2026-12-04 | Leandra | final version (new live site) | 3 | [notes](notes/leandra/2026-12-04/leandra-user-testing.md) |
 
-**Status:** ✅ 5 at once on the final version (Leandra, 12/4). We'll also record the Live bar when the class joins the book during the 12/9 presentation demo.
+**Status:** 5 at once on an early version, and 3 at once on the final version. **Still need 5 at once on the final version.** Plan: record the Live bar when the class joins the book during the 12/9 presentation demo.
 
 ## What counts
 
