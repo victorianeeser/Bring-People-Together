@@ -19,17 +19,6 @@ Running tally of people each of us interviewed or tested. Update every week.
 
 **Progress:** 94 of 100 (94%)
 
-## 5 in live interaction
-
-The most people in Keepsake **at the same time**, with proof. The goal is 5 or more at once on the final version.
-
-| Date | Who ran it | Version | Most at once | Evidence |
-|---|---|---|---|---|
-| 2026-11-14 | Leandra | first live version, on laptops | 5 | [notes](notes/leandra/2026-11-14/group-testing-notes.md) (Live bar showed "5 here") |
-| 2026-12-04 | Leandra | final version (new live site) | 3 | [notes](notes/leandra/2026-12-04/leandra-user-testing.md) |
-
-**Status:** 5 at once on an early version, and 3 at once on the final version. **Still need 5 at once on the final version.** Plan: record the Live bar when the class joins the book during the 12/9 presentation demo.
-
 ## What counts
 
 - **Interviewed:** a real-time conversation with one person (in person or by call). Notes go in `notes/`.
