@@ -127,6 +127,7 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 ## Dec 3
 
 - **Maya:** finished the last 7 [user tests](notes/maya/2026-12-03-keepsake-user-testing/user-test-thoughts.md) (Jami, Brian, Patricia, Perry, Sophia, Cami E and Megan) and updated [numbers](numbers.md)
+- **Victoria:** user tested [Keepsake](https://keepsake-proto.netlify.app/) online with 6 people, all at the same time. Everyone could use it together and they liked all the features. They want Delete moved into More, to see who's live in each book instead of the total, and a sticker sometimes went behind the middle divider when dragged. Updated [numbers](numbers.md). [Notes](notes/victoria/2026-12-03/victoria-user-testing.md)
 - **Victoria:** with Claude Code, polished [Keepsake](project/keepsake/):
   - **Stickers:** added Vacation stickers and a rainbow and camera
   - **Pages:** blue dots and blue gingham paper
