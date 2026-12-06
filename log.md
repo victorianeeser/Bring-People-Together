@@ -143,3 +143,4 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 ## Dec 6
 
 - **Maya:** marked everyone's user testing done in the [to do list](todo.md), since we reached 100 of 100 in [numbers](numbers.md)
+- **Victoria:** wrote up her [12/3 test](notes/victoria/2026-12-03/victoria-user-testing.md) with a screenshot of all 6 in the book at once, and updated [numbers](numbers.md) to 100 of 100
