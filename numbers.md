@@ -19,6 +19,8 @@ Running tally of people each of us interviewed or tested. Update every week.
 
 **Progress:** 100 of 100 (100%)
 
+**Live interaction:** 6 people in Keepsake at the same time on 12/3 (Victoria's test), goal of 5 met. Proof: [screenshot with "Live · 6"](notes/victoria/2026-12-03/group-test-friends-book.webp) and [notes](notes/victoria/2026-12-03/victoria-user-testing.md)
+
 ## What counts
 
 - **Interviewed:** a real-time conversation with one person (in person or by call). Notes go in `notes/`.
