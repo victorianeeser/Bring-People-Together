@@ -4,11 +4,11 @@ Due by Wednesday, December 9 (final)
 
 - **Everyone:** collaborate with each other and create the presentation for the final ([slides](https://www.figma.com/slides/4EhCgs0Byf13EpFVGf2jUC/Keepsake?node-id=2-130))
 - **Maya:** work on the process slides (process + user testing: [slides](notes/maya/2026-12-04-presentation-slides/presentation-slides.md)) ✅ **Done**
-- **Leandra:** work on the solution slides ✅ **Done**
-- **Victoria:** work on the intro and problem/research slides ✅ **Done**
+- **Leandra:** work on the solution slides ([slides](notes/leandra/2026-12-07-presentation-slides/presentation-slides.md)) ✅ **Done**
+- **Victoria:** work on the intro and problem/research slides ([slides](notes/victoria/2026-12-07-presentation-slides/presentation-slides.md)) ✅ **Done**
 - **Everyone:** work on the what we learned slides
 - **Leandra:** update and refine the prototype based on the [12/2 crit notes](notes/crit/2026-12-02/crit-notes.md) ✅ **Done**
-- **Victoria:** make the book for the live demo and its join code ✅ **Done**
+- **Victoria:** make the book for the live demo and its join code (plus the live demo slides) ✅ **Done**
 
 Due by Monday, December 7
 
