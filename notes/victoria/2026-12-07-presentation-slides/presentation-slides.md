@@ -1,6 +1,6 @@
 # Victoria's presentation slides
 
-Victoria's slides for the final presentation (Wed 12/9): the cover, intro and problem/research section (slides 1–6). Full deck: [Keepsake slides in Figma](https://www.figma.com/slides/4EhCgs0Byf13EpFVGf2jUC/Keepsake?node-id=2-130)
+Victoria's slides for the final presentation (Wed 12/9): the cover, intro and problem/research section (slides 1–6), and the live demo slides (26–27). Full deck: [Keepsake slides in Figma](https://www.figma.com/slides/4EhCgs0Byf13EpFVGf2jUC/Keepsake?node-id=2-130)
 
 **1. Cover**
 
@@ -25,3 +25,11 @@ Victoria's slides for the final presentation (Wed 12/9): the cover, intro and pr
 **6. Planning and memories apps**
 
 ![6. Planning and memories apps](06-planning-and-memories-apps.png)
+
+**26. 05 open ur laptops!**
+
+![26. 05 open ur laptops!](07-open-your-laptops-demo.png)
+
+**27. We just got back from a Florida trip! (live demo steps)**
+
+![27. We just got back from a Florida trip! (live demo steps)](08-florida-trip-live-demo-steps.png)
