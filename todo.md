@@ -7,7 +7,7 @@ Due by Wednesday, December 9 (final)
 - **Leandra:** work on the solution slides ✅ **Done**
 - **Victoria:** work on the intro and problem/research slides ✅ **Done**
 - **Everyone:** work on the what we learned slides
-- **Leandra:** update and refine the prototype based on the [12/2 crit notes](notes/crit/2026-12-02/crit-notes.md)
+- **Leandra:** update and refine the prototype based on the [12/2 crit notes](notes/crit/2026-12-02/crit-notes.md) ✅ **Done**
 - **Victoria:** make the book for the live demo and its join code ✅ **Done**
 
 Due by Monday, December 7
