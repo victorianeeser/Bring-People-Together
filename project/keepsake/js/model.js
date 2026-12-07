@@ -1,12 +1,38 @@
 // The data model: constants, factories, and pure helpers. No DOM code here.
 
+// 12/7: three more (Active, Party, Music) so there are 8, two even rows. The colors still mark ideas on the
+// bucket list; the Add an idea form shows an icon for each instead.
+// Each gets a light brand color (some repeat) so the dark icon on it stays readable.
 export const CATEGORIES = {
   Adventure: '#B9D18C',
+  Active: '#F2CF72',
   Trip: '#BCD4C9',
   Food: '#FF9797',
   Chill: '#E1CFCD',
+  Party: '#FF9797',
+  Music: '#BCD4C9',
   Creative: '#F2CF72',
 };
+
+// Line icons (24×24) for each category.
+export const CATEGORY_ICONS = {
+  Adventure: '<path d="M3 19 9.5 8l4 6.5L16 11l5 8Z"/><path d="m8 10.6 1.5 1.4 1.4-1.3"/>',
+  Active: '<circle cx="12" cy="12" r="8.5"/><path d="M6 6c3 3 3 9 0 12M18 6c-3 3-3 9 0 12"/>',
+  Trip: '<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M8 7.5v12M16 7.5v12"/>',
+  Food: '<path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0Z"/><path d="M9 3.5c-1 1.2 1 2.3 0 3.8M13 3.5c-1 1.2 1 2.3 0 3.8"/>',
+  Chill: '<path d="M4.5 9.5h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5Z"/><path d="M15.5 11h1.8a2.4 2.4 0 0 1 0 4.8h-2.1M8 3.5v3M11.5 3.5v3"/>',
+  Party: '<path d="m4 20 4.6-11.4 6.8 6.8Z"/><path d="M13 4.5l.8 2M19.5 11l-2 .8M17.5 4.5l-1.8 2.8M15 9.5l1.2-1.2"/>',
+  Music: '<path d="M9 17.5V6l10.5-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/>',
+  Creative: '<path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 2-2 0-1.2-1-1.4-1-2.4s.8-1.6 2-1.6h1.8a3.7 3.7 0 0 0 3.7-3.7c0-4.1-3.8-7.3-8.5-7.3Z"/><circle cx="8" cy="11" r="1.1" fill="currentColor"/><circle cx="11" cy="7.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/>',
+};
+
+// 12/7: an idea can have more than one category. Older ideas only have \`category\`.
+export const categoriesOf = (item) => {
+  const list = Array.isArray(item?.categories) ? item.categories.filter((c) => CATEGORIES[c]) : [];
+  return list.length ? list : [CATEGORIES[item?.category] ? item.category : 'Adventure'];
+};
+// The category's line icon, in the text color (the form, the bucket list, the idea popup).
+export const categoryBadge = (name) => `<svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true">${CATEGORY_ICONS[name] || ''}</svg>`;
 
 export const COSTS = ['Free', '$', '$$', '$$$'];
 
@@ -50,7 +76,8 @@ export const FONTS = {
 };
 // Note colors and tape colors, from the brand palette.
 export const TEXT_COLORS = { Maroon: '#510C0D', Berry: '#D06B6B', Taupe: '#7D6463', Olive: '#7E9A4E', Pink: '#FF9797', Ink: '#2B2B2B' };
-export const TAPE_COLORS = { Olive: '#B9D18C', Pink: '#FF9797', Berry: '#D06B6B', Rose: '#E1CFCD', Butter: '#F2CF72', Sage: '#BCD4C9', Taupe: '#9B9090', Maroon: '#510C0D' };
+// 12/7: in color order (pinks to reds, yellow, greens, then the neutrals). Grey is only in the photo tape list (an even 9 + None).
+export const TAPE_COLORS = { Rose: '#E1CFCD', Pink: '#FF9797', Berry: '#D06B6B', Maroon: '#510C0D', Butter: '#F2CF72', Olive: '#B9D18C', Sage: '#BCD4C9', Grey: '#D6D3D1', Taupe: '#9B9090' };
 // Notes saved in Miniver (before 11/21) show in Script, which is Miniver again.
 export const fontOf = (item) => FONTS[item?.font] || (item?.font === 'miniver' ? FONTS.script : FONTS.avenir);
 export const fontCss = (item) => `font-family:${fontOf(item).family};font-weight:${fontOf(item).weight || 400};text-transform:${fontOf(item).lowercase ? 'lowercase' : 'none'}`;
@@ -102,7 +129,7 @@ export const coverPreset = (id) => COVER_PRESETS.find((p) => p.id === id) || COV
 
 // Edit cover: a cover can also be built piece by piece ({ type: 'custom', color, pattern, tape, doodle }),
 // and a photo cover can pick its own tape and sticker. Everything in the Keepsake palette and brand kit.
-export const COVER_COLORS = { Berry: '#D06B6B', Pink: '#FF9797', Rose: '#E1CFCD', Butter: '#F2CF72', Olive: '#B9D18C', Sage: '#BCD4C9', Taupe: '#9B9090', Maroon: '#510C0D' };
+export const COVER_COLORS = { Berry: '#D06B6B', Pink: '#FF9797', Rose: '#E1CFCD', Butter: '#F2CF72', Olive: '#B9D18C', Sage: '#BCD4C9', Taupe: '#9B9090', Maroon: '#510C0D', Grey: '#D6D3D1' }; // 12/7: Grey (same as the photo tape) makes it an even 9
 export const COVER_PATTERNS = { none: 'Plain', dots: 'Dots', stripes: 'Stripes', grid: 'Grid', checker: 'Gingham', waves: 'Waves', stars: 'Stars', confetti: 'Confetti', arch: 'Sunrise' };
 export const COVER_TAPES = { olive: 'Olive', pink: 'Pink', none: 'No tape' };
 export const COVER_DOODLES = {

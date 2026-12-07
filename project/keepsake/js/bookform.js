@@ -2,13 +2,14 @@
 
 import { COVER_PRESETS, MEMBER_COLORS, createBook, uid, randomCode, normalizeCode } from './model.js';
 import { ME, ME_NAME } from './seed.js';
+import { MY_COLOR } from './identity.js';
 import { addBook, updateBook, findByCode } from './state.js';
 import { coverHtml } from './covers.js';
 import { openCoverEditor } from './coveredit.js';
 import { putPhoto, resizeImage, photoUrl, deletePhotos } from './storage.js';
 import { esc, toast } from './ui.js';
 
-const EDIT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4.5 19.5 9.5 10 19H5v-5z"/><path d="m12.5 6.5 5 5"/></svg>';
+const EDIT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L15.8 4.7a2 2 0 0 1 2.8 0l.7.7a2 2 0 0 1 0 2.8L8.5 19 4 20z"/><path d="M14 6.5l3.5 3.5"/></svg>'; // same pencil as the book's Edit button
 const UPLOAD_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4.5 17.5 5-5 4 4 2.5-2.5 3.5 3.5"/></svg>';
 
 // book: when given, the form edits that book (Book settings) instead of making a new one.
@@ -27,7 +28,14 @@ export function openBookForm({ book = null, onSaved } = {}) {
 
   dialog.innerHTML = `
     <form method="dialog" class="confirm-box book-form" id="book-form" novalidate>
-      <h2 id="confirm-title">${isNew ? 'New book' : 'Book settings'}</h2>
+      <!-- 12/7: Cancel and Save sit in the top right, and stay there while the form scrolls -->
+      <div class="form-head">
+        <h2 id="confirm-title">${isNew ? 'New book' : 'Book settings'}</h2>
+        <div class="form-head-actions">
+          <button type="button" class="pill-btn small" data-form="cancel">Cancel</button>
+          <button type="submit" class="pill-btn small solid">${isNew ? 'Create book' : 'Save'}</button>
+        </div>
+      </div>
       <p>${isNew ? 'Make a book for a friend group, a trip, a semester, or anything else.' : `Change the title, cover, or bucket list for ${esc(book.title)}.`}</p>
       <label class="field"><span>Title</span>
         <input name="title" maxlength="40" autocomplete="off" value="${esc(state.title)}" aria-describedby="title-error" placeholder="Friends, Summer trip, Movie nights">
@@ -43,11 +51,18 @@ export function openBookForm({ book = null, onSaved } = {}) {
       </label>
       <p class="form-note" id="code-note">Friends type this to join. Make your own or use the one we made.</p>
       <p class="field-error" id="code-error" hidden></p>
+      <!-- 12/7: right under the invite code -->
+      <label class="switch-row">
+        <input type="checkbox" role="switch" name="bucket" ${state.hasBucketList ? 'checked' : ''}>
+        <span class="switch" aria-hidden="true"></span>
+        <span>Include a bucket list <span class="optional">(it becomes your table of contents)</span></span>
+      </label>
 
       <fieldset class="field">
         <legend>Cover</legend>
+        <!-- 12/7: a round pencil in the top right of the section, like the Edit button on a book -->
+        <button type="button" class="icon-btn glass edit-btn cover-edit-icon" data-form="edit-cover" aria-label="Edit cover" title="Edit cover">${EDIT_ICON}</button>
         <div class="cover-picker" id="cover-picker"></div>
-        <button type="button" class="pill-btn small edit-cover-btn" data-form="edit-cover">${EDIT_ICON}Edit cover</button>
         <input type="file" id="cover-file" accept="image/*" hidden>
       </fieldset>
 
@@ -62,16 +77,7 @@ export function openBookForm({ book = null, onSaved } = {}) {
           <p class="form-note">You can invite people by email later with the + next to the book.</p>
         </fieldset>` : ''}
 
-      <label class="switch-row">
-        <input type="checkbox" role="switch" name="bucket" ${state.hasBucketList ? 'checked' : ''}>
-        <span class="switch" aria-hidden="true"></span>
-        <span>Include a bucket list <span class="optional">(it becomes your table of contents)</span></span>
-      </label>
 
-      <div class="confirm-actions">
-        <button type="button" class="pill-btn" data-form="cancel">Cancel</button>
-        <button type="submit" class="pill-btn solid">${isNew ? 'Create book' : 'Save'}</button>
-      </div>
     </form>`;
   dialog.classList.add('wide');
   dialog.setAttribute('aria-labelledby', 'confirm-title');
@@ -193,8 +199,8 @@ export function openBookForm({ book = null, onSaved } = {}) {
           renderCovers();
           btn.focus();
         },
-        // The back arrow: leave the form too and go back to the library (nothing is saved).
-        onBack: () => dialog.close(),
+        // 12/7: the back arrow goes back to this form (the cover isn't changed), not all the way to the library.
+        onBack: () => btn.focus(),
       });
     }
     if (btn.dataset.form === 'remove-person') {
@@ -234,8 +240,8 @@ export function openBookForm({ book = null, onSaved } = {}) {
     let result;
     if (isNew) {
       const members = [
-        { id: ME, name: ME_NAME, color: MEMBER_COLORS[0] },
-        ...state.people.map((name, i) => ({ id: uid('member'), name, color: MEMBER_COLORS[(i + 1) % MEMBER_COLORS.length] })),
+        { id: ME, name: ME_NAME, color: MY_COLOR },
+        ...state.people.map((name, i) => ({ id: uid('member'), name, color: MEMBER_COLORS.filter((c) => c !== MY_COLOR)[i % (MEMBER_COLORS.length - 1)] })),
       ];
       result = { ...createBook({ title, cover: state.cover, members, hasBucketList }), code };
       addBook(result);

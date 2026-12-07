@@ -1,0 +1,20 @@
+<svg viewBox="-10 -2 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#4D2E2E" flood-opacity="0.16"/></filter></defs>
+<g filter="url(#shadow)">
+<g transform="rotate(-7 100 108)">
+<path d="M28 52 H172 Q180 52 180 60 V156 Q180 164 172 164 H28 Q20 164 20 156 V60 Q20 52 28 52 Z" fill="white" stroke="white" stroke-width="14" stroke-linejoin="round"/>
+<path d="M28 52 H172 Q180 52 180 60 V156 Q180 164 172 164 H28 Q20 164 20 156 V60 Q20 52 28 52 Z" fill="#FFFDFB" stroke="#3A2E2E" stroke-width="3" stroke-linejoin="round"/>
+<path d="M134 64 H166 V102 H134 Z" fill="#B9D18C" stroke="#3A2E2E" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M134 64 H166 V102 H134 Z" stroke="#FFFDFB" stroke-width="3" stroke-dasharray="2 4" fill="none"/>
+<circle cx="150" cy="80" r="7" fill="#F2CF72" stroke="#3A2E2E" stroke-width="2"/>
+<path d="M138 96 C144 90 156 90 162 96" stroke="#3A2E2E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M108 66 V150" stroke="#D9C7C3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M118 118 H168 M118 132 H168 M118 146 H158" stroke="#D9C7C3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M34 74 C40 68 44 80 50 74 C56 68 60 80 66 74 C72 68 76 80 82 74 C86 70 90 74 94 72" stroke="#D06B6B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M34 94 C40 88 44 100 50 94 C56 88 60 100 66 94 C72 88 76 100 82 94" stroke="#3A2E2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M34 112 C40 106 44 118 50 112 C56 106 60 118 66 112 C70 108 74 112 78 110" stroke="#3A2E2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M60 146 C50 138 44 132 48 126 C51 122 57 123 60 128 C63 123 69 122 72 126 C76 132 70 138 60 146 Z" fill="#FF9797" stroke="#3A2E2E" stroke-width="2.4" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

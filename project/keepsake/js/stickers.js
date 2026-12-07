@@ -1,3 +1,5 @@
+import { DOODLES } from './doodles.js';
+
 // Inline SVG stickers, carried over from the 11/10 rough draft. Each one is drawn in three layers:
 // a white cut-out edge, a color fill printed a little off, and a wobbly ink line. Most have a little face.
 // Pass a color to recolor the fill (used by the color swatches in the edit panel).
@@ -54,7 +56,12 @@ export const BRAND_ELEMENTS = {
   'e-sparkle': element('doodle-sparkle', 'Hand-drawn sparkle'),
   'e-arrow': element('doodle-arrow', 'Hand-drawn arrow'),
   'e-underline': element('underline', 'Hand-drawn underline'),
+  'e-flower': element('doodle-flower', 'Hand-drawn flower'),
+  'e-swirl': element('doodle-swirl', 'Hand-drawn swirl'),
+  'e-burst': element('doodle-burst', 'Hand-drawn burst'),
 };
+// 12/7: the little notebook stays for pages that already have it, but isn't in the tray (it didn't match the doodles).
+const NOT_IN_TRAY = new Set(['e-notebook']);
 
 // Vacation stickers, started as the Florida beach set (12/2 crit: stickers for our Florida trip story).
 // Drawn in the same style as the brand set: white cut-out edge, dark outline, soft shadow.
@@ -71,6 +78,15 @@ export const FLORIDA_STICKERS = {
   'fl-label': brand('florida-label', 'Florida, sunshine state label'),
   'fl-suitcase': brand('vacation-suitcase', 'Suitcase'),
   'fl-plane': brand('vacation-plane', 'Airplane'),
+  // 12/7: four more
+  'fl-beachball': brand('vacation-beachball', 'Beach ball'),
+  'fl-icecream': brand('vacation-icecream', 'Ice cream cone'),
+  'fl-sunhat': brand('vacation-sunhat', 'Sun hat'),
+  'fl-postcard': brand('vacation-postcard', 'Postcard'),
+  'fl-sandcastle': brand('vacation-sandcastle', 'Sandcastle'),
+  'fl-sailboat': brand('vacation-sailboat', 'Sailboat'),
+  'fl-coconut': brand('vacation-coconut', 'Coconut drink'),
+  'fl-crab': brand('vacation-crab', 'Crab'),
 };
 
 // Stickers saved before the branding (in the demo books and older pages) draw as their Keepsake match.
@@ -144,7 +160,9 @@ Object.assign(STICKERS, BRAND_STICKERS, BRAND_ELEMENTS, FLORIDA_STICKERS);
 // The 16 Keepsake stickers shown in the edit panel, in the same order as the Figma sticker set.
 export const TRAY = Object.keys(BRAND_STICKERS);
 // Tape and doodles get their own row in the edit panel.
-export const ELEMENT_TRAY = Object.keys(BRAND_ELEMENTS);
+// 12/7: by thickness. The solid shapes first (the Keepsake drop leads), then thick lines to thin, so the arrow and underline end the row.
+const ELEMENT_ORDER = ['e-tape-olive', 'e-tape-pink', 'e-mark', 'e-star', 'e-star-small', 'e-sparkle', 'e-burst', 'e-flower', 'e-swirl', 'e-heart', 'e-doodle-star', 'e-loop', 'e-arrow', 'e-underline'];
+export const ELEMENT_TRAY = [...ELEMENT_ORDER, ...Object.keys(BRAND_ELEMENTS).filter((kind) => !ELEMENT_ORDER.includes(kind))].filter((kind) => BRAND_ELEMENTS[kind] && !NOT_IN_TRAY.has(kind));
 // The Vacation set gets its own row too.
 export const FLORIDA_TRAY = Object.keys(FLORIDA_STICKERS);
 
@@ -156,10 +174,21 @@ export const isTape = (kind) => Boolean(TAPE_DEFAULT[OLD_TO_BRAND[kind] || kind]
 const WASHI_FILTER = '<filter id="washi-tape" x="-3%" y="-8%" width="106%" height="116%" color-interpolation-filters="sRGB"> <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="3" result="edge"/> <feDisplacementMap in="SourceGraphic" in2="edge" scale="1.3" xChannelSelector="R" yChannelSelector="G" result="rough"/> <feTurbulence type="fractalNoise" baseFrequency="0.011 0.38" numOctaves="2" seed="5" result="fib"/> <feColorMatrix in="fib" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.35 -0.66" result="light"/> <feComposite in="light" in2="rough" operator="in" result="lightIn"/> <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="9" result="g"/> <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.32  0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 -0.7 0.3" result="grain"/> <feComposite in="grain" in2="rough" operator="in" result="grainIn"/> <feMerge><feMergeNode in="rough"/><feMergeNode in="grainIn"/><feMergeNode in="lightIn"/></feMerge> </filter>';
 const tapeSvg = (color) => `<svg class="tape-svg" viewBox="0 0 209 50.6" aria-hidden="true" focusable="false"><defs>${WASHI_FILTER}</defs><path d="${TAPE_PATH}" fill="${color}" fill-opacity=".88" filter="url(#washi-tape)"/></svg>`;
 
+// 12/7: the doodles and stars are drawn inline (from doodles.js) so their color can be changed.
+export const isDoodle = (kind) => Boolean(DOODLES[OLD_TO_BRAND[kind] || kind]);
+const doodleSvg = (k, color) => {
+  const d = DOODLES[k];
+  const c = color && /^#[0-9a-f]{6}$/i.test(color) ? color : d.color;
+  return `<svg class="doodle-svg" viewBox="${d.vb}" fill="none" aria-hidden="true" focusable="false">${d.body.replaceAll('COLOR', c)}</svg>`;
+};
+
+// The color a tape or doodle has before anyone picks one.
+export const stickerDefaultColor = (kind) => { const k = OLD_TO_BRAND[kind] || kind; return TAPE_DEFAULT[k] || DOODLES[k]?.color || null; };
 export const isBrandSticker = (kind) => Boolean(STICKERS[OLD_TO_BRAND[kind] || kind]?.brand);
 export const stickerSvg = (kind, color) => {
   const k = OLD_TO_BRAND[kind] || kind;
   if (TAPE_DEFAULT[k]) return tapeSvg(color && /^#[0-9a-f]{6}$/i.test(color) ? color : TAPE_DEFAULT[k]);
+  if (DOODLES[k]) return doodleSvg(k, color);
   const s = STICKERS[k] || STICKERS['k-star'];
   return s.brand ? s.svg() : s.svg(color || undefined);
 };

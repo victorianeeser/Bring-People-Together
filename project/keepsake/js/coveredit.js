@@ -1,7 +1,7 @@
 // Edit cover (11/22): the same full-screen editor as a spread. The cover sits in the middle and the
 // Edit panel is on the right with the same tabs: Photos, Text, Stickers, and Cover (color, pattern,
 // a photo cover, tape and the label sticker). Add photos, notes and stickers on top of the cover,
-// then drag, resize, rotate or remove them. The back arrow (top left) goes back to the library.
+// then drag, resize, rotate or remove them. The back arrow (top left) goes back to the form without changing the cover.
 // It opens on top of the New book / Book settings form and hands the finished cover back to it.
 
 import { COVER_COLORS, COVER_PATTERNS, PAGE_BG_GROUPS, TEXT_COLORS, coverStyle, uid } from './model.js';
@@ -33,7 +33,7 @@ let lastTab = 'cover'; // the panel opens on the tab you used last
 
 // cover: the cover to start from. title / seed: for the preview.
 // onDone(cover, newPhotoKeys): the finished cover and the photos uploaded here that it uses.
-// onBack(): the back arrow, to leave everything and go back to the library.
+// onBack(): the back arrow, to leave the editor without changing the cover.
 export function openCoverEditor({ cover, title = 'Your title', seed = 'cover', onDone, onBack } = {}) {
   const now = coverStyle(cover, seed);
   const startPlace = { tapePos: now.tapePos, doodlePos: now.doodlePos };
@@ -178,7 +178,7 @@ export function openCoverEditor({ cover, title = 'Your title', seed = 'cover', o
   dialog.innerHTML = `
     <form method="dialog" class="cover-editor ce-full" novalidate>
       <div class="ce-stage">
-        <button type="button" class="icon-btn glass ce-back" data-edit="back" aria-label="Back to the library">${ICONS.back}</button>
+        <button type="button" class="icon-btn glass ce-back" data-edit="back" aria-label="Back without changing the cover">${ICONS.back}</button>
         <div class="ce-preview"><span class="book"></span></div>
         <p class="ce-hint">Click anything on the cover to select it, then drag to move it.</p>
 

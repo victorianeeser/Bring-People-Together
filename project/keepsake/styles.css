@@ -221,6 +221,7 @@ svg .fill { fill: currentColor; stroke: none; }
 }
 .menu-item:hover { background: #EDEAE2; }
 .menu-item svg { width: 18px; height: 18px; }
+.menu-item[hidden] { display: none; }
 
 /* Confirm dialog */
 .confirm { width: 420px; max-width: calc(100vw - 32px); padding: 0; border: 0; border-radius: 20px; background: var(--paper); color: var(--ink); }
@@ -303,6 +304,8 @@ svg .fill { fill: currentColor; stroke: none; }
   box-shadow: var(--drop-shadow);
 }
 .spread.left-hidden::before { left: 50%; clip-path: inset(-80px -80px -80px 0); }
+/* 12/3 testing: while you drag something, its page shows it past the edge and sits above the fold and the other page */
+.page.drag-out { overflow: visible; z-index: 7; }
 .page.left { border-radius: 4px 0 0 4px; }
 .page.right { border-radius: 0 4px 4px 0; }
 .page-inner { position: absolute; inset: 0; display: block; }
@@ -510,6 +513,7 @@ fieldset.field legend { margin-bottom: 6px; padding: 0; }
 .selected-tools[hidden] { display: none; }
 .selected-tools h3 { margin: 0; }
 .slider-row { display: grid; grid-template-columns: 52px 1fr 46px; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
+.slider-row[hidden] { display: none; }
 .slider-row input { width: 100%; accent-color: var(--ink); }
 .slider-row output { color: #4E5466; font-variant-numeric: tabular-nums; text-align: right; }
 .swatch-row { display: flex; gap: 8px; }
@@ -539,14 +543,17 @@ fieldset.field legend { margin-bottom: 6px; padding: 0; }
 .spread .pi-text.editing { cursor: text; user-select: text; -webkit-user-select: text; outline: 2px dashed #D06B6B; outline-offset: 4px; min-width: 2em; }
 .pi-text:empty::before { content: attr(data-placeholder); color: #8A8E99; }
 .handle {
-  position: absolute; z-index: 5; display: grid; place-items: center; width: 22px; height: 22px;
+  position: absolute; z-index: 5; display: grid; place-items: center; width: 18px; height: 18px;
   border: 1.5px solid #D06B6B; border-radius: 50%; background: #FFFFFF; color: #D06B6B; touch-action: none;
 }
-.h-resize { right: -15px; bottom: -15px; cursor: nwse-resize; }
-.h-resize::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #D06B6B; }
-.h-rotate { top: -36px; left: calc(50% - 11px); cursor: grab; }
-.h-rotate svg { width: 13px; height: 13px; stroke-width: 2.4; }
-.h-rotate::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1.5px; height: 12px; background: #D06B6B; }
+.h-resize { right: -12px; bottom: -12px; cursor: nwse-resize; }
+.h-resize::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #D06B6B; }
+/* 12/7: a note's width handle, a small bar on the middle of its right edge */
+/* On a one-line note it moves up a little so it never sits on the corner handle */
+.h-width { top: min(calc(50% - 9px), calc(100% - 30px)); right: -11px; width: 10px; border-radius: 5px; cursor: ew-resize; }
+.h-rotate { top: -32px; left: calc(50% - 9px); cursor: grab; }
+.h-rotate svg { width: 11px; height: 11px; stroke-width: 2.4; }
+.h-rotate::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1.5px; height: 12px; translate: -50% 0; background: #D06B6B; }
 .page.drop-over { outline: 3px dashed #D06B6B; outline-offset: -12px; }
 
 /* A page turning */
@@ -1137,8 +1144,8 @@ body {
 
 /* The × to remove what's selected: in the layer above the spread, so it's never under tape or cut off */
 .sel-x {
-  position: absolute; left: 0; top: 0; z-index: 2; display: grid; place-items: center; width: 26px; height: 26px; padding: 0;
-  border: 2px solid #FFFFFF; border-radius: 50%; background: var(--k-berry); color: #FFFFFF; font: 700 16px/1 var(--ui);
+  position: absolute; left: 0; top: 0; z-index: 2; display: grid; place-items: center; width: 22px; height: 22px; padding: 0;
+  border: 2px solid #FFFFFF; border-radius: 50%; background: var(--k-berry); color: #FFFFFF; font: 700 14px/1 var(--ui);
   box-shadow: 0 2px 6px rgba(81, 12, 13, .35); cursor: pointer; pointer-events: auto;
 }
 .sel-x:hover { background: #B8504F; }
@@ -1212,7 +1219,7 @@ body {
 .follow-pill button:hover { background: rgba(255, 255, 255, .4); }
 
 /* Color choices with room to breathe: a roomy grid of chips, each with its name (11/19 feedback: still cramped) */
-#sel-text-colors, #sel-tape-colors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#sel-text-colors, #sel-tape-colors, #sel-photo-tape { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .color-chip {
   display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 8px; border: 1.5px solid #EADBD8; border-radius: 10px;
   background: #FFFFFF; color: var(--ink); font: 500 12px/1.2 var(--ui); text-align: left; cursor: pointer;
@@ -1230,6 +1237,22 @@ body {
 /* More space between the panel's sections */
 .edit-panel { gap: 26px; }
 .sel-group { padding: 16px 0 8px; }
+
+/* 12/7: the text already on these pages, under "+ Add text box" */
+.text-list { margin-top: 16px; }
+.text-list .panel-hint { margin: 0; }
+.text-list h4 { margin: 0 0 8px; color: var(--on-dark-muted); font: 600 11px/1.2 var(--ui); letter-spacing: .08em; text-transform: uppercase; }
+.text-list h4 span { margin-left: 4px; font-weight: 500; }
+.text-list ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.text-row {
+  display: grid; gap: 2px; width: 100%; padding: 10px 12px; border: 1.5px solid #E2D2CF; border-radius: 12px;
+  background: #FFFFFF; color: var(--ink); text-align: left; cursor: pointer;
+}
+.text-row:hover { background: #F1EEEC; }
+.text-row[aria-pressed="true"] { border-color: var(--ink); }
+.text-row-words { overflow: hidden; font-size: 16px; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.text-row-meta { color: var(--on-dark-muted); font: 500 12px/1.2 var(--ui); }
+.text-row-meta:empty { display: none; }
 
 /* The note's options drop down under "+ Add text box" when a note is selected */
 .text-drop {
@@ -1253,7 +1276,7 @@ body {
 
 /* Selection rings, evened out (11/19 feedback: off-center and cramped).
    One clean 2px maroon ring with the same space on every side, and colors in 2 roomy columns. */
-#sel-text-colors, #sel-tape-colors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+#sel-text-colors, #sel-tape-colors, #sel-photo-tape { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
 .color-chip {
   box-sizing: border-box; width: 100%; gap: 10px; padding: 8px 12px; border: 2px solid #EFE3E0; border-radius: 12px;
   font-size: 13px; box-shadow: none;
@@ -1703,11 +1726,11 @@ body { background-image: radial-gradient(ellipse 70% 60% at 50% 46%, var(--bg-ce
 
 /* Lock (next to the ×): keeps something in place */
 .sel-lock {
-  position: absolute; left: 0; top: 0; z-index: 2; display: grid; place-items: center; width: 26px; height: 26px; padding: 0;
+  position: absolute; left: 0; top: 0; z-index: 2; display: grid; place-items: center; width: 22px; height: 22px; padding: 0;
   border: 2px solid #FFFFFF; border-radius: 50%; background: var(--k-taupe); color: #FFFFFF;
   box-shadow: 0 2px 6px rgba(81, 12, 13, .35); cursor: pointer; pointer-events: auto;
 }
-.sel-lock svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sel-lock svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .sel-lock:hover { background: var(--k-maroon); }
 .sel-lock.is-on { background: var(--k-maroon); }
 .sel-lock.is-on:hover { background: var(--k-berry); }
@@ -2734,3 +2757,216 @@ button.toc-add:hover { text-decoration: none; background: rgba(81, 12, 13, 0.035
 .book-view.phone .bl-tab { padding: 1px 10px 0 8px; }
 /* 12/3: a light grey on hover (it still doesn't move) */
 .bl-tab:hover, .bl-tab:focus-visible { background: #F1EEEC; }
+
+/* 12/7: the interface a little smaller (buttons, bars, the edit panel, dialogs). The book keeps its size.
+   Phones keep full-size buttons so they're easy to tap. */
+@media (min-width: 701px) {
+  :root { --ui-zoom: 0.88; }
+  .topbar, .library-actions, .presence-bar, .edit-panel, .confirm, .join-dialog, .selected-info { zoom: var(--ui-zoom); }
+  /* The title, faces and code above the library book are smaller too, so the book gets the room */
+  :root { --book-h: clamp(200px, min(64vh, calc(100vh - 290px)), 560px); }
+  /* The edit panel is drawn smaller, so the book only makes room for its smaller width */
+  .book-view.editing { --panel-w: calc(360px * var(--ui-zoom)); }
+  /* The open book is bigger: the smaller top bar leaves it more height, and it keeps less room at the sides */
+  :root { --page-h: min(calc(100vh - 124px), calc((100vw - 220px) / 1.5)); }
+  /* Editing: the arrows and "Add pages" sit a little closer to the book, so it can be wider */
+  .book-view.editing { --page-h: min(calc(100vh - 124px), calc((100vw - var(--panel-w) - 240px) / 1.5)); }
+  .book-view.editing .turn-controls .turn-btn[data-action="prev"] { right: calc(100% + 28px); }
+  .book-view.editing .turn-controls #next-btn { left: calc(100% + 28px); }
+  /* 12/7: the page arrows match the buttons in the top right (same size, icon and line weight), and are
+     faded until you point at them, so they're less distracting. */
+  .turn-controls .icon-btn.turn-btn:not(.is-add) { width: 36px; height: 36px; }
+  .turn-controls .icon-btn.turn-btn:not(.is-add) svg { width: 18px; height: 18px; stroke-width: 1.8; }
+  .turn-btn:not(.is-add):not(:disabled) { opacity: .45; transition: opacity .15s ease, transform .15s ease; }
+  .turn-btn:not(.is-add):not(:disabled):is(:hover, :focus-visible) { opacity: 1; }
+}
+
+/* 12/7: thinner type in the edit panel (Avenir Medium instead of Heavy). "Edit spread" stays bold, and the
+   font and label previews keep their own weights. */
+.edit-panel :is(.panel-done, .panel-tab, .keep-open, h3, h4, .pill-btn, .side-btn, .text-drop-head, .font-name, .bg-name,
+  .color-chip, .tray-sub, .text-list h4, strong) { font-weight: 500; }
+.edit-panel .bg-mini[aria-pressed="true"] .bg-name { font-weight: 500; }
+
+/* 12/7: icon tabs in the edit panel. On bigger screens the tabs are just icons (the name is the tooltip) and
+   the open tab's title sits above its section. On phones the name sits small under each icon. */
+.panel-tab { display: grid; place-items: center; gap: 3px; }
+.panel-tab .tab-icon { width: 20px; height: 20px; }
+.panel-tab .tab-word { font-size: 11px; line-height: 1; white-space: nowrap; }
+@media (min-width: 701px) {
+  .panel-tab { min-height: 36px; }
+  .panel-tab .tab-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tabs-mode .tab-panel > h3:first-child { display: block; margin: 0 0 12px; color: var(--ink); font: 500 17px/1.2 var(--display); }
+}
+
+/* 12/7: quick Edit and Delete on each of your notes in the Text tab */
+.text-item { position: relative; }
+.text-item.has-actions .text-row { padding-right: 78px; }
+.text-row-actions { position: absolute; top: 50%; right: 8px; display: flex; gap: 4px; transform: translateY(-50%); }
+.text-row-act {
+  display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--on-dark-muted); cursor: pointer;
+}
+.text-row-act svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.text-row-act:hover, .text-row-act:focus-visible { background: #F1EEEC; color: var(--ink); }
+.text-row-act.is-delete:hover, .text-row-act.is-delete:focus-visible { color: var(--k-berry); }
+
+/* 12/7: "Delete?" asked inside the note's row in the Text tab */
+.text-item.is-confirming { padding: 12px 12px 10px; border: 1.5px solid var(--k-berry); border-radius: 12px; background: #FFFFFF; }
+.text-confirm-q { margin: 0 0 4px; color: var(--ink); font: 500 15px/1.25 var(--display); overflow-wrap: anywhere; }
+.text-confirm-hint { margin: 0 0 10px; color: var(--on-dark-muted); font: 400 12.5px/1.4 var(--ui); }
+.undo-chip {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; margin-left: 2px; vertical-align: -5px;
+  border: 1.2px solid var(--ink); border-radius: 50%; color: var(--ink);
+}
+.undo-chip svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.text-confirm-btns { display: flex; justify-content: flex-end; gap: 6px; }
+
+/* 12/7: "None" in the photo Tape picker */
+.tape-dot.tape-none { background: repeating-linear-gradient(135deg, #FFFFFF 0 3px, #E2D2CF 3px 4px); }
+
+/* 12/7: Arrange buttons on the Selected card are smaller, each with a small icon */
+.sel-group .selected-actions { gap: 6px; }
+.sel-group .selected-actions .pill-btn, .selected-tools .sel-remove {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 32px; padding: 5px 10px; font-size: 13px;
+}
+.selected-tools .act-icon { flex: none; width: 15px; height: 15px; }
+.selected-tools .act-word { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 12/7: photo Tape as a dropdown under Arrange */
+.tape-drop > summary {
+  display: flex; align-items: center; gap: 8px; padding: 2px 0; list-style: none; cursor: pointer;
+}
+.tape-drop > summary::-webkit-details-marker { display: none; }
+.tape-drop-title { color: var(--on-dark-muted); font: 500 11px/1.2 var(--ui); letter-spacing: .08em; text-transform: uppercase; }
+.tape-drop-now { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--ink); font: 500 13px/1 var(--ui); }
+.tape-drop-now .tape-dot { width: 20px; height: 11px; }
+.tape-drop-chev { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s ease; }
+.tape-drop[open] .tape-drop-chev { transform: rotate(180deg); }
+.tape-drop[open] > summary { margin-bottom: 10px; }
+
+/* 12/7: doodles and stars drawn inline so they can be recolored */
+.doodle-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.doodle-svg { pointer-events: none; user-select: none; }
+.pi-sticker .doodle-svg { height: auto; }
+/* 12/7: doodles sit flat on the page, no drop shadow */
+.pi-sticker .doodle-svg, .sticker-ghost .doodle-svg { filter: none; }
+
+/* 12/7: smaller "← bucket list" tab */
+.bl-tab, .bl-tab:hover, .bl-tab:focus-visible { height: 20px; gap: 4px; padding: 1px 9px 0 8px; border-radius: 7px 7px 0 0; font-size: 10.5px; }
+.bl-tab svg { width: 9px; height: 9px; }
+.book-view.phone .bl-tab, .book-view.phone .bl-tab:hover { height: 18px; padding: 1px 8px 0 7px; font-size: 9.5px; }
+.book-view.phone .bl-tab svg { width: 8px; height: 8px; }
+
+/* 12/7: smaller "turn the page" hint */
+.curl-hint { right: 34px; bottom: 26px; padding: 2px 8px 3px; font-size: 11.5px; box-shadow: 0 1px 5px rgba(81, 12, 13, 0.12); }
+
+/* 12/7: "Add pages" is faded like the page arrows until you point at it, with thinner type and a thinner + */
+@media (min-width: 701px) {
+  .turn-controls #next-btn.is-add { opacity: .45; font-weight: 500; transition: opacity .15s ease, background .15s ease; }
+  .turn-controls #next-btn.is-add svg { stroke-width: 1.8; }
+  .turn-controls #next-btn.is-add:is(:hover, :focus-visible) { opacity: 1; }
+  /* smaller */
+  .turn-controls #next-btn.is-add, .book-view.editing .turn-controls #next-btn.is-add { gap: 3px; padding: 7px 9px; border-radius: 13px; font-size: 10px; }
+  .turn-controls #next-btn.is-add svg, .book-view.editing .turn-controls #next-btn.is-add svg { width: 15px; height: 15px; }
+}
+
+/* 12/7: Book settings / New book: Cancel and Save in the top right (stays put while the form scrolls),
+   and a round pencil in the top right of the Cover section instead of the long Edit cover button. */
+.book-form .form-head {
+  position: sticky; top: -26px; z-index: 3; display: flex; align-items: center; gap: 12px;
+  margin: -26px -26px 8px; padding: 22px 26px 12px; background: var(--paper);
+}
+.book-form .form-head h2 { margin: 0; }
+.book-form .form-head-actions { display: flex; gap: 8px; margin-left: auto; }
+.book-form fieldset.field:has(.cover-edit-icon) { position: relative; }
+.book-form .cover-edit-icon { position: absolute; top: -46px; right: 0; z-index: 2; width: 34px; height: 34px; }
+.book-form fieldset.field:has(.cover-edit-icon) > legend { margin-bottom: 18px; }
+.book-form .cover-edit-icon svg { width: 15px; height: 15px; }
+@media (max-width: 700px) {
+  .book-form .form-head { top: -20px; margin: -20px -18px 8px; padding: 16px 18px 10px; }
+}
+
+/* 12/7: the toast is a little smaller */
+.toast { padding: 8px 15px; font-size: calc(var(--t-body) - 1.5px); }
+
+/* 12/7: pick your color when you join */
+.join-colors { margin: 0; padding: 0; border: 0; }
+.join-colors legend { margin-bottom: 8px; color: var(--ink); font: 500 13px/1.2 var(--ui); }
+.join-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.join-swatch { position: relative; display: grid; place-items: center; cursor: pointer; }
+.join-form .join-swatch input { position: absolute; inset: 0; min-height: 0; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.join-dot { width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(81, 12, 13, .14); transition: transform .12s ease; }
+.join-swatch:hover .join-dot { transform: scale(1.08); }
+.join-swatch input:checked + .join-dot { box-shadow: 0 0 0 2px var(--paper, #FBF5F1), 0 0 0 4px var(--k-maroon, #510C0D); }
+.join-swatch input:focus-visible + .join-dot { outline: 2px solid var(--k-maroon, #510C0D); outline-offset: 4px; }
+
+/* 12/7: Add an idea fits on one screen: Cancel/Add in the top right, labels beside the choices,
+   smaller choice pills and tighter spacing. */
+.idea-form { max-height: calc(100vh - 48px); overflow-y: auto; }
+.idea-form .form-head {
+  position: sticky; top: -26px; z-index: 3; display: flex; align-items: center; gap: 12px;
+  margin: -26px -26px 2px; padding: 22px 26px 10px; background: var(--paper);
+}
+.idea-form .form-head h2 { margin: 0; }
+.idea-form .form-head-actions { display: flex; gap: 8px; margin-left: auto; }
+.idea-form .field { margin-top: 10px; gap: 4px; }
+.idea-form .field input { min-height: 40px; }
+.idea-form .field textarea { min-height: 40px; resize: vertical; }
+.idea-form fieldset.field { display: block; margin-top: 12px; }
+.idea-form fieldset.field legend { float: left; width: 72px; margin: 0; padding-top: 6px; }
+.idea-form fieldset.field .choice-row { margin-left: 72px; gap: 5px; }
+.idea-form .choice span { padding: 5px 11px; font-size: 13px; }
+.idea-form .cat-dot { width: 18px; height: 9px; }
+.idea-form .confirm-actions { margin-top: 12px; }
+@media (max-width: 700px) {
+  .idea-form .form-head { top: -20px; margin: -20px -18px 2px; padding: 16px 18px 10px; }
+  .idea-form fieldset.field legend { float: none; width: auto; padding: 0; margin-bottom: 5px; }
+  .idea-form fieldset.field .choice-row { margin-left: 0; }
+}
+.idea-form .field-row > .field { min-width: 0; }
+.idea-form .field-row input { width: 100%; min-width: 0; box-sizing: border-box; }
+
+/* 12/7: subtle lines between Season, Cost, Category and Notes */
+.idea-form .field-row + fieldset.field, .idea-form fieldset.field + fieldset.field, .idea-form fieldset.field + label.field {
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid #EFE3E0;
+}
+@media (max-width: 700px) {
+  /* keep the label above its choices, and the line above both */
+  .idea-form fieldset.field legend { float: left; width: 100%; padding: 0; margin: 0 0 5px; }
+  .idea-form fieldset.field .choice-row { clear: both; }
+}
+
+/* 12/7: an icon for each category in Add an idea (instead of the color block) */
+.choice .cat-icon { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 12/7: category badges: a colored circle with a dark line icon */
+.cat-badge { display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; }
+.cat-badge svg { width: 12px; height: 12px; fill: none; stroke: #510C0D; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.choice.cat-choice span { gap: 6px; padding-left: 5px; }
+.pop-cat { display: inline-flex; align-items: center; gap: 4px; }
+.pop-cat .cat-badge { width: 18px; height: 18px; }
+/* On the bucket list page (sized with the book) */
+.cat-badges { display: inline-flex; gap: 0.5cqw; margin-right: 0.8cqw; vertical-align: middle; }
+.toc-meta .cat-badge { width: 3.2cqw; height: 3.2cqw; }
+.toc-meta .cat-badge svg { width: 2.1cqw; height: 2.1cqw; stroke-width: 2; }
+/* More room between the row labels (Season, Cost, Category) and their choices */
+.idea-form fieldset.field legend { width: 92px; }
+.idea-form fieldset.field .choice-row { margin-left: 92px; }
+@media (max-width: 700px) {
+  .idea-form fieldset.field legend { width: 100%; }
+  .idea-form fieldset.field .choice-row { margin-left: 0; }
+}
+
+/* 12/7: back to plain line icons for categories (no colored circle) */
+.cat-icon { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.choice.cat-choice span { padding-left: 10px; }
+.pop-cat .cat-icon { width: 15px; height: 15px; }
+.toc-meta .cat-icon { width: 2.6cqw; height: 2.6cqw; stroke-width: 1.9; }
+
+/* 12/7: a picked category fills with its own color (dark text and icon stay readable on the light colors) */
+.idea-form .cat-choice input:checked + span { background: var(--cat); border-color: var(--cat); color: #510C0D; }
+.idea-form .cat-choice input:checked + span:hover { border-color: #510C0D; }
+/* 12/7: hover uses the category's own color, not maroon (#idea-form so it wins over the shared maroon hover) */
+#idea-form .cat-choice span:is(:hover, :focus-visible) { border-color: var(--cat); background: color-mix(in srgb, var(--cat) 40%, transparent); color: #510C0D; }
+#idea-form .cat-choice input:checked + span:is(:hover, :focus-visible) { border-color: var(--cat); background: var(--cat); color: #510C0D; filter: brightness(.95); }

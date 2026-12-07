@@ -889,7 +889,7 @@ export function mountBook(root, bookId) {
     selX.hidden = false;
     selX.classList.toggle('is-locked', !sel.canRemove);
     selX.title = sel.canRemove ? 'Remove' : "Only the person who added it can remove it";
-    const size = selX.offsetWidth || 26;
+    const size = selX.offsetWidth || 22;
     const left = Math.min(Math.max(r.left - area.left - size / 2, 2), area.width - size - 2);
     const top = Math.min(Math.max(r.top - area.top - size / 2, 2), area.height - size - 2);
     selX.style.transform = `translate(${Math.round(left / zoom)}px, ${Math.round(top / zoom)}px)`;

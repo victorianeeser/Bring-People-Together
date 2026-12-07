@@ -1,6 +1,6 @@
 // Library (home): carousel and grid of books, search, and book actions.
 
-import { myBooks, getBook, deleteBook, leaveBook, resetDemo, subscribe, addMember, onlyMeLeft, removeMember } from './state.js';
+import { myBooks, getBook, deleteBook, leaveBook, resetDemo, subscribe, addMember, removeMember } from './state.js';
 import { openJoinBooks, inviteText } from './join.js';
 import { ROOM, onPresence, isBlocked, setBlocked, isMuted, setMuted } from './sync.js';
 import { ME } from './identity.js'; // Reset wipes every book for everyone, so it's hidden in the real class room
@@ -57,11 +57,11 @@ export function mountLibrary(root, { focus = true } = {}) {
           <div class="menu" id="more-menu" hidden>
             <button type="button" class="menu-item" data-action="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 14H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>Book settings</button>
             <button type="button" class="menu-item" data-action="leave">${ICONS.leave}Leave book</button>
+            <button type="button" class="menu-item danger-text" data-action="delete" hidden>${ICONS.trash}Delete book</button>
             ${ROOM === 'class' ? '' : `<button type="button" class="menu-item" data-action="reset">${ICONS.reset}Reset demo data</button>`}
           </div>
         </div>
         <button type="button" class="action" data-action="share"><span class="circle glass">${ICONS.share}</span><span class="action-label">Share</span></button>
-        <button type="button" class="action" data-action="delete"><span class="circle glass">${ICONS.trash}</span><span class="action-label">Delete</span></button>
         <button type="button" class="action" data-action="join" aria-label="Join a book with a code"><span class="circle glass">${ICONS.join}</span><span class="action-label">Join</span></button>
         <button type="button" class="action" data-action="new"><span class="circle solid">${ICONS.plus}</span><span class="action-label">New book</span></button>
       </nav>
@@ -74,11 +74,21 @@ export function mountLibrary(root, { focus = true } = {}) {
     return Math.max(0, books.findIndex((b) => b.id === ui.selectedId));
   }
 
+  // Runs whenever the picked book changes: the buttons that need a book, and the live bar's count.
+  function syncSelection() {
+    root.querySelectorAll('[data-action="share"], [data-action="delete"], [data-action="settings"], [data-action="leave"]').forEach((b) => { b.disabled = !ui.selectedId; });
+    // 12/4 crit: only the person who made the book can delete it. Everyone can leave a book.
+    const made = getBook(ui.selectedId)?.createdBy === ME;
+    root.querySelector('#more-menu [data-action="delete"]').hidden = !made;
+    // 12/3 testing: the live bar counts who's in the picked book, not everyone.
+    window.dispatchEvent(new CustomEvent('library:selected', { detail: { id: ui.selectedId } }));
+  }
+
   function renderMain() {
     const books = visibleBooks();
     if (!books.some((b) => b.id === ui.selectedId)) ui.selectedId = books[0]?.id ?? null;
     root.querySelectorAll('[data-action="view"]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.view === ui.view));
-    root.querySelectorAll('[data-action="share"], [data-action="delete"], [data-action="settings"], [data-action="leave"]').forEach((b) => { b.disabled = !ui.selectedId; });
+    syncSelection();
 
     if (!books.length) {
       main.innerHTML = ui.query
@@ -86,7 +96,6 @@ export function mountLibrary(root, { focus = true } = {}) {
         : `<div class="empty">
             <p>You're not in any books yet.</p>
             <p class="hint">Join a friend's book with their invite code, or start your own with <strong>New book</strong>.</p>
-            <p class="hint test-code">For testing, use the code <strong>IXD415</strong>.</p>
             <button type="button" class="pill-btn solid" data-action="join">Join with a code</button>
           </div>`;
       return;
@@ -281,6 +290,7 @@ export function mountLibrary(root, { focus = true } = {}) {
     if (books[clamped].id === ui.selectedId) return;
     ui.selectedId = books[clamped].id;
     layoutCarousel(true);
+    syncSelection();
     announce(`${books[clamped].title}, ${pagesLabel(books[clamped])}`);
     if (focus) main.querySelector('.slot.is-center')?.focus({ preventScroll: true });
   }
@@ -345,27 +355,23 @@ export function mountLibrary(root, { focus = true } = {}) {
   }
 
   async function remove() {
+    setMenu(false);
     const books = visibleBooks();
     const index = selectedIndex(books);
     const book = books[index];
-    if (!book) return;
-    const forGood = onlyMeLeft(book);
-    const ok = await confirmDialog(forGood ? {
+    if (!book || book.createdBy !== ME) return;
+    const others = book.members.filter((m) => m.id !== ME).length;
+    const ok = await confirmDialog({
       title: `Delete "${book.title}"?`,
-      body: `You're the only one in this book, so this deletes all ${pagesLabel(book)} and their photos. It can't be undone.`,
+      body: `This deletes all ${pagesLabel(book)} and their photos${others ? ` for everyone in it (${others} other${others === 1 ? '' : 's'})` : ''}. It can't be undone.`,
       confirmLabel: 'Delete book',
-      danger: true,
-    } : {
-      title: `Remove "${book.title}" from your books?`,
-      body: `It stays for everyone else in it. You can join again with its invite code, ${book.code}.`,
-      confirmLabel: 'Remove from my books',
       danger: true,
     });
     if (!ok) return;
     const next = books[index + 1] || books[index - 1];
     ui.selectedId = next?.id ?? null;
     deleteBook(book.id);
-    toast(forGood ? `Deleted "${book.title}"` : `Removed "${book.title}" from your books`);
+    toast(`Deleted "${book.title}"`);
   }
 
   async function reset() {
@@ -464,6 +470,7 @@ export function mountLibrary(root, { focus = true } = {}) {
       if (btn.dataset.id === ui.selectedId) return open(btn.dataset.id);
       ui.selectedId = btn.dataset.id;
       main.querySelectorAll('.grid-book').forEach(labelGridBook);
+      syncSelection();
     },
   };
 

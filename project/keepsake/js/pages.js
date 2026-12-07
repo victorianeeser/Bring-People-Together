@@ -1,6 +1,6 @@
 // Rendering pages and spreads to HTML. Used by the open book, the overview, and the open/close animation.
 
-import { CATEGORIES, SEASONS, fontCss, pageBg, bgOpacity, bgSize, tocSpreadsFor } from './model.js';
+import { CATEGORIES, SEASONS, fontCss, pageBg, bgOpacity, bgSize, tocSpreadsFor, categoriesOf, categoryBadge } from './model.js';
 import { photoLookHtml } from './photolook.js';
 import { stickerSvg, STICKERS } from './stickers.js';
 import { photoUrl } from './storage.js';
@@ -137,7 +137,7 @@ function tocEntryHtml(book, item, interactive, season = null) {
       <span class="toc-main">
         ${title}
         <span class="toc-meta">
-          <span class="cat-dot" style="background:${CATEGORIES[item.category] || '#DDD'}"></span>${esc(item.category)}${season ? '' : ` · ${esc(item.season || 'Someday')}`}
+          <span class="cat-badges">${categoriesOf(item).map(categoryBadge).join('')}</span>${esc(categoriesOf(item).join(', '))}${season ? '' : ` · ${esc(item.season || 'Someday')}`}
           ${adder ? `<span class="toc-by">added by ${face(adder)}</span>` : ''}
           ${link ? `<span class="toc-sep" aria-hidden="true">·</span>${link}` : ''}
         </span>

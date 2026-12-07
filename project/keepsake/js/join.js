@@ -10,7 +10,6 @@ export function openJoinBooks({ onJoined } = {}) {
     <form method="dialog" class="confirm-box join-code" novalidate>
       <h2 id="confirm-title">Join a book</h2>
       <p>Books are invite only. Type the invite code a friend sent you.</p>
-      <p class="test-code">For testing, use the code <strong>IXD415</strong>.</p> <!-- TEMP: remove after user testing -->
       <label class="field"><span>Invite code</span>
         <input name="code" class="code-input" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"
           placeholder="ABC123" aria-describedby="code-error">

@@ -7,7 +7,7 @@ import { mountBook } from './book.js';
 import { openTransition, closeTransition } from './transitions.js';
 import { isAnimating, setAnimating, initDevPanel } from './animation.js';
 import { startLive, ensureMe, getBook, getBooks, subscribe, setMyColor, isMine, wasRemoved } from './state.js';
-import { ME, ME_NAME, MY_COLOR, LIVE_COLORS, hasName, setMyName } from './identity.js';
+import { ME, ME_NAME, MY_COLOR, LIVE_COLORS, PICK_COLORS, hasName, setMyName, hasChosenColor, setMyLiveColor } from './identity.js';
 import { ROOM, liveEnabled, onStatus, onPresence, startPresence, setPresenceBook, onSaveError } from './sync.js';
 import { esc, inkFor, brandColor, toast } from './ui.js';
 import { getFollow, setFollow, stopFollow, onFollow } from './follow.js';
@@ -147,6 +147,13 @@ function askName() {
         <p>Everyone with this link shares the same books${liveEnabled ? ` (room <strong>${esc(ROOM)}</strong>)` : ''}. What should your friends call you?</p>
         <label for="join-name" class="visually-hidden">Your name</label>
         <input id="join-name" name="name" maxlength="24" required autocomplete="given-name" placeholder="Your name">
+        <!-- 12/7: pick your color (your circle, cursor and outline) -->
+        <fieldset class="join-colors">
+          <legend>Your color</legend>
+          <div class="join-swatches">
+            ${Object.entries(PICK_COLORS).map(([name, hex]) => `<label class="join-swatch" title="${name}"><input type="radio" name="color" value="${hex}" ${hex === MY_COLOR ? 'checked' : ''} aria-label="${name}"><span class="join-dot" style="background:${hex};color:${inkFor(hex)}"></span></label>`).join('')}
+          </div>
+        </fieldset>
         <button type="submit" class="pill-btn">Join</button>
       </form>`;
     document.body.append(dialog);
@@ -155,6 +162,8 @@ function askName() {
       const name = dialog.querySelector('#join-name').value.trim().slice(0, 24);
       if (!name) { event.preventDefault(); return; }
       setMyName(name);
+      const color = dialog.querySelector('input[name="color"]:checked')?.value;
+      if (color) setMyLiveColor(color);
       track(EVENTS.joinedScrapbook);
       dialog.close();
       dialog.remove();
@@ -197,6 +206,9 @@ function mountPresenceBar() {
   const followPill = bar.querySelector('.follow-pill');
   let status = 'off';
   let people = {};
+  let libraryPick = ''; // the book picked in the library
+  window.addEventListener('library:selected', (event) => { libraryPick = event.detail.id || ''; render(); });
+  window.addEventListener('hashchange', () => render());
 
   const face = (p) => `<span class="presence-face" style="background:${esc(brandColor(p.color || '#9AA0AE'))};color:${inkFor(p.color || '#9AA0AE')}" aria-hidden="true">${esc(String(p.name || '?').trim().slice(0, 1).toUpperCase())}</span>`;
 
@@ -208,17 +220,19 @@ function mountPresenceBar() {
     const here = live ? Object.entries(people).map(([id, p]) => ({ id, ...p })).filter((p) => p.id === ME || inMyBook(p))
       .sort((a, b) => (b.id === ME) - (a.id === ME) || String(a.name).localeCompare(String(b.name))) : [];
     toggle.disabled = !live;
-    // 12/3: the bar shows just Live and how many people are here; faces are at the top right of a book. Opening it lists who's in
-    // your book first, then everyone elsewhere. (Faces at the top right of a book show where people are in it.)
-    const myBook = people[ME]?.book || '';
-    const inBook = myBook ? here.filter((p) => p.book === myBook) : here;
-    const elsewhere = myBook ? here.filter((p) => p.book !== myBook) : [];
-    const count = live ? ` · ${here.length}` : '';
+    // 12/3 testing: the count is per book. Inside a book it's who's in that book; in the library it's
+    // who's in the book you've picked, so it changes as you click from book to book.
+    const focusId = bookIdFromHash() || libraryPick;
+    const focusBook = focusId ? getBook(focusId) : null;
+    const focus = focusBook && isMine(focusBook) ? focusBook : null;
+    const inBook = focus ? here.filter((p) => p.book === focus.id) : [];
+    const elsewhere = focus ? here.filter((p) => p.book !== focus.id) : here;
+    const count = live && focus ? ` · ${inBook.length}` : '';
     toggle.innerHTML = `
       <span class="presence-dot is-${status}" aria-hidden="true"></span>
       <span class="presence-text">${esc(STATUS_TEXT[status] || '')}${count}</span>
       ${live ? '<svg class="presence-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>' : ''}`;
-    toggle.setAttribute('aria-label', live ? `Live, ${here.length} here. Show who's here` : STATUS_TEXT[status] || '');
+    toggle.setAttribute('aria-label', live ? `Live${focus ? `, ${inBook.length} in ${focus.title}` : ''}. Show who's here` : STATUS_TEXT[status] || '');
     const row = (p) => {
       const who = `${face(p)}
         <span class="presence-who">
@@ -232,7 +246,7 @@ function mountPresenceBar() {
     };
     const group = (title, ps) => `<h2>${title} <span>${ps.length}</span></h2><ul>${ps.map(row).join('')}</ul>`;
     list.innerHTML = `
-      ${myBook ? group('In this book', inBook) + (elsewhere.length ? group('In your other books', elsewhere) : '') : group('In your books', here)}
+      ${focus ? group(`In ${esc(focus.title)}`, inBook) + (elsewhere.length ? group('In your other books', elsewhere) : '') : group('In your books', here)}
       <p class="presence-tip">${here.length > 1 ? "Click someone to follow them to the pages they're on." : 'Nobody else is in your books right now.'}</p>`;
     const f = getFollow();
     bar.classList.toggle('is-following', Boolean(f));
@@ -317,7 +331,8 @@ async function startLiveMode() {
   ensureMe();
   if (!liveEnabled) return;
   startLive();
-  startPresence({ id: ME, name: ME_NAME, color: MY_COLOR, palette: LIVE_COLORS });
+  // A color you picked stays yours (no swapping if someone else has it too).
+  startPresence({ id: ME, name: ME_NAME, color: MY_COLOR, palette: hasChosenColor() ? null : LIVE_COLORS });
   setPresenceBook(bookIdFromHash());
   window.addEventListener('hashchange', () => setPresenceBook(bookIdFromHash()));
   // setHash() changes the hash without always firing our router, so check after transitions too.

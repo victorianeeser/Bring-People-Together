@@ -13,17 +13,17 @@ import { hydratePhotos } from './pages.js';
 import { LAYOUTS, layoutById, layoutPreview, cropToSlot } from './layouts.js';
 import { openPhotoEditor } from './photoedit.js';
 import { putPhoto, resizeImage } from './storage.js';
-import { STICKERS, STICKER_COLORS, TRAY, ELEMENT_TRAY, FLORIDA_TRAY, stickerSvg, isBrandSticker, isTape } from './stickers.js';
+import { STICKERS, STICKER_COLORS, TRAY, ELEMENT_TRAY, FLORIDA_TRAY, stickerSvg, isBrandSticker, isTape, isDoodle, stickerDefaultColor } from './stickers.js';
 import { itemStyle, textFontSize, itemLabel, NOTE_ALIGNS, NOTE_LABELS } from './pages.js';
-import { esc, toast, announce, brandColor, confirmDialog } from './ui.js';
+import { esc, toast, announce, brandColor, confirmDialog, ICONS } from './ui.js';
 
 const svg = (body) => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${body}</svg>`;
 const ROTATE_ICON = svg('<path d="M19 12a7 7 0 1 1-2.1-5M19 4v4.5h-4.5"/>');
 export const STICKER_WIDTH = { yay: 26, bestday: 34, omg: 22, us: 18, 'washi-pink': 40, 'washi-blue': 40, 'washi-mint': 40 };
 export const STICKER_ASPECT = { yay: 0.5, bestday: 0.36, omg: 0.6, us: 0.7, 'washi-pink': 0.24, 'washi-blue': 0.24, 'washi-mint': 0.24 };
 // Keepsake stickers: a little bigger by default, and the wide ones (labels, tape) wider still.
-Object.assign(STICKER_WIDTH, { 'e-tape-olive': 36, 'e-tape-pink': 36, 'e-star': 14, 'e-star-small': 9, 'e-mark': 14, 'e-notebook': 16, 'e-heart': 16, 'e-loop': 30, 'e-doodle-star': 14, 'e-sparkle': 10, 'e-arrow': 34, 'e-underline': 50, 'k-heart': 24, 'k-star': 22, 'k-smiley': 22, 'k-sun': 24, 'k-flower': 24, 'k-polaroid': 26, 'k-we-did-it': 30, 'k-best-day': 36, 'k-done': 20, 'k-together': 34, 'k-leaf-star': 20, 'k-tape': 38, 'k-bff': 24, 'k-you': 26 });
-Object.assign(STICKER_ASPECT, { 'e-tape-olive': 0.24, 'e-tape-pink': 0.24, 'e-star': 1.15, 'e-star-small': 1.14, 'e-mark': 0.95, 'e-notebook': 1.29, 'e-heart': 0.93, 'e-loop': 0.66, 'e-doodle-star': 0.93, 'e-sparkle': 1, 'e-arrow': 0.33, 'e-underline': 0.1, 'k-heart': 0.97, 'k-star': 1, 'k-smiley': 1.04, 'k-sun': 1, 'k-flower': 1.02, 'k-polaroid': 1.11, 'k-we-did-it': 0.89, 'k-best-day': 0.49, 'k-done': 1.02, 'k-together': 0.76, 'k-leaf-star': 1.09, 'k-tape': 0.53, 'k-bff': 1.06, 'k-you': 0.95 });
+Object.assign(STICKER_WIDTH, { 'e-tape-olive': 36, 'e-tape-pink': 36, 'e-star': 14, 'e-star-small': 9, 'e-mark': 14, 'e-notebook': 16, 'e-heart': 16, 'e-loop': 30, 'e-doodle-star': 14, 'e-sparkle': 10, 'e-arrow': 34, 'e-underline': 50, 'e-flower': 14, 'e-swirl': 13, 'e-burst': 12, 'k-heart': 24, 'k-star': 22, 'k-smiley': 22, 'k-sun': 24, 'k-flower': 24, 'k-polaroid': 26, 'k-we-did-it': 30, 'k-best-day': 36, 'k-done': 20, 'k-together': 34, 'k-leaf-star': 20, 'k-tape': 38, 'k-bff': 24, 'k-you': 26 });
+Object.assign(STICKER_ASPECT, { 'e-tape-olive': 0.24, 'e-tape-pink': 0.24, 'e-star': 1.15, 'e-star-small': 1.14, 'e-mark': 0.95, 'e-notebook': 1.29, 'e-heart': 0.93, 'e-loop': 0.66, 'e-doodle-star': 0.93, 'e-sparkle': 1, 'e-arrow': 0.33, 'e-underline': 0.1, 'e-flower': 1, 'e-swirl': 1, 'e-burst': 1, 'k-heart': 0.97, 'k-star': 1, 'k-smiley': 1.04, 'k-sun': 1, 'k-flower': 1.02, 'k-polaroid': 1.11, 'k-we-did-it': 0.89, 'k-best-day': 0.49, 'k-done': 1.02, 'k-together': 0.76, 'k-leaf-star': 1.09, 'k-tape': 0.53, 'k-bff': 1.06, 'k-you': 0.95 });
 const HISTORY_LIMIT = 60;
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 const ALIGN_ICONS = {
@@ -31,6 +31,8 @@ const ALIGN_ICONS = {
   center: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg>',
   right: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg>',
 };
+const NOTE_SIZE = 7; // a note's normal text size
+const noteSizePct = (item) => Math.round(((item.size || NOTE_SIZE) / NOTE_SIZE) * 100);
 const TYPE_NAME = { photo: 'Photo', text: 'Text', sticker: 'Sticker' };
 
 // The edit panel that slides in from the right while editing.
@@ -50,13 +52,8 @@ export function panelHtml() {
           <div class="sel-group" id="sel-size-group">
             <h4>Size &amp; angle</h4>
             <label class="slider-row"><span>Size</span><input type="range" id="sel-size" min="5" max="100" step="1"><output id="sel-size-out"></output></label>
+            <label class="slider-row" id="sel-width-row" hidden><span>Width</span><input type="range" id="sel-width" min="8" max="100" step="1"><output id="sel-width-out"></output></label>
             <label class="slider-row"><span>Rotate</span><input type="range" id="sel-rotate" min="-180" max="180" step="1"><output id="sel-rotate-out"></output></label>
-          </div>
-          <div class="sel-group" id="sel-tape-group" hidden>
-            <h4>Tape color</h4>
-            <div class="swatch-row" id="sel-tape-colors" role="group" aria-label="Tape color">
-              ${Object.entries(TAPE_COLORS).map(([name, hex]) => `<button type="button" class="color-chip" data-edit="color" data-color="${hex}" aria-label="${name} tape" aria-pressed="false"><span class="swatch-dot tape-dot" style="background:${hex}"></span>${name}</button>`).join('')}
-            </div>
           </div>
           <div class="sel-group" id="sel-color-group" hidden>
             <h4>Color</h4>
@@ -77,6 +74,23 @@ export function panelHtml() {
             </div>
             <button type="button" class="pill-btn small danger-text sel-remove" data-edit="delete">Remove</button>
           </div>
+          <!-- 12/7: tape and doodle color, a dropdown under Arrange like a photo's tape -->
+          <details class="sel-group tape-drop" id="sel-tape-group" hidden>
+            <summary><span class="tape-drop-title" id="sel-tape-title">Color</span><span class="tape-drop-now" id="sel-tape-now"></span>
+              <svg class="tape-drop-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="swatch-row" id="sel-tape-colors" role="group" aria-label="Color">
+              ${Object.entries(TAPE_COLORS).filter(([name]) => name !== 'Grey').map(([name, hex]) => `<button type="button" class="color-chip" data-edit="color" data-color="${hex}" aria-label="${name}" aria-pressed="false"><span class="swatch-dot tape-dot" style="background:${hex}"></span>${name}</button>`).join('')}
+            </div>
+          </details>
+          <!-- 12/7: a polaroid's tape, as a dropdown under Arrange so it doesn't take up the whole panel -->
+          <details class="sel-group tape-drop" id="sel-photo-tape-group" hidden>
+            <summary><span class="tape-drop-title">Tape</span><span class="tape-drop-now" id="sel-photo-tape-now"></span>
+              <svg class="tape-drop-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="swatch-row" id="sel-photo-tape" role="group" aria-label="Tape on the photo">
+              <button type="button" class="color-chip" data-edit="photo-tape" data-color="none" aria-pressed="false"><span class="swatch-dot tape-dot tape-none"></span>None</button>
+              ${Object.entries(TAPE_COLORS).map(([name, hex]) => `<button type="button" class="color-chip" data-edit="photo-tape" data-color="${hex}" aria-label="${name} tape" aria-pressed="false"><span class="swatch-dot tape-dot" style="background:${hex}"></span>${name}</button>`).join('')}
+            </div>
+          </details>
         </div>
         <button type="button" class="link-btn report-btn" data-edit="hide-me" hidden>This is me. Hide it</button>
         <button type="button" class="link-btn report-btn" data-edit="report" hidden>Report</button>
@@ -122,12 +136,13 @@ export function panelHtml() {
           <div class="bg-row" role="group" aria-label="${group} backgrounds">
             ${Object.entries(items).map(([id, label]) => `<button type="button" class="bg-mini" data-edit="page-bg" data-bg-choice="${id}" aria-label="${label}" aria-pressed="false"><span class="bg-swatch" data-bg="${id}"></span><span class="bg-name">${label}</span></button>`).join('')}
           </div>`).join('')}
-        <button type="button" class="link-btn remove-pages-link" data-action="remove-spread">Remove these pages</button>
       </section>
 
       <section class="panel-section" aria-labelledby="text-title">
         <h3 id="text-title">Text</h3>
         <button type="button" class="pill-btn" data-edit="text">+ Add text box</button>
+        <!-- 12/7: the text already on these pages, so you can pick one to change it -->
+        <div class="text-list" id="text-list"></div>
         <!-- The note's options drop down right here when a note is selected (11/19 feedback) -->
           <div class="text-drop" id="sel-font-group" hidden>
             <p class="text-drop-head">Your note</p>
@@ -164,7 +179,9 @@ export function panelHtml() {
         </div>
         <h3 class="tray-sub">Tape &amp; doodles</h3>
         <div class="sticker-grid element-grid">
-          ${ELEMENT_TRAY.map((kind) => `<button type="button" class="tray-btn" data-edit="add-sticker" data-kind="${kind}" aria-label="Add ${esc(STICKERS[kind].label)}">${STICKERS[kind].svg()}</button>`).join('')}
+          ${/* 12/7: tape in every Keepsake color, then the doodles */ ''}
+          ${Object.entries(TAPE_COLORS).filter(([name]) => name !== 'Grey').map(([name, hex]) => `<button type="button" class="tray-btn" data-edit="add-sticker" data-kind="${TAPE_KIND}" data-color="${hex}" aria-label="Add ${name} tape" title="${name} tape">${stickerSvg(TAPE_KIND, hex)}</button>`).join('')}
+          ${ELEMENT_TRAY.filter((kind) => !isTape(kind)).map((kind) => `<button type="button" class="tray-btn" data-edit="add-sticker" data-kind="${kind}" aria-label="Add ${esc(STICKERS[kind].label)}">${stickerSvg(kind)}</button>`).join('')}
         </div>
         <p class="panel-hint">Drag a sticker onto the page or click to drop it in the middle. Click anything on the page to move, rotate, or resize it.</p>
       </section>
@@ -187,6 +204,31 @@ const TABS = [
   ['page', 'Page', 'bg-title'],
 ];
 const TAB_KEY = 'keepsake.editTab';
+// 12/7: small icons on the Selected card's Arrange buttons
+const actIcon = (body) => `<svg class="act-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const ACT_ICONS = {
+  'fill-slot': actIcon('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m21 15-4.5-4.5L8 19"/>'),
+  'edit-photo': actIcon('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'),
+  forward: actIcon('<path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/>'),
+  backward: actIcon('<path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/>'),
+  duplicate: actIcon('<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>'),
+  center: actIcon('<circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>'),
+  lock: actIcon('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  unlock: actIcon('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/>'),
+  delete: actIcon('<path d="M4.5 7h15M10 4h4M6.5 7l1 12.5A1.5 1.5 0 0 0 9 21h6a1.5 1.5 0 0 0 1.5-1.5L17.5 7M10 11v6M14 11v6"/>'),
+};
+const TAPE_KIND = 'e-tape-olive'; // tape is one shape; its color is picked
+const UNDO_MARK = '<svg class="undo-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+const EDIT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>';
+// 12/7: the tabs are icons. The word shows as a tooltip, is read out by screen readers, and shows under the icon on phones.
+const tabIcon = (body) => `<svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+const TAB_ICONS = {
+  photos: tabIcon('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m21 15-4.5-4.5L8 19"/>'),
+  text: tabIcon('<path d="M5 7V5h14v2M12 5v14M9 19h6"/>'),
+  stickers: tabIcon('<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.2 2.1 1.8 3.5 1.8s2.6-.6 3.5-1.8"/><path d="M9 9.5v.5M15 9.5v.5"/>'),
+  layouts: tabIcon('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h18M10 10v11"/>'),
+  page: tabIcon('<path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5"/>'),
+};
 
 function arrangePanelTabs(panel) {
   panel.classList.add('tabs-mode');
@@ -234,7 +276,7 @@ function arrangePanelTabs(panel) {
     after.after(section);
     after = section;
     sections[id] = section;
-    bar.insertAdjacentHTML('beforeend', `<button type="button" class="panel-tab" role="tab" id="tab-${id}" data-tab="${id}" aria-controls="tab-panel-${id}">${label}</button>`);
+    bar.insertAdjacentHTML('beforeend', `<button type="button" class="panel-tab" role="tab" id="tab-${id}" data-tab="${id}" aria-controls="tab-panel-${id}" aria-label="${label}" title="${label}">${TAB_ICONS[id] || ''}<span class="tab-word">${label}</span></button>`);
   }
   const show = (id, { focus = false } = {}) => {
     bar.querySelectorAll('.panel-tab').forEach((t) => {
@@ -268,10 +310,16 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
   const editable = () => Boolean(currentSpread()) && isEnabled();
   const panel = root.querySelector('#edit-panel');
   if (PANEL_TABS) arrangePanelTabs(panel);
+  panel.querySelectorAll('.selected-actions [data-edit], .sel-remove').forEach((btn) => {
+    const icon = ACT_ICONS[btn.dataset.edit];
+    if (icon) btn.innerHTML = `${icon}<span class="act-word">${btn.textContent.trim()}</span>`;
+  });
+  const setActWord = (btn, word) => { const w = btn.querySelector('.act-word'); if (w) w.textContent = word; else btn.textContent = word; };
   const view = root.querySelector('.book-view');
   const selTools = panel.querySelector('#selected-tools');
   const rotateInput = panel.querySelector('#sel-rotate');
   const sizeInput = panel.querySelector('#sel-size');
+  const widthInput = panel.querySelector('#sel-width');
   const fileInput = panel.querySelector('#photo-input');
   const dropzone = panel.querySelector('#dropzone');
   let selectedId = null;
@@ -350,13 +398,53 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
       el.setAttribute('aria-pressed', 'true');
       if (multiIds.size < 2 && editingId !== selectedId && canEdit(find(selectedId)) && !find(selectedId).item.locked) {
         // No whitespace between handles: notes read their text from the element.
-        el.insertAdjacentHTML('beforeend', `<span class="handle h-rotate" aria-hidden="true">${ROTATE_ICON}</span><span class="handle h-resize" aria-hidden="true"></span>`);
+        // Notes also get a handle on the right edge: drag it to make the box wider or narrower (12/7). The words wrap; the text size stays.
+        const widthHandle = find(selectedId).item.type === 'text' ? '<span class="handle h-width" aria-hidden="true"></span>' : '';
+        el.insertAdjacentHTML('beforeend', `<span class="handle h-rotate" aria-hidden="true">${ROTATE_ICON}</span><span class="handle h-resize" aria-hidden="true"></span>${widthHandle}`);
       }
       // A × on the corner to remove it (11/18 crit: "can't delete elements"). On other people's things it explains who can.
       // The × to remove it is drawn by the book view in a layer above the spread (so tape or the page edge can't hide it).
     }
     updatePanel();
     onSelect?.(selectedId); // live: others see what you've selected
+  }
+
+  let confirmDeleteId = null; // the note whose row is asking "Delete?"
+  // Text tab: every note on the two pages you're on, top to bottom. Click one to pick it.
+  function renderTextList(spread) {
+    const box = panel.querySelector('#text-list');
+    // On phones only one page shows, so only its notes are listed.
+    const notes = !spread ? [] : (singleSide ? [singleSide] : ['left', 'right']).flatMap((side) => pageOf(spread, side).items
+      .filter((i) => i.type === 'text' && String(i.content || '').trim())
+      .sort((a, b) => a.y - b.y || a.x - b.x)
+      .map((item) => ({ item, side })));
+    if (!notes.length) { box.innerHTML = '<p class="panel-hint">No text on these pages yet.</p>'; return; }
+    box.innerHTML = `<h4>On these pages <span>${notes.length}</span></h4><ul>${notes.map(({ item, side }) => {
+      const adder = adderOf(book, item);
+      const by = adder ? (adder.id === ME ? 'you' : adder.name) : '';
+      const f = fontOf(item);
+      const words = String(item.content).trim().split('\n')[0];
+      const on = item.id === selectedId;
+      // 12/7: quick Edit and Delete on your own notes (Delete asks first)
+      const yours = mine({ item });
+      const actions = yours ? `<span class="text-row-actions">
+          <button type="button" class="text-row-act" data-edit="edit-text" data-id="${esc(item.id)}" aria-label="Edit “${esc(words)}”" title="Edit">${EDIT_ICON}</button>
+          <button type="button" class="text-row-act is-delete" data-edit="delete-text" data-id="${esc(item.id)}" aria-label="Delete “${esc(words)}”" title="Delete">${ICONS.trash}</button>
+        </span>` : '';
+      // 12/7: Delete asks right here in the row (not a popup over the whole page)
+      if (yours && item.id === confirmDeleteId) {
+        return `<li class="text-item is-confirming" role="group" aria-label="Delete this note?">
+          <p class="text-confirm-q">Delete “${esc(words.length > 30 ? `${words.slice(0, 30)}…` : words)}”?</p>
+          <p class="text-confirm-hint">You can bring it back with the undo button at the top <span class="undo-chip">${UNDO_MARK}</span></p>
+          <span class="text-confirm-btns">
+            <button type="button" class="pill-btn small" data-edit="cancel-delete-text">Cancel</button>
+            <button type="button" class="pill-btn small solid danger" data-edit="confirm-delete-text" data-id="${esc(item.id)}">Delete</button>
+          </span></li>`;
+      }
+      return `<li class="text-item${yours ? ' has-actions' : ''}"><button type="button" class="text-row" data-edit="pick-text" data-id="${esc(item.id)}" aria-pressed="${on}">
+        <span class="text-row-words" style="font-family:${f.family};font-weight:${f.weight || 400}">${esc(words)}</span>
+        <span class="text-row-meta">${singleSide ? '' : `${side === 'left' ? 'Left' : 'Right'} page`}${by ? `${singleSide ? '' : ' · '}Added by ${esc(by)}` : ''}</span></button>${actions}</li>`;
+    }).join('')}</ul>`;
   }
 
   // The panel's "Selected" section mirrors the selected item.
@@ -377,7 +465,9 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
       }
       panel.querySelector('#sel-edit-tools').hidden = !canEdit(found);
       const locked = Boolean(item.locked);
-      panel.querySelector('#sel-lock').textContent = locked ? 'Unlock' : 'Lock in place';
+      const lockBtn = panel.querySelector('#sel-lock');
+      setActWord(lockBtn, locked ? 'Unlock' : 'Lock in place');
+      lockBtn.querySelector('.act-icon')?.replaceWith(document.createRange().createContextualFragment(locked ? ACT_ICONS.unlock : ACT_ICONS.lock));
       panel.querySelector('#sel-lock').setAttribute('aria-pressed', String(locked));
       panel.querySelector('#selected-tools').classList.toggle('is-locked', locked);
       panel.querySelector('[data-edit="delete"]').hidden = !mine(found);
@@ -385,16 +475,37 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
       panel.querySelector('[data-edit="hide-me"]').hidden = !canReport(item) || item.type !== 'photo' || Boolean(item.slot);
       rotateInput.value = Math.round(item.rotation || 0);
       panel.querySelector('#sel-rotate-out').textContent = `${Math.round(item.rotation || 0)}°`;
-      sizeInput.value = Math.round(item.width);
-      panel.querySelector('#sel-size-out').textContent = `${Math.round(item.width)}%`;
+      // 12/7: on a note, Size is the text size (100% = normal) and Width is the box. They move on their own.
+      const note = item.type === 'text';
+      sizeInput.min = note ? '30' : '5';
+      sizeInput.max = note ? '400' : '100';
+      sizeInput.value = note ? noteSizePct(item) : Math.round(item.width);
+      panel.querySelector('#sel-size-out').textContent = `${note ? noteSizePct(item) : Math.round(item.width)}%`;
+      panel.querySelector('#sel-width-row').hidden = !note;
+      widthInput.value = Math.round(item.width);
+      panel.querySelector('#sel-width-out').textContent = `${Math.round(item.width)}%`;
       panel.querySelector('#sel-edit-photo').hidden = item.type !== 'photo' || Boolean(item.slot);
       panel.querySelector('#sel-fill-slot').hidden = !item.slot;
-      panel.querySelector('#sel-edit-photo').textContent = item.video ? 'Edit video' : 'Edit photo';
+      setActWord(panel.querySelector('#sel-edit-photo'), item.video ? 'Edit video' : 'Edit photo');
       const tape = item.type === 'sticker' && isTape(item.kind);
       panel.querySelector('#sel-color-group').hidden = item.type !== 'sticker' || tape || isBrandSticker(item.kind);
       panel.querySelector('#sel-colors').querySelectorAll('.swatch').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === item.color)));
-      panel.querySelector('#sel-tape-group').hidden = !tape;
-      panel.querySelector('#sel-tape-colors').querySelectorAll('.color-chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === item.color)));
+      // 12/7: doodles and stars use the same color list as tape.
+      const doodle = item.type === 'sticker' && isDoodle(item.kind);
+      panel.querySelector('#sel-tape-group').hidden = !tape && !doodle;
+      panel.querySelector('#sel-tape-title').textContent = tape ? 'Tape color' : 'Color';
+      if (tape || doodle) {
+        const hex = (item.color || stickerDefaultColor(item.kind) || '').toLowerCase();
+        const name = Object.entries(TAPE_COLORS).find(([, h]) => h.toLowerCase() === hex)?.[0] || 'Custom';
+        panel.querySelector('#sel-tape-now').innerHTML = `<span class="swatch-dot tape-dot" style="background:${hex}"></span>${name}`;
+      }
+      // A polaroid's own tape (the same setting as in Edit photo). Other frames have no tape.
+      panel.querySelector('#sel-photo-tape-group').hidden = item.type !== 'photo' || (item.frame && item.frame !== 'polaroid');
+      panel.querySelectorAll('#sel-photo-tape .color-chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color.toLowerCase() === String(item.tape || '').toLowerCase())));
+      const tapeName = item.tape === 'none' ? 'None' : Object.entries(TAPE_COLORS).find(([, hex]) => hex.toLowerCase() === String(item.tape || '').toLowerCase())?.[0] || 'Default';
+      const tapeHex = TAPE_COLORS[tapeName];
+      panel.querySelector('#sel-photo-tape-now').innerHTML = `<span class="swatch-dot tape-dot${tapeName === 'None' ? ' tape-none' : ''}"${tapeHex ? ` style="background:${tapeHex}"` : ''}></span>${tapeName}`;
+      panel.querySelector('#sel-tape-colors').querySelectorAll('.color-chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color.toLowerCase() === String(item.color || stickerDefaultColor(item.kind) || '').toLowerCase())));
 
       const current = FONTS[item.font] ? item.font : item.font === 'miniver' ? 'script' : 'avenir';
       panel.querySelectorAll('#sel-fonts .font-card').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.font === current)));
@@ -413,6 +524,7 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
     // When a note is picked, bring its options into view under "+ Add text box".
     if (wasHidden && !textDrop.hidden) requestAnimationFrame(() => textDrop.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
     const spread = currentSpread();
+    renderTextList(spread);
     renderRecent();
     panel.querySelectorAll('[data-edit="layout-side"]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.side === (activeSide || 'left'))));
     if (spread) {
@@ -468,6 +580,12 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
     applySelection();
     if (focus) itemEl(id)?.focus({ preventScroll: true });
   }
+
+  // 12/7: switching to another tab lets go of what's selected, so its Selected card goes away.
+  panel.querySelector('.panel-tabs')?.addEventListener('click', (event) => {
+    const tab = event.target.closest('.panel-tab');
+    if (tab && tab.getAttribute('aria-selected') !== 'true' && (selectedId || editingId)) deselect();
+  }, true); // runs before the tab switches, so it can tell a different tab was picked
 
   function deselect() {
     if (editingId) finishEditing();
@@ -565,12 +683,12 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
     startEditing(item.id);
   }
 
-  function addSticker(kind, { side, point } = {}) {
+  function addSticker(kind, { side, point, color } = {}) {
     const spread = currentSpread();
     if (!spread || !underLimit(spread)) return;
     record();
     track(EVENTS.addedSticker);
-    const item = createPageItem('sticker', { addedBy: ME, kind, width: STICKER_WIDTH[kind] || 18, rotation: Math.round((Math.random() - 0.5) * 16) });
+    const item = createPageItem('sticker', { addedBy: ME, kind, width: STICKER_WIDTH[kind] || 18, rotation: Math.round((Math.random() - 0.5) * 16), ...(color ? { color } : {}) });
     placeNew(spread, side || targetSide(spread), item, point);
     save();
     selectedId = item.id;
@@ -925,7 +1043,9 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
       const dx = e.clientX - start.x;
       const dy = e.clientY - start.y;
       if (!moved && Math.hypot(dx, dy) < 3) return;
-      if (!moved) { el.classList.add('lifting'); targets = snapTargets(pageEl, rect, new Set([found.item.id, ...group.map((g) => g.f.item.id)])); }
+      // 12/3 testing: stickers disappeared behind the fold while dragging, because each page clips what's outside it.
+      // While dragging, the page lets things show past its edge and sits above the other page.
+      if (!moved) { el.classList.add('lifting'); pageEl.classList.add('drag-out'); targets = snapTargets(pageEl, rect, new Set([found.item.id, ...group.map((g) => g.f.item.id)])); }
       moved = true;
       let mx = (dx / rect.width) * 100;
       let my = (dy / rect.height) * 100;
@@ -950,16 +1070,32 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
       el.removeEventListener('pointerup', onUp);
       el.removeEventListener('pointercancel', onUp);
       el.classList.remove('lifting');
+      pageEl.classList.remove('drag-out');
       pageEl.querySelectorAll('.snap-guide').forEach((g) => g.remove());
       onLive?.(null);
       if (!moved) return;
-      // Dropped past the fold: move the item onto the other page.
-      const box = el.getBoundingClientRect();
-      const cx = box.left + box.width / 2;
+      // Dropped past the fold: move the item onto the other page. Dropped off the outside of the book:
+      // pull it back so its middle stays on the page, so nothing gets lost where you can't grab it.
       let changedPage = false;
-      // On phones only one page shows, so things never jump onto the hidden page.
-      if (!singleSide && found.side === 'right' && cx < rect.left) changedPage = transfer(found, 'left', 100);
-      if (!singleSide && found.side === 'left' && cx > rect.right) changedPage = transfer(found, 'right', -100);
+      for (const [f, itemNode] of [[found, el], ...group.map((g) => [g.f, g.el])]) {
+        if (!itemNode) continue;
+        const box = itemNode.getBoundingClientRect();
+        const rect = itemNode.closest('.page').getBoundingClientRect(); // its own page (a group can span both)
+        const cx = box.left + box.width / 2;
+        const cy = box.top + box.height / 2;
+        // On phones only one page shows, so things never jump onto the hidden page.
+        if (!singleSide && f.side === 'right' && cx < rect.left) changedPage = transfer(f, 'left', 100);
+        else if (!singleSide && f.side === 'left' && cx > rect.right) changedPage = transfer(f, 'right', -100);
+        else {
+          const inX = clamp(cx, rect.left + 2, rect.right - 2);
+          const inY = clamp(cy, rect.top + 2, rect.bottom - 2);
+          if (inX !== cx || inY !== cy) {
+            f.item.x += ((inX - cx) / rect.width) * 100;
+            f.item.y += ((inY - cy) / rect.height) * 100;
+            changedPage = true;
+          }
+        }
+      }
       record(snap);
       save();
       if (changedPage) redraw({ focus: true });
@@ -990,8 +1126,16 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
     handle.setPointerCapture(event.pointerId);
     el.classList.add('lifting');
 
+    const pageW = el.closest('.page').getBoundingClientRect().width;
+    const turn = (rotation * Math.PI) / 180;
     const onMove = (e) => {
-      if (kind === 'resize') {
+      if (kind === 'width') {
+        // How far you've dragged along the note's own left-right line (it may be turned).
+        const along = (e.clientX - event.clientX) * Math.cos(turn) + (e.clientY - event.clientY) * Math.sin(turn);
+        found.item.width = clamp(width + (along / pageW) * 100, 8, 100);
+        el.style.width = `${found.item.width}%`;
+        el.style.setProperty('--w', `${found.item.width}%`);
+      } else if (kind === 'resize') {
         const factor = Math.hypot(e.clientX - cx, e.clientY - cy) / startDist;
         found.item.width = clamp(width * factor, 5, 100);
         el.style.width = `${found.item.width}%`;
@@ -1042,7 +1186,7 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
       el.focus({ preventScroll: true });
       if (!canEdit(found)) return; // you can select it (to see who added it, or report it), not move it
       if (found.item.locked) return; // locked in place: select it to unlock, but it doesn't move
-      if (handle) startHandle(event, el, found, handle.classList.contains('h-resize') ? 'resize' : 'rotate');
+      if (handle) startHandle(event, el, found, handle.classList.contains('h-resize') ? 'resize' : handle.classList.contains('h-width') ? 'width' : 'rotate');
       else startMove(event, el, found);
       return;
     }
@@ -1172,9 +1316,19 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
       item.rotation = Number(rotateInput.value);
       el.style.transform = `rotate(${item.rotation}deg)`;
       panel.querySelector('#sel-rotate-out').textContent = `${item.rotation}°`;
+    } else if (event.target === widthInput) {
+      // A note's width only: the words wrap, the text size stays.
+      item.width = Number(widthInput.value);
+      el.style.width = `${item.width}%`;
+      el.style.setProperty('--w', `${item.width}%`);
+      panel.querySelector('#sel-width-out').textContent = `${item.width}%`;
+    } else if (item.type === 'text') {
+      // A note's text size only: the box keeps its width.
+      item.size = clamp((Number(sizeInput.value) / 100) * NOTE_SIZE, 2, 30);
+      el.style.fontSize = textFontSize(item);
+      panel.querySelector('#sel-size-out').textContent = `${noteSizePct(item)}%`;
     } else {
       const next = Number(sizeInput.value);
-      if (item.type === 'text') item.size = clamp((item.size || 7) * (next / item.width), 2, 30);
       item.width = next;
       el.style.width = `${item.width}%`;
       el.style.setProperty('--w', `${item.width}%`);
@@ -1210,11 +1364,46 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
   sizeInput.addEventListener('input', onSlider);
   rotateInput.addEventListener('change', onSliderDone);
   sizeInput.addEventListener('change', onSliderDone);
+  widthInput.addEventListener('input', onSlider);
+  widthInput.addEventListener('change', onSliderDone);
 
   let stickerDragged = false;
   const panelActions = {
     done: () => onDone?.(),
     lock: () => toggleLock(),
+    'edit-text': (btn) => {
+      const found = find(btn.dataset.id);
+      if (!found) return;
+      if (found.item.locked) { toast('It\'s locked. Unlock it to edit it.'); return; }
+      select(found.item.id);
+      startEditing(found.item.id);
+    },
+    'delete-text': (btn) => {
+      const found = find(btn.dataset.id);
+      if (!found) return;
+      if (!mine(found)) { explainLocked(found); return; }
+      if (found.item.locked) { toast('It\'s locked. Unlock it to remove it.'); return; }
+      confirmDeleteId = found.item.id;
+      renderTextList(currentSpread());
+      panel.querySelector('[data-edit="cancel-delete-text"]')?.focus();
+    },
+    'cancel-delete-text': () => {
+      const id = confirmDeleteId;
+      confirmDeleteId = null;
+      renderTextList(currentSpread());
+      panel.querySelector(`[data-edit="delete-text"][data-id="${CSS.escape(id || '')}"]`)?.focus();
+    },
+    'confirm-delete-text': (btn) => {
+      confirmDeleteId = null;
+      if (!find(btn.dataset.id)) { renderTextList(currentSpread()); return; }
+      select(btn.dataset.id);
+      removeSelected();
+    },
+    'pick-text': (btn) => {
+      const found = find(btn.dataset.id);
+      if (!found) return;
+      select(found.item.id, { focus: true });
+    },
     'layout-side': (btn) => { activeSide = btn.dataset.side; updatePanel(); },
     layout: (btn) => applyLayout(btn.dataset.layout),
     'fill-slot': () => pickSlotPhoto(selectedId),
@@ -1228,8 +1417,17 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
     'from-roll': (btn) => addFromRoll(btn.closest('[data-roll-key]').dataset.rollKey),
     'camera-roll': () => onCameraRoll?.(),
     text: addText,
-    'add-sticker': (btn) => addSticker(btn.dataset.kind),
+    'add-sticker': (btn) => addSticker(btn.dataset.kind, { color: btn.dataset.color }),
     color: (btn) => setColor(btn.dataset.color),
+    'photo-tape': (btn) => {
+      const found = find(selectedId);
+      if (!found || found.item.type !== 'photo' || !mine(found)) return;
+      if ((found.item.tape || '') === btn.dataset.color) return;
+      record();
+      found.item.tape = btn.dataset.color; // a color, or "none" to take the tape off
+      save();
+      redraw();
+    },
     'text-color': (btn) => {
       const found = find(selectedId);
       if (!found || found.item.type !== 'text' || !mine(found)) return;
@@ -1317,7 +1515,7 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
         stickerDragged = true;
         ghost = document.createElement('div');
         ghost.className = 'sticker-ghost';
-        ghost.innerHTML = stickerSvg(btn.dataset.kind);
+        ghost.innerHTML = stickerSvg(btn.dataset.kind, btn.dataset.color);
         document.body.append(ghost);
       }
       ghost.style.left = `${e.clientX}px`;
@@ -1333,6 +1531,7 @@ export function createEditor({ root, book, spreadEl, currentSpread, rerender, is
       if (!pageEl) return;
       const rect = pageEl.getBoundingClientRect();
       addSticker(btn.dataset.kind, {
+        color: btn.dataset.color,
         side: pageEl.classList.contains('left') ? 'left' : 'right',
         point: { x: ((e.clientX - rect.left) / rect.width) * 100, y: ((e.clientY - rect.top) / rect.height) * 100 },
       });

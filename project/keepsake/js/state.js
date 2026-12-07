@@ -5,7 +5,7 @@
 import { loadData, saveData, deletePhotos, clearPhotos } from './storage.js';
 import { createSeed, classBook, CLASS_BOOK_ID } from './seed.js';
 import { photoKeysInBook, MEMBER_COLORS, uid, createSpread, createBucketItem, guessSeason, codeFromId, normalizeCode } from './model.js';
-import { ME, ME_NAME } from './identity.js';
+import { ME, ME_NAME, MY_COLOR } from './identity.js';
 import { track, EVENTS } from './analytics.js';
 import { startSync, push, reconcile, removeRemotePhotos, liveEnabled, getMyColor } from './sync.js';
 
@@ -108,7 +108,7 @@ export function removeMember(bookId, memberId) {
 export function joinBook(bookId) {
   const book = getBook(bookId);
   if (!book || !ME_NAME || isMine(book) || wasRemoved(book)) return false;
-  book.members.push({ id: ME, name: ME_NAME, color: getMyColor() || nextColor(book) });
+  book.members.push({ id: ME, name: ME_NAME, color: getMyColor() || MY_COLOR || nextColor(book) });
   commit();
   track(EVENTS.joinedBook, whichBook(bookId));
   return true;
@@ -132,7 +132,7 @@ export function ensureMe() {
   for (const book of data.books) {
     const me = book.members.find((m) => m.id === ME);
     if (!me && !liveEnabled) {
-      book.members.push({ id: ME, name: ME_NAME, color: nextColor(book) });
+      book.members.push({ id: ME, name: ME_NAME, color: MY_COLOR || nextColor(book) });
       changed = true;
     } else if (me && me.name !== ME_NAME) {
       me.name = ME_NAME;
@@ -345,7 +345,7 @@ export const onlyMeLeft = (book) => realPeople(book).every((m) => m.id === ME);
 export function deleteBook(id) {
   const book = getBook(id);
   if (!book) return false;
-  if (!onlyMeLeft(book)) return leaveBook(id);
+  if (book.createdBy !== ME) return false; // 12/4 crit: only the book's creator can delete it
   data.books = data.books.filter((b) => b.id !== id);
   deletePhotos(photoKeysInBook(book)).catch(() => {});
   return commit();

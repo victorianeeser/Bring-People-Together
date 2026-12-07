@@ -1,0 +1,14 @@
+<svg viewBox="-10 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#4D2E2E" flood-opacity="0.16"/></filter><clipPath id="ball"><path d="M100 40 A70 70 0 1 0 100.1 40 Z"/></clipPath></defs>
+<g filter="url(#shadow)">
+<path d="M100 40 A70 70 0 1 0 100.1 40 Z" fill="white" stroke="white" stroke-width="14" stroke-linejoin="round"/>
+<g clip-path="url(#ball)" transform="rotate(-18 100 110)">
+<rect x="20" y="30" width="160" height="160" fill="#BCD4C9"/>
+<ellipse cx="100" cy="110" rx="50" ry="72" fill="#FFFDFB" stroke="#3A2E2E" stroke-width="2.6"/>
+<ellipse cx="100" cy="110" rx="22" ry="72" fill="#FF9797" stroke="#3A2E2E" stroke-width="2.6"/>
+<ellipse cx="100" cy="42" rx="12" ry="6" fill="#F2CF72" stroke="#3A2E2E" stroke-width="2.6"/>
+</g>
+<path d="M100 40 A70 70 0 1 0 100.1 40 Z" stroke="#3A2E2E" stroke-width="3"/>
+</g>
+</svg>
