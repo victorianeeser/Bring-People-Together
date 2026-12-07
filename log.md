@@ -30,6 +30,7 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 ## Nov 9
 
 - **Everyone:** got feedback in class crit ([notes](notes/crit/2026-11-09/crit-notes.md))
+- **Victoria:** tested the [Bucket List prototype](notes/victoria/2026-11-08/bucketlist/README.md) with 5 people and changed it based on what they said, including a light and dark mode. [Notes](notes/victoria/2026-11-08/victoria-bucketlist-user-testing.md)
 
 ## Nov 10
 
@@ -64,6 +65,7 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 
 - **Maya:** made the logo more handwritten, made two handmade brand boards (Stuck Together and Keepsake), a sticker set, and 9 multiplayer state designs in Figma. [Notes and images](notes/maya/2026-11-17/maya.md)
 - **Leandra:** added safety features from [threats.md](threats.md) to the [live scrapbook](project/2026-11-13-live/) with Claude Code: every photo, note and sticker shows who added it; only the person who added something (or the book's creator) can change or remove it; anyone can report a photo, note, sticker or plan (hidden for them right away, for everyone after 2 reports, and intimate photos are removed on the first report with links to Take It Down and StopNCII); and a limit of 10 additions per person per spread per minute. Set up tighter Firebase database rules ([database.rules.json](project/2026-11-13-live/database.rules.json)) that block wiping a room, unexpected data and oversized uploads, and tested everything with two browsers
+- **Victoria:** added to the [live scrapbook](project/2026-11-13-live/): invite codes, an IxD 415 book, leave book, add pages, live dragging, live cursors, a who's here list and a book picker
 
 ## Nov 18
 
@@ -138,7 +140,7 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 ## Dec 4
 
 - **Maya:** finished my [presentation slides](notes/maya/2026-12-04-presentation-slides/presentation-slides.md): simplified process slides, added 4 user testing slides, put the deck in order, wrote speaker notes and my "what we learned" post-it. Added a "5 in live interaction" tally to [numbers](numbers.md), fixed the README links (everyone's tests, storyboards, presentation) and added a Storyboards + Testing page to our [Figma file](https://www.figma.com/design/eXyBNM0n3Ky0jqW9cRPPvq/Bring-People-Together?node-id=297-2)
-- **Leandra:** user tested [Keepsake](https://keepsake-proto.netlify.app/) with 5 people at work, 3 at the same time and 2 on their own. They liked the idea and found it fun and intuitive. They noticed new stickers all land in the middle of the page, there is still no "Saved" status, and wondered if profile pictures would make people easier to tell apart. Updated [numbers](numbers.md). [Notes](notes/leandra/2026-12-04/leandra-user-testing.md)
+- **Leandra:** user tested [Keepsake](https://keepsake-proto.netlify.app/) with 5 people at work, 3 at the same time and 2 on their own. They liked the idea and found it fun and intuitive. They noticed new stickers all land in the middle of the page, there is still no "Saved" status, and wondered if profile pictures would make people easier to tell apart. Also tested with Kira and Tessa over a group call, who liked seeing who's in on each plan; flipping between pages with different backgrounds was a little glitchy. Updated [numbers](numbers.md). [Notes](notes/leandra/2026-12-04/leandra-user-testing.md)
 
 ## Dec 6
 
