@@ -1,6 +1,8 @@
-# 12/4 | My presentation slides
+# Final presentation slides (Wed 12/9)
 
-My slides for the final presentation: the process and user testing sections (slides 8–15), plus my post-it on "what we learned". The full deck is in [Figma Slides](https://www.figma.com/slides/4EhCgs0Byf13EpFVGf2jUC/Keepsake).
+Full deck: [Keepsake slides in Figma](https://www.figma.com/slides/4EhCgs0Byf13EpFVGf2jUC/Keepsake?node-id=2-130)
+
+Maya's slides (12/4): the process and user testing sections (slides 8–15), plus my post-it on "what we learned".
 
 I simplified my process slides to match Tori's style, put them in order from start to finish, and added 4 user testing slides that cover all three of our tests (100+ people). The deck now goes problem → process → solution → what we learned → demo.
 
