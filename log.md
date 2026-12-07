@@ -158,4 +158,4 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
   - **Book settings:** Cancel and Save at the top, a small edit button for the cover, and the bucket list switch moved under the invite code
   - **Smaller things:** Grey replaces Sky, a smaller bucket list tab, page-turn hint, Add pages button and toasts. Removed "Remove these pages" and the IXD415 test hint
   - **Checked:** works on phone, and up to 100 people can be live at once (15 for the presentation is fine)
-- **Leandra:** finished the solution slides and refined the [prototype](project/keepsake/) from the [12/2 crit notes](notes/crit/2026-12-02/crit-notes.md)
+- **Leandra:** finished the solution slides and refined the [prototype](project/keepsake/) from the [12/2 crit notes](notes/crit/2026-12-02/crit-notes.md). Added her "what we learned" post-it
