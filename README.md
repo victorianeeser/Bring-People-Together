@@ -40,7 +40,7 @@ Friend groups first, like college roommates and friends from a team or club. Fam
 - **Storyboards:** [Maya](notes/maya/2026-11-04/maya-storyboard-ideas.md), [Victoria](notes/victoria/2026-11-04/victoria-sketches.md), [Leandra](notes/leandra/2026-11-04/leandra-sketches.md)
 - **Storyboards + test photos in Figma:** [Storyboards + Testing page](https://www.figma.com/design/eXyBNM0n3Ky0jqW9cRPPvq/Bring-People-Together?node-id=297-2)
 - **Crit notes:** [notes/crit](notes/crit/), one folder per class crit
-- **Final presentation (Wed 12/9):** [Keepsake slides in Figma](https://www.figma.com/slides/4EhCgs0Byf13EpFVGf2jUC/Keepsake?node-id=2-130), with slide images and speaker notes in [notes/presentation-slides](notes/presentation-slides/presentation-slides.md)
+- **Final presentation (Wed 12/9):** [Keepsake slides in Figma](https://www.figma.com/slides/4EhCgs0Byf13EpFVGf2jUC/Keepsake?node-id=2-130). Slide images by person: [Victoria](notes/victoria/2026-12-07-presentation-slides/presentation-slides.md) (intro + problem), [Leandra](notes/leandra/2026-12-07-presentation-slides/presentation-slides.md) (solution), [Maya](notes/maya/2026-12-04-presentation-slides/presentation-slides.md) (process + user testing, with speaker notes)
 - **Multiplayer demo:** [notes/multiplayer-poc](notes/multiplayer-poc/), a shared whiteboard anyone can join from a link
 - **Threats:** [threats.md](threats.md): how the book could be used to bully or leave someone out, and what we would build to prevent it
 - **Research, inspo, persona, wireframes, branding, storyboards and test photos:** [our Figma file](https://www.figma.com/design/eXyBNM0n3Ky0jqW9cRPPvq/Bring-People-Together)

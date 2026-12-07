@@ -139,7 +139,7 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 
 ## Dec 4
 
-- **Maya:** finished my [presentation slides](notes/presentation-slides/presentation-slides.md): simplified process slides, added 4 user testing slides, put the deck in order, wrote speaker notes and my "what we learned" post-it. Added a "5 in live interaction" tally to [numbers](numbers.md), fixed the README links (everyone's tests, storyboards, presentation) and added a Storyboards + Testing page to our [Figma file](https://www.figma.com/design/eXyBNM0n3Ky0jqW9cRPPvq/Bring-People-Together?node-id=297-2)
+- **Maya:** finished my [presentation slides](notes/maya/2026-12-04-presentation-slides/presentation-slides.md): simplified process slides, added 4 user testing slides, put the deck in order, wrote speaker notes and my "what we learned" post-it. Added a "5 in live interaction" tally to [numbers](numbers.md), fixed the README links (everyone's tests, storyboards, presentation) and added a Storyboards + Testing page to our [Figma file](https://www.figma.com/design/eXyBNM0n3Ky0jqW9cRPPvq/Bring-People-Together?node-id=297-2)
 - **Leandra:** user tested [Keepsake](https://keepsake-proto.netlify.app/) with 5 people at work, 3 at the same time and 2 on their own. They liked the idea and found it fun and intuitive. They noticed new stickers all land in the middle of the page, there is still no "Saved" status, and wondered if profile pictures would make people easier to tell apart. Also tested with Kira and Tessa over a group call, who liked seeing who's in on each plan; flipping between pages with different backgrounds was a little glitchy. Updated [numbers](numbers.md). [Notes](notes/leandra/2026-12-04/leandra-user-testing.md)
 
 ## Dec 6
@@ -149,6 +149,6 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 
 ## Dec 7
 
-- **Maya:** linked our [final presentation slides](https://www.figma.com/slides/4EhCgs0Byf13EpFVGf2jUC/Keepsake?node-id=2-130) for Wednesday in the README and [to do list](todo.md). Noted in [numbers](numbers.md) that we met the 5-at-once goal (6 live on 12/3)
+- **Maya:** linked our [final presentation slides](https://www.figma.com/slides/4EhCgs0Byf13EpFVGf2jUC/Keepsake?node-id=2-130) for Wednesday in the README and [to do list](todo.md). Noted in [numbers](numbers.md) that we met the 5-at-once goal (6 live on 12/3). Added Victoria's and Leandra's slide images to their notes ([Victoria](notes/victoria/2026-12-07-presentation-slides/presentation-slides.md), [Leandra](notes/leandra/2026-12-07-presentation-slides/presentation-slides.md))
 - **Victoria:** finished the intro and problem/research slides, and made the book for the live demo and its join code. Added [12/4 crit notes](notes/crit/2026-12-04/crit-notes.md): move Delete into More (only the book's maker can delete) and stickers sometimes disappearing when dragged between pages
 - **Leandra:** finished the solution slides and refined the [prototype](project/keepsake/) from the [12/2 crit notes](notes/crit/2026-12-02/crit-notes.md)
