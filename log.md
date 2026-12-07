@@ -151,4 +151,11 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 
 - **Maya:** linked our [final presentation slides](https://www.figma.com/slides/4EhCgs0Byf13EpFVGf2jUC/Keepsake?node-id=2-130) for Wednesday in the README and [to do list](todo.md). Noted in [numbers](numbers.md) that we met the 5-at-once goal (6 live on 12/3). Put everyone's slide images in their own notes folder ([Maya](notes/maya/2026-12-04-presentation-slides/presentation-slides.md), [Victoria](notes/victoria/2026-12-07-presentation-slides/presentation-slides.md), [Leandra](notes/leandra/2026-12-07-presentation-slides/presentation-slides.md)) and added my 30 ideas, 3 prototypes and testing in real life slides
 - **Victoria:** finished the intro and problem/research slides, and made the book for the live demo, its join code and the live demo slides. Added [12/4 crit notes](notes/crit/2026-12-04/crit-notes.md): move Delete into More (only the book's maker can delete) and stickers sometimes disappearing when dragged between pages
+- **Victoria:** final polish on the [prototype](project/keepsake/) before the presentation:
+  - **Welcome:** you pick your own color when you first join
+  - **Add an idea:** fits on one screen with Cancel and Save at the top, lines between sections, and 8 categories with their own icons and colors. You can pick more than one, and the icons show on the bucket list too
+  - **Stickers:** 8 new vacation stickers, flip-flops redrawn as a real pair, all doodles one color with no shadow and sorted by thickness. Tape and doodle color can be changed from a dropdown, like photo tape
+  - **Book settings:** Cancel and Save at the top, a small edit button for the cover, and the bucket list switch moved under the invite code
+  - **Smaller things:** Grey replaces Sky, a smaller bucket list tab, page-turn hint, Add pages button and toasts. Removed "Remove these pages" and the IXD415 test hint
+  - **Checked:** works on phone, and up to 100 people can be live at once (15 for the presentation is fine)
 - **Leandra:** finished the solution slides and refined the [prototype](project/keepsake/) from the [12/2 crit notes](notes/crit/2026-12-02/crit-notes.md)
