@@ -147,4 +147,6 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
 
 ## Dec 7
 
-- **Maya:** linked our [final presentation slides](https://www.figma.com/slides/4EhCgs0Byf13EpFVGf2jUC/Keepsake?node-id=2-130) for Wednesday in the README and [to do list](todo.md)
+- **Maya:** linked our [final presentation slides](https://www.figma.com/slides/4EhCgs0Byf13EpFVGf2jUC/Keepsake?node-id=2-130) for Wednesday in the README and [to do list](todo.md). Noted in [numbers](numbers.md) that we met the 5-at-once goal (6 live on 12/3)
+- **Victoria:** finished the intro and problem/research slides, and made the book for the live demo and its join code
+- **Leandra:** finished the solution slides and refined the [prototype](project/keepsake/) from the [12/2 crit notes](notes/crit/2026-12-02/crit-notes.md)
