@@ -168,4 +168,4 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
   - **Sort:** a new Sort button to order ideas by season, date, category, newest or A to Z. Its arrow stays put when you flip back to the bucket list
   - **Season tabs:** soft rose, with a lighter hover so it's easy to tell apart from the selected tab
   - **Add an idea:** smaller so nothing gets cut off. Category has an "Other" option where you type your own, and cost can be an exact amount
-  - **Smaller things:** search is now a round button like the other two and opens slowly, the page corner only peels when you hover, removed the "turn the page" hints, smaller "Nothing for Summer yet" and "Add an idea", Remove turns white on hover, and a smaller keepsake logo and top and bottom buttons
+  - **Smaller things:** search is now a round button like the other two and opens slowly, the page corner only peels when you hover, removed the "turn the page" hints, smaller "Nothing for Summer yet" and "Add an idea", Remove turns white on hover, a smaller keepsake logo, and a clearer who's-here list (you at the top, then only other people by book, with no empty groups)

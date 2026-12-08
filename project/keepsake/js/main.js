@@ -245,9 +245,21 @@ function mountPresenceBar() {
         aria-label="${esc(`${on ? 'Stop following' : 'Follow'} ${p.name || 'them'}. ${whereText(p)}`)}">${who}<span class="follow-chip">${on ? 'following' : 'follow'}</span></button></li>`;
     };
     const group = (title, ps) => `<h2>${title} <span>${ps.length}</span></h2><ul>${ps.map(row).join('')}</ul>`;
+    // 12/8: you sit at the top on your own, then only other people, grouped by book. Empty groups
+    // are left out, with one short line instead.
+    const me = here.find((p) => p.id === ME);
+    const others = (ps) => ps.filter((p) => p.id !== ME);
+    const othersIn = others(inBook);
+    const othersElsewhere = others(elsewhere);
+    const anyone = here.length > 1;
+    const empty = focus ? `Nobody else is in ${esc(focus.title)} right now.` : 'Nobody else is in your books right now.';
     list.innerHTML = `
-      ${focus ? group(`In ${esc(focus.title)}`, inBook) + (elsewhere.length ? group('In your other books', elsewhere) : '') : group('In your books', here)}
-      <p class="presence-tip">${here.length > 1 ? "Click someone to follow them to the pages they're on." : 'Nobody else is in your books right now.'}</p>`;
+      ${me ? `<ul class="presence-me">${row(me)}</ul>` : ''}
+      ${focus && othersIn.length ? group(`In ${esc(focus.title)}`, othersIn) : ''}
+      ${othersElsewhere.length ? group(focus ? 'In your other books' : 'In your books', othersElsewhere) : ''}
+      ${focus && !othersIn.length ? `<p class="presence-tip">${empty}</p>` : ''}
+      ${!focus && !anyone ? `<p class="presence-tip">${empty}</p>` : ''}
+      ${anyone ? `<p class="presence-tip">Click someone to follow them to the pages they're on.</p>` : ''}`;
     const f = getFollow();
     bar.classList.toggle('is-following', Boolean(f));
     followPill.hidden = !f;

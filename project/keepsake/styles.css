@@ -3108,11 +3108,13 @@ button.toc-add:hover { text-decoration: none; background: rgba(81, 12, 13, 0.035
 .toc-sort select, .toc-sort .toc-sort-label { box-sizing: border-box; display: inline-block; width: 13.2cqw; text-align: left; }
 .book-view.single .is-toc .toc-sort select, .book-view.single .is-toc .toc-sort .toc-sort-label { width: auto; }
 
-/* 12/8: a smaller keepsake logo and smaller top and bottom buttons. Phones keep tappable buttons, just a smaller logo */
+/* 12/8: a smaller keepsake logo (the buttons keep their size) */
 @media (min-width: 701px) {
-  .topbar, .library-actions { zoom: 0.76; }
-  .topbar .brand-logo { height: 42px; }
+  .topbar .brand-logo { height: 36.5px; }
 }
 @media (max-width: 700px) {
   .topbar .brand-logo { height: 25px; }
 }
+
+/* 12/8: who's here: you on your own at the top, with a line under you */
+.presence-list .presence-me { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(81, 12, 13, 0.1); }
