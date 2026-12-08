@@ -29,7 +29,8 @@ function shelfShadow(scale) {
 //   flip-shadow               the left page's shadow, which fades in as the cover lands
 function buildCard(coverEl, leftPage, rightRect, leftRect, startScale) {
   const layer = document.createElement('div');
-  layer.className = 'flip-layer';
+  // 12/8: "wide" when the book shows two pages, so the page copy gets the same bucket list spacing as the open book
+  layer.className = `flip-layer${leftPage.closest('.book-view')?.classList.contains('single') ? '' : ' wide'}`;
   const leftShadow = document.createElement('div');
   leftShadow.className = 'flip-shadow';
   leftShadow.style.cssText = `left:${leftRect.left}px;top:${leftRect.top}px;width:${leftRect.width}px;height:${leftRect.height}px;opacity:0`;

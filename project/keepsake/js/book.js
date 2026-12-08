@@ -99,8 +99,8 @@ export function mountBook(root, bookId) {
           <div class="live-layer" aria-hidden="true"></div>
           <div class="by-layer"><span class="by-tag" aria-hidden="true" hidden></span><button type="button" class="sel-x" hidden aria-label="Remove">×</button><button type="button" class="sel-lock" hidden aria-label="Lock in place">${ICONS.unlock}</button></div>
           <!-- 11/30 crit: a folded corner on each outer page corner, a cue to turn the page like a real book -->
-          <button type="button" class="page-curl left" data-action="curl-prev" aria-label="Turn back a page" title="Turn back"><span class="curl-fold" aria-hidden="true"></span></button>
-          <button type="button" class="page-curl right" data-action="curl-next" aria-label="Turn the page" title="Turn the page"><span class="curl-fold" aria-hidden="true"></span><span class="curl-hint" aria-hidden="true">turn the page</span></button>
+          <button type="button" class="page-curl left" data-action="curl-prev" aria-label="Turn back a page"><span class="curl-fold" aria-hidden="true"></span></button>
+          <button type="button" class="page-curl right" data-action="curl-next" aria-label="Turn the page"><span class="curl-fold" aria-hidden="true"></span></button>
           <!-- 11/30 crit: the arrows sit on either side of the book, not under it -->
           <div class="turn-controls">
             <button type="button" class="icon-btn small turn-btn" data-action="prev" aria-label="Previous spread">${CHEVRON_LEFT}</button>
@@ -125,7 +125,7 @@ export function mountBook(root, bookId) {
     </div>`;
 
   const spreadEl = root.querySelector('#spread');
-  // 11/30 crit: until someone has turned a page once, the corner gently lifts with "turn the page".
+  // 11/30 crit: until someone has turned a page once, the corner gently lifts (12/8: the "turn the page" label was removed).
   const TURNED_KEY = 'keepsake.turnedPage';
   const hasTurned = () => { try { return localStorage.getItem(TURNED_KEY) === '1'; } catch { return true; } };
   root.querySelector('.book-view').classList.toggle('curl-hint-on', !hasTurned());
@@ -145,6 +145,7 @@ export function mountBook(root, bookId) {
   let liveReady = false; // the live cursor code below is set up after the first draw
   let editMode = false; // the Edit / Done pill turns editing on and off
   let tocSeason = null; // season tab on the bucket list page (null = All)
+  let tocSort = 'season'; // 12/8: the bucket list's Sort menu (season, date, category, newest, az)
 
   function edgesHtml(count) {
     return Array.from({ length: count }, (_, i) => `<span class="edge" style="--k:${i + 1}"></span>`).join('');
@@ -260,7 +261,7 @@ export function mountBook(root, bookId) {
   function showSpread() {
     shownEntry = spreadsOf(book)[index] || null;
     applySingle();
-    const pages = spreadPagesHtml(book, index, { interactive: true, season: tocSeason, single: isSingle() });
+    const pages = spreadPagesHtml(book, index, { interactive: true, season: tocSeason, single: isSingle(), sort: tocSort });
     spreadEl.dataset.bg = spreadBg(book, index);
     for (const part of spreadBgVars(book, index).split(';')) { const [name, value] = part.split(':'); spreadEl.style.setProperty(name, value); }
     leftEl.innerHTML = pages.left;
@@ -269,6 +270,17 @@ export function mountBook(root, bookId) {
     updateChrome();
     editor?.refresh();
     if (liveReady) { sharePlace(); paintLive(); paintHere(); }
+  }
+
+  // 12/8: switching a season tab or the sort redraws the bucket list page. Keep the season row's sideways
+  // scroll (phones) and how far down the list you were, so nothing jumps.
+  function keepTocPlace(redraw) {
+    const rowX = spreadEl.querySelector('.season-tabs')?.scrollLeft || 0;
+    const scrollers = [...spreadEl.querySelectorAll('.page-inner, .toc')].map((el) => [el, el.scrollTop]);
+    redraw();
+    const row = spreadEl.querySelector('.season-tabs');
+    if (row) row.scrollLeft = rowX;
+    for (const [el, top] of scrollers) if (el.isConnected) el.scrollTop = top;
   }
 
   function pageFace(html, side) {
@@ -287,8 +299,8 @@ export function mountBook(root, bookId) {
     turning = true;
     popover?.close({ refocus: false });
     editor?.deselect();
-    const from = spreadPagesHtml(book, index);
-    const to = spreadPagesHtml(book, target);
+    const from = spreadPagesHtml(book, index, { season: tocSeason, sort: tocSort });
+    const to = spreadPagesHtml(book, target, { season: tocSeason, sort: tocSort });
     const forward = target > index;
 
     if (reducedMotion()) {
@@ -564,7 +576,7 @@ export function mountBook(root, bookId) {
     'toc-link': (btn) => turnTo(Number(btn.dataset.index)),
     'toc-season': (btn) => {
       tocSeason = btn.dataset.season || null;
-      showSpread();
+      keepTocPlace(showSpread);
       spreadEl.querySelector(`.season-tab[data-season="${btn.dataset.season}"]`)?.focus({ preventScroll: true });
       announce(tocSeason ? `Showing ${tocSeason} ideas` : 'Showing all ideas');
     },
@@ -660,6 +672,15 @@ export function mountBook(root, bookId) {
     },
   });
   root.addEventListener('click', onClick);
+  // 12/8: the bucket list's Sort menu is a <select>, so it changes instead of clicking
+  root.addEventListener('change', (event) => {
+    const select = event.target.closest('select[data-action="toc-sort"]');
+    if (!select || isAnimating()) return;
+    tocSort = select.value;
+    keepTocPlace(showSpread);
+    spreadEl.querySelector('select[data-action="toc-sort"]')?.focus({ preventScroll: true });
+    announce(`Sorted by ${select.selectedOptions[0]?.textContent || 'season'}`);
+  });
   // Double-click any photo or video to edit it, even when Edit is off (it turns Edit on first).
   spreadEl.addEventListener('dblclick', (event) => {
     if (editMode) return; // in Edit mode the editor handles it

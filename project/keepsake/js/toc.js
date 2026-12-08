@@ -1,6 +1,6 @@
 // Table of contents interactions: the idea popover ("I'm in", "We did it!") and the "Add an idea" form.
 
-import { CATEGORIES, COSTS, SEASONS, categoriesOf, categoryBadge } from './model.js';
+import { CATEGORIES, COSTS, SEASONS, categoriesOf, categoryBadge, categoryNames, isCostAmount, formatIdeaDate } from './model.js';
 import { ME } from './seed.js';
 import { toggleImIn, markDone, markNotDone, addBucketItem, updateBucketItem, removeBucketItem, reportIdea, getBook } from './state.js';
 import { canReport, canChange } from './moderation.js';
@@ -39,14 +39,14 @@ export function createIdeaPopover(container, { book, turnTo, rerender, findAncho
     const fact = (label, value) => `<div><dt>${label}</dt><dd>${value ? esc(value) : '<span class="muted">Not set</span>'}</dd></div>`;
     pop.innerHTML = `
       <div class="pop-head">
-        <span class="pop-cat">${categoriesOf(it).map(categoryBadge).join('')}${esc(categoriesOf(it).join(', '))}${done ? ' · Done' : ''}</span>
+        <span class="pop-cat">${categoriesOf(it).map(categoryBadge).join('')}${esc(categoryNames(it).join(', '))}${done ? ' · Done' : ''}</span>
         <button type="button" class="pop-close" data-pop="close" aria-label="Close">${ICONS.close}</button>
       </div>
       <h2 id="pop-title">${esc(it.title)}</h2>
       <p class="pop-sub">Added by ${esc(adder?.name || 'someone')}${it.addedAt ? ` · ${formatDate(it.addedAt)}` : ''}</p>
       <dl class="pop-facts">
         ${fact('Where', it.location)}
-        ${fact('When', it.when)}
+        ${it.date ? fact('Date', formatIdeaDate(it.date)) : fact('When', it.when)}
         ${fact('Cost', it.cost)}
         ${fact('Season', it.season || 'Someday')}
       </dl>
@@ -151,7 +151,7 @@ export function createIdeaPopover(container, { book, turnTo, rerender, findAncho
 
 // The "Add an idea" form. Pass `item` to edit an idea that's already on the list.
 export function openAddIdea(book, { rerender, findAnchor, item: editing = null }) {
-  const v = editing || { title: '', location: '', when: '', season: 'Someday', cost: 'Free', category: 'Adventure', notes: '' };
+  const v = editing || { title: '', location: '', when: '', date: '', season: 'Someday', cost: 'Free', category: 'Adventure', notes: '' };
   const dialog = document.getElementById('confirm');
   const radios = (name, options, checked) => options.map((o) => `
     <label class="choice">
@@ -165,6 +165,11 @@ export function openAddIdea(book, { rerender, findAnchor, item: editing = null }
       <input type="checkbox" name="category" value="${esc(o)}" ${picked.includes(o) ? 'checked' : ''}>
       <span style="--cat:${CATEGORIES[o]}">${categoryBadge(o)}${esc(o)}</span>
     </label>`).join('');
+  // 12/8: "Other" opens a small box to type what kind it is.
+  const otherBox = `<input class="other-input" name="otherCategory" maxlength="24" autocomplete="off" placeholder="What kind?" aria-label="Other category" value="${esc(v.otherCategory || '')}" ${picked.includes('Other') ? '' : 'hidden'}>`;
+  // 12/8: cost can be an exact amount ("$25") instead of Free, $, $$ or $$$.
+  const amount = isCostAmount(v.cost) ? String(v.cost).slice(1) : '';
+  const costBox = `<label class="cost-amount"><span aria-hidden="true">$</span><input type="number" name="costAmount" min="0" step="any" inputmode="decimal" placeholder="Amount" aria-label="Exact cost in dollars" value="${esc(amount)}"></label>`;
   dialog.innerHTML = `
     <form method="dialog" class="confirm-box idea-form" id="idea-form" novalidate>
       <!-- 12/7: condensed so it fits on one screen. Cancel and Save sit in the top right, like Book settings. -->
@@ -181,11 +186,11 @@ export function openAddIdea(book, { rerender, findAnchor, item: editing = null }
       <p class="field-error" id="idea-error" hidden></p>
       <div class="field-row">
         <label class="field"><span>Where <span class="optional">(optional)</span></span><input name="location" maxlength="60" autocomplete="off" value="${esc(v.location)}"></label>
-        <label class="field"><span>When <span class="optional">(optional)</span></span><input name="when" maxlength="40" autocomplete="off" placeholder="Before finals" value="${esc(v.when)}"></label>
+        <label class="field"><span>Date <span class="optional">(optional)</span></span><input type="date" name="date" value="${esc(v.date || '')}"></label>
       </div>
       <fieldset class="field"><legend>Season</legend><div class="choice-row">${radios('season', SEASONS, v.season || 'Someday')}</div></fieldset>
-      <fieldset class="field"><legend>Cost</legend><div class="choice-row">${radios('cost', COSTS, v.cost || 'Free')}</div></fieldset>
-      <fieldset class="field"><legend>Category</legend><div class="choice-row" role="group" aria-label="Category, pick one or more">${catChoices}</div></fieldset>
+      <fieldset class="field"><legend>Cost</legend><div class="choice-row">${radios('cost', COSTS, amount ? null : (v.cost || 'Free'))}${costBox}</div></fieldset>
+      <fieldset class="field"><legend>Category</legend><div class="choice-row" role="group" aria-label="Category, pick one or more">${catChoices}${otherBox}</div></fieldset>
       <label class="field"><span>Notes <span class="optional">(optional)</span></span><textarea name="notes" rows="1" maxlength="300">${esc(v.notes)}</textarea></label>
       ${editing ? '<div class="confirm-actions"><button type="button" class="pill-btn small danger-text idea-remove" data-remove>Remove from the list</button></div>' : ''}
     </form>`;
@@ -200,7 +205,15 @@ export function openAddIdea(book, { rerender, findAnchor, item: editing = null }
   // Keep at least one category picked.
   form.querySelectorAll('input[name="category"]').forEach((box) => box.addEventListener('change', () => {
     if (!form.querySelector('input[name="category"]:checked')) box.checked = true;
+    const other = form.querySelector('input[name="category"][value="Other"]').checked;
+    const otherInput = form.elements.otherCategory;
+    otherInput.hidden = !other;
+    if (other && box.value === 'Other' && box.checked) otherInput.focus();
   }));
+  // Typing an amount clears Free/$/$$/$$$, and picking one of those clears the amount.
+  const amountInput = form.elements.costAmount;
+  amountInput.addEventListener('input', () => { if (amountInput.value) form.querySelectorAll('input[name="cost"]').forEach((r) => { r.checked = false; }); });
+  form.querySelectorAll('input[name="cost"]').forEach((r) => r.addEventListener('change', () => { amountInput.value = ''; }));
   titleInput.addEventListener('input', () => { error.hidden = true; titleInput.removeAttribute('aria-invalid'); });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -216,8 +229,9 @@ export function openAddIdea(book, { rerender, findAnchor, item: editing = null }
     const fields = {
       title,
       location: String(data.get('location')).trim(),
-      when: String(data.get('when')).trim(),
-      cost: data.get('cost'),
+      date: String(data.get('date') || ''),
+      cost: (() => { const n = String(data.get('costAmount') || '').trim(); return n && Number(n) >= 0 ? `$${n}` : (data.get('cost') || 'Free'); })(),
+      otherCategory: data.getAll('category').includes('Other') ? String(data.get('otherCategory') || '').trim() : '',
       season: data.get('season'),
       categories: data.getAll('category').length ? data.getAll('category') : ['Adventure'],
       category: data.getAll('category')[0] || 'Adventure', // the first one, for ideas saved before 12/7

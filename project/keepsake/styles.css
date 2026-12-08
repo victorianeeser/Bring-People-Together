@@ -2661,7 +2661,7 @@ button.toc-add:hover { text-decoration: none; background: rgba(81, 12, 13, 0.035
 .book-view.single .is-toc .toc-add { justify-content: center; }
 .book-view.single .is-toc .toc-add::before { width: auto; height: auto; border: 0; font: inherit; }
 /* The right page's list starts level with the left page's first idea (under the heading and season tabs) */
-.book-view:not(.single) .toc-right, .thumb .toc-right { padding-top: 28.8cqw; }
+.book-view:not(.single) .toc-right, .thumb .toc-right, .flip-layer.wide .toc-right { padding-top: 28.8cqw; }
 .toc-going .avatar, .avatars.toc-going .avatar { width: 4.6cqw; height: 4.6cqw; margin-left: -1.5cqw; border: 0.3cqw solid #FFFDF9; font-size: 2.1cqw; }
 .toc-going .avatar:first-child, .avatars.toc-going .avatar:first-child { margin-left: 0; }
 
@@ -2678,7 +2678,7 @@ button.toc-add:hover { text-decoration: none; background: rgba(81, 12, 13, 0.035
 .book-view.single .is-toc .season-tabs { gap: 18px; }
 .book-view.single .is-toc .season-tabs .season-tab:is(.season-tab, #hover-weight) { padding: 4px 0 5px; border-bottom-width: 2px; font-size: 13px; }
 /* The bucket list's extra spreads (a long list): no heading, so the ideas start near the top of both pages */
-.toc.toc-more, .book-view:not(.single) .toc-right.toc-more, .thumb .toc-right.toc-more { padding-top: 9cqw; }
+.toc.toc-more, .book-view:not(.single) .toc-right.toc-more, .thumb .toc-right.toc-more, .flip-layer.wide .toc-right.toc-more { padding-top: 9cqw; }
 
 /* Bucket list rows line up when lots of people join (12/3): faces sit in a fixed column on the right (3 faces,
    then "+N"), and page links get their own column when any idea has one. Done ideas fade their faces. */
@@ -2970,3 +2970,140 @@ button.toc-add:hover { text-decoration: none; background: rgba(81, 12, 13, 0.035
 /* 12/7: hover uses the category's own color, not maroon (#idea-form so it wins over the shared maroon hover) */
 #idea-form .cat-choice span:is(:hover, :focus-visible) { border-color: var(--cat); background: color-mix(in srgb, var(--cat) 40%, transparent); color: #510C0D; }
 #idea-form .cat-choice input:checked + span:is(:hover, :focus-visible) { border-color: var(--cat); background: var(--cat); color: #510C0D; filter: brightness(.95); }
+
+/* 12/8 bucket list revamp: smaller, medium titles so more ideas fit (first spread 7 left, 9 right; 9 a page after) */
+.toc-title { font: 500 3.3cqw/1.2 var(--hand); }
+.book-view:not(.single) .toc-entry, .thumb .toc-entry, .flip-layer.wide .toc-entry { padding-top: 1.9cqw; padding-bottom: 1.9cqw; }
+/* Long titles stop at 2 lines on the page (the full title is in the idea's popup), so 8 still fit */
+.book-view:not(.single) .toc-title, .thumb .toc-title, .flip-layer.wide .toc-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-align: left; }
+.book-view.single .is-toc .toc-title { font-weight: 500; }
+/* The first spread's right page has no heading, so its 9 ideas start near the top like the later spreads */
+.book-view:not(.single) .toc-right:not(.toc-more), .thumb .toc-right:not(.toc-more), .flip-layer.wide .toc-right:not(.toc-more) { padding-top: 9cqw; }
+.idea-form .field input[type="date"] { height: 40px; }
+/* 12/8: rows spaced out to fill the page (the left page under the heading has 7, so it gets a bit more room each) */
+.book-view:not(.single) .toc-entry, .thumb .toc-entry, .flip-layer.wide .toc-entry { padding-top: 2.4cqw; padding-bottom: 2.4cqw; }
+.book-view:not(.single) .toc:not(.toc-right):not(.toc-more) .toc-entry, .thumb .toc:not(.toc-right):not(.toc-more) .toc-entry, .flip-layer.wide .toc:not(.toc-right):not(.toc-more) .toc-entry { padding-top: 2.75cqw; padding-bottom: 2.75cqw; }
+/* 12/8: smaller "Nothing for … yet." and "Add an idea", to sit with the smaller idea titles */
+.book-view:not(.single) .toc-empty, .thumb .toc-empty, .flip-layer.wide .toc-empty { font-size: 2.8cqw; }
+.book-view:not(.single) .toc-add, .thumb .toc-add, .flip-layer.wide .toc-add { font-size: 3.1cqw; }
+/* 12/8: the red "Remove" text turns white when the button goes dark on hover */
+.pill-btn.danger-text:not(:disabled):is(:hover, :focus-visible) { color: #FFFFFF !important; }
+
+/* 12/8: Sort menu at the top right of the bucket list page (Season, Date, Category, Newest, A to Z) */
+.toc-sort {
+  position: absolute; top: 10.4cqw; right: 8cqw; display: inline-flex; align-items: center; gap: 0.8cqw;
+  padding: 0.6cqw 1.6cqw 0.6cqw 1.3cqw; border: 1px solid #E8DAD7; border-radius: 999px; background: #FFFFFF;
+  color: var(--k-maroon); font: 600 2.5cqw/1.2 var(--ui); cursor: pointer;
+}
+.toc-sort-icon { width: 2.8cqw; height: 2.8cqw; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.toc-sort select {
+  appearance: none; -webkit-appearance: none; padding: 0 2.4cqw 0 0; border: 0; background: transparent no-repeat right center / 1.8cqw;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23510C0D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  color: inherit; font: inherit; cursor: pointer;
+}
+.toc-sort select:focus { outline: none; }
+.toc-sort:hover { border-color: var(--k-berry); }
+.toc-sort:has(select:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.book-view.single .is-toc .toc-sort { top: 28px; right: 16px; gap: 5px; padding: 5px 11px 5px 9px; font-size: 13px; }
+.book-view.single .is-toc .toc-sort-icon { width: 15px; height: 15px; }
+.book-view.single .is-toc .toc-sort select { padding-right: 16px; background-size: 12px; }
+
+/* 12/8: the page corner lies flat and only peels up while you hover it (no lift on its own) */
+.page-curl .curl-fold { width: 0; height: 0; }
+.page-curl:is(:hover, :focus-visible) .curl-fold { width: 44px; height: 44px; }
+.book-view.curl-hint-on .page-curl.right .curl-fold { animation: none; }
+
+/* 12/8: season tabs in soft rose. Plain taupe words; the chosen one sits in a light rose pill.
+   Same `#hover-weight` trick as above so these win over the shared maroon hover. The Sort button matches. */
+.season-tabs { gap: 1cqw; }
+.season-tabs .season-tab:is(.season-tab, #hover-weight) {
+  padding: 0.7cqw 2.2cqw; border: 0; border-radius: 999px; background: transparent;
+  color: var(--k-taupe); font: 600 2.5cqw/1.2 var(--ui);
+}
+.season-tabs .season-tab:is(.season-tab, #hover-weight)[aria-pressed="true"] { background: #F3E4E1; color: var(--k-maroon); }
+.season-tabs button.season-tab:is(.season-tab, #hover-weight):not(:disabled):is(:hover, :focus-visible) { background: #FBF6F5; color: var(--k-maroon); border: 0; }
+.season-tabs button.season-tab:is(.season-tab, #hover-weight)[aria-pressed="true"]:is(:hover, :focus-visible) { background: #EEDAD6; }
+.toc-sort { border-color: transparent; background: #F3E4E1; }
+.toc-sort:hover { border-color: transparent; background: #EEDAD6; }
+.book-view.single .is-toc .season-tabs { gap: 4px; }
+.book-view.single .is-toc .season-tabs .season-tab:is(.season-tab, #hover-weight) { padding: 5px 11px; border: 0; font-size: 13px; }
+
+/* 12/8: library search is a round button like Carousel and Grid. Click it and it opens into the search box;
+   it closes again when you click away with nothing typed (it stays open while there's a search). */
+.top-actions .search { transition: width 0.7s var(--ease), background-color 0.15s, color 0.15s; cursor: text; }
+.top-actions .search:not(:focus-within):not(:has(input:not(:placeholder-shown))) {
+  width: 41px; height: 41px; padding: 0; gap: 0; justify-content: center;
+  background: var(--glass); color: var(--k-maroon); cursor: pointer;
+}
+.top-actions .search:not(:focus-within):not(:has(input:not(:placeholder-shown))) input { flex: 0 0 0; width: 0; padding: 0; opacity: 0; }
+.top-actions .search:not(:focus-within):not(:has(input:not(:placeholder-shown))) svg { width: 17.5px; height: 17.5px; }
+.top-actions .search:not(:focus-within):not(:has(input:not(:placeholder-shown))):hover {
+  background: var(--k-maroon); border-color: var(--k-maroon); color: #FFFFFF;
+  box-shadow: 0 3px 8px -3px rgba(81, 12, 13, 0.35); transform: translateY(-1px);
+}
+@media (max-width: 700px) {
+  .top-actions .search:not(:focus-within):not(:has(input:not(:placeholder-shown))) { flex: none; width: 38px; height: 38px; }
+}
+
+/* 12/8: the library's three round buttons (Carousel, Grid, Search) sit exactly where the open book's three
+   (Add an idea, Camera roll, All spreads) are: same top edge and the same 14px between each, so nothing jumps */
+@media (min-width: 701px) {
+  .topbar .top-actions { align-self: flex-start; }
+  .view-toggle { gap: 14px; }
+}
+@media (max-width: 700px) {
+  .view-toggle { gap: 8px; }
+}
+
+/* 12/8: Add / Edit an idea, a size smaller so it fits on a laptop screen with "Remove from the list" showing */
+.idea-form.confirm-box { padding: 22px 24px 20px; }
+.idea-form .form-head { top: -22px; margin: -22px -24px 0; padding: 18px 24px 8px; }
+.idea-form .form-head h2 { font-size: 22px; }
+.idea-form .form-head .pill-btn { min-height: 34px; padding: 4px 16px; font-size: 14px; }
+.idea-form .field { margin-top: 8px; gap: 3px; font-size: 14px; }
+.idea-form .field input, .idea-form .field textarea { min-height: 36px; font-size: 14px; }
+.idea-form .field input[type="date"] { height: 36px; }
+.idea-form .field-row + fieldset.field, .idea-form fieldset.field + fieldset.field, .idea-form fieldset.field + label.field { margin-top: 10px; padding-top: 10px; }
+.idea-form fieldset.field legend { padding-top: 4px; font-size: 14px; }
+.idea-form .choice span { padding: 4px 10px; font-size: 12.5px; }
+.idea-form .choice-row { gap: 5px; }
+.idea-form .cat-icon { width: 13px; height: 13px; }
+.idea-form .confirm-actions { margin-top: 12px; }
+.idea-form .idea-remove { min-height: 30px; padding: 3px 14px; font-size: 13px; }
+
+/* 12/8: "Other" category box and the exact cost amount, sized to sit in line with the pills */
+.idea-form .other-input, .idea-form .cost-amount {
+  box-sizing: border-box; height: 28px; border: 1px solid #CDB7B4; border-radius: 999px; background: #FFFFFF;
+  color: var(--ink); font: 500 12.5px/1 var(--ui);
+}
+.idea-form .other-input { width: 130px; min-height: 0; padding: 0 12px; }
+.idea-form .other-input[hidden] { display: none; }
+.idea-form .cost-amount { display: inline-flex; align-items: center; gap: 2px; width: 96px; padding: 0 10px; }
+.idea-form .cost-amount input {
+  flex: 1; width: 100%; min-width: 0; min-height: 0; height: auto; padding: 0; border: 0; border-radius: 0;
+  background: none; font: inherit; color: inherit; outline: none; -moz-appearance: textfield;
+}
+.idea-form .cost-amount input::-webkit-inner-spin-button, .idea-form .cost-amount input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.idea-form .cost-amount:focus-within, .idea-form .other-input:focus { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--k-maroon); }
+.idea-form .cost-amount:has(input:not(:placeholder-shown)) { background: var(--k-maroon); border-color: var(--k-maroon); color: #FFFFFF; }
+.idea-form .cost-amount:has(input:not(:placeholder-shown)) input::placeholder { color: rgba(255, 255, 255, 0.7); }
+.idea-form .field input.other-input { height: 28px; min-height: 0; padding: 0 12px; font-size: 12.5px; }
+/* 12/8: the first spread's right page holds 8 ideas, spaced out so it ends level with the left page */
+.book-view:not(.single) .toc-right:not(.toc-more) .toc-entry, .thumb .toc-right:not(.toc-more) .toc-entry, .flip-layer.wide .toc-right:not(.toc-more) .toc-entry { padding-top: 3.1cqw; padding-bottom: 3.1cqw; }
+
+/* 12/8: first spread now 6 on the left and 7 on the right, spaced out to fill both pages */
+.book-view:not(.single) .toc:not(.toc-right):not(.toc-more) .toc-entry, .thumb .toc:not(.toc-right):not(.toc-more) .toc-entry, .flip-layer.wide .toc:not(.toc-right):not(.toc-more) .toc-entry { padding-top: 3.85cqw; padding-bottom: 3.85cqw; }
+.book-view:not(.single) .toc-right:not(.toc-more) .toc-entry, .thumb .toc-right:not(.toc-more) .toc-entry, .flip-layer.wide .toc-right:not(.toc-more) .toc-entry { padding-top: 4.05cqw; padding-bottom: 4.05cqw; }
+
+/* 12/8: the bucket list's later spreads (a long list) look like the first spread's right page: 7 a page, same spacing */
+.book-view:not(.single) .toc-more .toc-entry, .thumb .toc-more .toc-entry, .flip-layer.wide .toc-more .toc-entry { padding-top: 4.05cqw; padding-bottom: 4.05cqw; }
+
+/* 12/8: the Sort button's copy during page turns has the same arrow, so it doesn't pop in afterwards */
+.toc-sort .toc-sort-label {
+  padding-right: 2.4cqw; background: transparent no-repeat right center / 1.8cqw;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23510C0D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.book-view.single .is-toc .toc-sort .toc-sort-label { padding-right: 16px; background-size: 12px; }
+/* Same fixed width for the real menu and its page-turn copy (a menu is always as wide as its longest option) */
+.toc-sort select, .toc-sort .toc-sort-label { box-sizing: border-box; display: inline-block; width: 13.2cqw; text-align: left; }
+.book-view.single .is-toc .toc-sort select, .book-view.single .is-toc .toc-sort .toc-sort-label { width: auto; }

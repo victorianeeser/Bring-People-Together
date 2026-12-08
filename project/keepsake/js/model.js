@@ -12,6 +12,7 @@ export const CATEGORIES = {
   Party: '#FF9797',
   Music: '#BCD4C9',
   Creative: '#F2CF72',
+  Other: '#D6D3D1', // 12/8: you type what kind it is (saved as otherCategory)
 };
 
 // Line icons (24×24) for each category.
@@ -24,6 +25,7 @@ export const CATEGORY_ICONS = {
   Party: '<path d="m4 20 4.6-11.4 6.8 6.8Z"/><path d="M13 4.5l.8 2M19.5 11l-2 .8M17.5 4.5l-1.8 2.8M15 9.5l1.2-1.2"/>',
   Music: '<path d="M9 17.5V6l10.5-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17" cy="15.5" r="2.5"/>',
   Creative: '<path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 2-2 0-1.2-1-1.4-1-2.4s.8-1.6 2-1.6h1.8a3.7 3.7 0 0 0 3.7-3.7c0-4.1-3.8-7.3-8.5-7.3Z"/><circle cx="8" cy="11" r="1.1" fill="currentColor"/><circle cx="11" cy="7.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/>',
+  Other: '<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.7 6.7a1.4 1.4 0 0 1-2 0Z"/><circle cx="8" cy="8" r="1.4"/>',
 };
 
 // 12/7: an idea can have more than one category. Older ideas only have \`category\`.
@@ -31,6 +33,10 @@ export const categoriesOf = (item) => {
   const list = Array.isArray(item?.categories) ? item.categories.filter((c) => CATEGORIES[c]) : [];
   return list.length ? list : [CATEGORIES[item?.category] ? item.category : 'Adventure'];
 };
+// 12/8: the words to show for an idea's categories ("Other" shows what the person typed instead).
+export const categoryNames = (item) => categoriesOf(item).map((c) => (c === 'Other' && String(item?.otherCategory || '').trim()) || c);
+// 12/8: cost is Free, $, $$, $$$ or an exact amount like "$25".
+export const isCostAmount = (cost) => /^\$\d/.test(String(cost || ''));
 // The category's line icon, in the text color (the form, the bucket list, the idea popup).
 export const categoryBadge = (name) => `<svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true">${CATEGORY_ICONS[name] || ''}</svg>`;
 
@@ -187,6 +193,7 @@ export function createBucketItem(fields) {
     addedAt: new Date().toISOString(),
     location: '',
     when: '',
+    date: '', // 12/8: an optional day, "2026-12-12"
     cost: 'Free',
     category: 'Adventure',
     season: 'Someday',
@@ -205,7 +212,15 @@ export function createPageItem(type, props) {
 
 // The table of contents (when on) is pages 1–2 and isn't stored in `spreads`.
 // 12/3: a long bucket list takes more spreads: 10 ideas on the first, 14 on each one after.
-export const tocSpreadsFor = (ideas) => (ideas <= 10 ? 1 : 1 + Math.ceil((ideas - 10) / 14));
+// 12/8: the first bucket list spread holds 13 ideas (6 left, 7 right), the next ones 7 a page (pages.js).
+export const tocSpreadsFor = (ideas) => (ideas <= 13 ? 1 : 1 + Math.ceil((ideas - 13) / 14));
+// An idea's optional date ("2026-12-12") as "Dec 12", read as a local day so it never shifts a day.
+export const formatIdeaDate = (day) => {
+  const [y, m, d] = String(day || '').split('-').map(Number);
+  if (!y || !m || !d) return '';
+  const date = new Date(y, m - 1, d);
+  return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', ...(y !== new Date().getFullYear() ? { year: 'numeric' } : {}) });
+};
 export const tocSpreads = (book) => (book.hasBucketList ? tocSpreadsFor(book.bucketList.length) : 0);
 export const spreadCount = (book) => book.spreads.length + tocSpreads(book);
 export const pageCount = (book) => spreadCount(book) * 2;
