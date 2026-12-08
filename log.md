@@ -159,3 +159,13 @@ Updated at least weekly. For each entry: what we tested, with whom, what happene
   - **Smaller things:** Grey replaces Sky, a smaller bucket list tab, page-turn hint, Add pages button and toasts. Removed "Remove these pages" and the IXD415 test hint
   - **Checked:** works on phone, and up to 100 people can be live at once (15 for the presentation is fine)
 - **Leandra:** finished the solution slides and refined the [prototype](project/keepsake/) from the [12/2 crit notes](notes/crit/2026-12-02/crit-notes.md). Added her "what we learned" post-it
+
+## Dec 8
+
+- **Victoria:** pulled the [prototype](project/keepsake/) and checked it matches the [live site](https://keepsake-proto.netlify.app/), then revamped the bucket list before the presentation:
+  - **Bucket list:** smaller, medium-weight titles, 6 ideas on the left page and 7 on the right, spaced to fill the page. Long lists keep the same spacing on every page, and the list stays in the same spot when you switch seasons or open and close the book
+  - **Dates:** ideas can have an optional date, picked from a calendar and shown on the list
+  - **Sort:** a new Sort button to order ideas by season, date, category, newest or A to Z. Its arrow stays put when you flip back to the bucket list
+  - **Season tabs:** soft rose, with a lighter hover so it's easy to tell apart from the selected tab
+  - **Add an idea:** smaller so nothing gets cut off. Category has an "Other" option where you type your own, and cost can be an exact amount
+  - **Smaller things:** search is now a round button like the other two and opens slowly, the page corner only peels when you hover, removed the "turn the page" hints, smaller "Nothing for Summer yet" and "Add an idea", Remove turns white on hover, and a smaller keepsake logo and top and bottom buttons

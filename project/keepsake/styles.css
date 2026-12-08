@@ -3107,3 +3107,12 @@ button.toc-add:hover { text-decoration: none; background: rgba(81, 12, 13, 0.035
 /* Same fixed width for the real menu and its page-turn copy (a menu is always as wide as its longest option) */
 .toc-sort select, .toc-sort .toc-sort-label { box-sizing: border-box; display: inline-block; width: 13.2cqw; text-align: left; }
 .book-view.single .is-toc .toc-sort select, .book-view.single .is-toc .toc-sort .toc-sort-label { width: auto; }
+
+/* 12/8: a smaller keepsake logo and smaller top and bottom buttons. Phones keep tappable buttons, just a smaller logo */
+@media (min-width: 701px) {
+  .topbar, .library-actions { zoom: 0.76; }
+  .topbar .brand-logo { height: 42px; }
+}
+@media (max-width: 700px) {
+  .topbar .brand-logo { height: 25px; }
+}
